@@ -21,6 +21,15 @@
 
 Hoàn toàn miễn phí. Không cần cài đặt, không cần tài khoản, không quảng cáo. Hiện chỉ dành cho Windows.
 
+</div>
+
+> [!WARNING]
+> **Phần mềm diệt vi-rút có thể chặn lượt tải.** Chúng tôi cho rằng đây là cảnh báo nhầm: Microsoft Defender đánh dấu tệp zip của chúng tôi, nhưng không tìm thấy gì khi chúng tôi quét từng tệp bên trong. **Bạn không cần tắt phần mềm diệt vi-rút.** Trên các máy chúng tôi đã thử, Underpass vẫn chạy khi phần mềm đó đang bật.
+>
+> Nếu bị chặn, hãy mở **Bảo mật Windows > Bảo vệ khỏi vi-rút và mối đe dọa > Lịch sử bảo vệ**, chọn mục Underpass, chọn **Cho phép** rồi tải lại. Nếu tệp đang bị cách ly, hãy chọn **Khôi phục**, sau đó chọn **Cho phép trên thiết bị**. Chỉ làm vậy với tệp bạn tải từ trang này; nếu không chắc, hãy để nguyên trạng thái chặn.
+
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-vi.svg">
   <img src="docs/compare-light-vi.svg" width="640" alt="Với VPN, Discord, trình duyệt và trò chơi đều đi qua máy chủ VPN. Với Underpass, chỉ Discord đi qua cổng; trình duyệt và trò chơi kết nối thẳng ra internet.">

@@ -21,6 +21,15 @@
 
 Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows için.
 
+</div>
+
+> [!WARNING]
+> **Antivirüsün indirmeyi engelleyebilir.** Bunun yanlış alarm olduğunu düşünüyoruz: Microsoft Defender zip dosyamıza uyarı verdi ama içindeki dosyaları tek tek tarattığımızda hiçbir şey bulmadı. **Antivirüsü kapatmana gerek yok.** Denediğimiz bilgisayarlarda Underpass, antivirüs açıkken çalıştı.
+>
+> Engellendiyse **Windows Güvenliği > Virüs ve tehdit koruması > Koruma geçmişi** bölümünü aç, Underpass kaydını seç, **İzin ver** de ve yeniden indir. Karantinadaysa önce **Geri yükle**, sonra **Cihazda izin ver** de. Bunu sadece bu sayfadan indirdiğin dosya için yap; emin değilsen engelli bırak.
+
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-tr.svg">
   <img src="docs/compare-light-tr.svg" width="640" alt="VPN ile Discord, tarayıcı ve oyun hep birlikte VPN sunucusundan geçer. Underpass ile sadece Discord kapıdan geçer; tarayıcı ve oyun doğrudan internete gider.">

@@ -21,6 +21,15 @@
 
 完全免费。无需安装，无需账号，没有广告。目前仅支持 Windows。
 
+</div>
+
+> [!WARNING]
+> **杀毒软件可能会拦截下载。** 我们认为这是误报：Microsoft Defender 标记了我们的 zip 文件，但在逐个扫描其中的文件时没有发现任何问题。**你不需要关闭杀毒软件。** 在我们试过的电脑上，Underpass 在杀毒软件开启时也能运行。
+>
+> 如果下载被拦截，请打开 **Windows 安全中心 > 病毒和威胁防护 > 保护历史记录**，选中 Underpass 的记录，选择**允许**，然后重新下载。如果文件已被隔离，请先选择**还原**，再选择**在设备上允许**。请只对从本页面下载的文件这样做；如果不确定，就让它保持拦截。
+
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-zh.svg">
   <img src="docs/compare-light-zh.svg" width="640" alt="使用 VPN 时，Discord、浏览器和游戏都要经过 VPN 服务器。使用 Underpass 时，只有 Discord 通过这道门，浏览器和游戏直接连接互联网。">

@@ -21,6 +21,15 @@
 
 Completely free. No installer, no account, no ads. For Windows only, for now.
 
+</div>
+
+> [!WARNING]
+> **Your antivirus may block the download.** We believe this is a false alarm: Microsoft Defender flagged our zip file, but found nothing when we scanned the files inside one by one. **You don't need to turn your antivirus off.** On the computers we tried, Underpass ran with it on.
+>
+> If it was blocked, open **Windows Security > Virus & threat protection > Protection history**, select the Underpass entry, choose **Allow** and download it again. If it is in quarantine, choose **Restore**, then **Allow on device**. Do this only for a file you downloaded from this page; if you are not sure, leave it blocked.
+
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark.svg">
   <img src="docs/compare-light.svg" width="640" alt="With a VPN, Discord, the browser and the game all go through the VPN server. With Underpass only Discord goes through the gate; the browser and the game go straight to the internet.">
