@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Linq;
@@ -15,7 +14,6 @@ using System.Threading;
 
 namespace Underpass
 {
-    /// <summary>Yönetici izni ve ağ sürücüsü istemeyen testler. (Şifreli DNS testi internet ister.)</summary>
     static class BirimTest
     {
         static int hata;
@@ -81,7 +79,6 @@ namespace Underpass
             Esit(Convert.ToBase64String(veri), Convert.ToBase64String(toplam.ToArray()), ad + "birlesince ayni veri");
         }
 
-        /// <summary>Motorun sürücüsüz kısmı: dokunulmadan geçen açılış hatta kesilince adres ve ad işaretlenir.</summary>
         static void KesilmeTesti(byte[] acilis)
         {
             const System.Reflection.BindingFlags G = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -105,7 +102,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Yalnız QUIC kullanan uygulama da görülür: UDP kapısının sahibi bulunur ve bir kez bildirilir.</summary>
         static void QuicTesti()
         {
             const System.Reflection.BindingFlags G = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -131,8 +127,8 @@ namespace Underpass
         static int Main()
         {
             BolmeTesti(false, 517, 2, 100); BolmeTesti(true, 517, 2, 100);
-            BolmeTesti(false, 1460, 3, 0xFFFFFFFF); // sıra numarası başa döner
-            BolmeTesti(false, 1900, 3, 0xFFFFFFF0); // Brave'in büyük açılış paketi, ağ kartına toplu verilmiş
+            BolmeTesti(false, 1460, 3, 0xFFFFFFFF);
+            BolmeTesti(false, 1900, 3, 0xFFFFFFF0);
             Esit(-1, Paket.IpBoyu(new byte[10], 10, 6), "kisa paket reddedilir");
             Esit(-1, Paket.TcpVeri(new byte[40], 40, 20), "bozuk TCP basligi reddedilir");
             byte[] eski = Acilis(false), yeni = Acilis(true);
@@ -209,12 +205,10 @@ namespace Underpass
             var stm = Uygulama.ExedenYap(@"C:\Program Files (x86)\Steam\steam.exe");
             Esit(true, stm.Kapsar(@"C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe") && !stm.Kapsar(@"C:\Program Files (x86)\Steam\steamapps\common\Oyun\oyun.exe"), "Steam'in tarayicisi kapsanir, oyunlari kapsanmaz");
             Esit(true, disc.Kapsar(@"C:\Users\baskasi\AppData\Local\Discord\app-1.0.1\Discord.exe"), "Discord baska hesapta da taninir");
-            // DNS sorusu ve cevabı aynı kimliği verir; başka kapı, numara ya da sunucu vermez
             Func<byte, byte, byte, bool, byte[]> dnsp = (son, kapi, no, giden) => { var q = new byte[40]; q[0] = 0x45; q[9] = 17; int k = giden ? 16 : 12; q[k] = 8; q[k + 3] = son; q[giden ? 21 : 23] = kapi; q[giden ? 23 : 21] = 53; q[29] = no; return q; };
             string ks1 = Motor.SoruAnahtari(dnsp(1, 7, 9, true), 40, true);
             Esit(ks1, Motor.SoruAnahtari(dnsp(1, 7, 9, false), 40, false), "DNS cevabi sorusuyla eslesir");
             Esit(false, new[] { dnsp(2, 7, 9, false), dnsp(1, 8, 9, false), dnsp(1, 7, 8, false) }.Any(q => Motor.SoruAnahtari(q, 40, false) == ks1), "sorulmamis DNS cevabi eslesmez");
-            // yardımcı exe: başlatan ve yer birlikte uymalı
             var tor = new[] { new Uygulama { Ad = "T", Yollar = { @"C:\X\T\t.exe" } }, new Uygulama { Ad = "Steam", Yollar = { @"C:\X\Steam\steam.exe" } }, new Uygulama { Ad = "Y", Yollar = { @"C:\Oyunlar\Yaris\Yaris.exe" } }, new Uygulama { Ad = "G", Yollar = { @"C:\GOG Galaxy\GalaxyClient.exe" } } };
             Func<string, string, bool> yard = (exe, bas) => Uygulama.Bul(tor, exe, () => bas) != null;
             Esit(true, yard(@"C:\X\T\helper\helper.exe", @"C:\X\T\t.exe"), "uygulamanin kendi yardimcisi kapsanir");
@@ -223,7 +217,6 @@ namespace Underpass
             Esit("True False False False", yard(@"C:\Oyunlar\Yaris\Yaris\Binaries\Win64\Yaris-Win64-Shipping.exe", @"C:\Oyunlar\Yaris\Yaris.exe") + " " + yard(@"C:\Oyunlar\Yaris\a\b\c\d\x.exe", @"C:\Oyunlar\Yaris\Yaris.exe") + " " + yard(@"C:\GOG Galaxy\Games\Oyun\oyun.exe", @"C:\GOG Galaxy\GalaxyClient.exe") + " " + yard(@"C:\Oyunlar\Baska\baska.exe", @"C:\Oyunlar\Yaris\Yaris.exe"), "oyunun derindeki asil exe'si kapsanir, magazanin oyunlari kapsanmaz");
             string opk = Path.Combine(Path.GetTempPath(), "up-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(opk); File.WriteAllText(opk + "\\opera.exe", ""); File.WriteAllText(opk + "\\launcher.exe", "");
             Esit(opk + "\\opera.exe", Uygulama.ExedenYap(opk + "\\launcher.exe").Yollar[0], "Opera acicisi tarayicinin kendisine cevrilir"); Directory.Delete(opk, true);
-            // Epic ve Denetim Masası
             var epc = Uygulama.ExedenYap(@"C:\Program Files (x86)\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe");
             Esit(true, epc.Kapsar(@"C:\Program Files (x86)\Epic Games\Launcher\Engine\Binaries\Win64\EpicWebHelper.exe") && !epc.Kapsar(@"C:\Program Files (x86)\Epic Games\Oyun\oyun.exe"), "Epic'in yardimcisi kapsanir, oyunlari kapsanmaz");
             string kur = Path.Combine(Path.GetTempPath(), "up-" + Guid.NewGuid().ToString("N"), "Oyun"); Directory.CreateDirectory(kur + "\\Bin\\Win64"); File.WriteAllText(kur + "\\uninstall.exe", "");
@@ -244,19 +237,15 @@ namespace Underpass
             dynamic wsh = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")); dynamic lnk = wsh.CreateShortcut(ksy + "\\a.lnk"); lnk.TargetPath = Environment.SystemDirectory + "\\notepad.exe"; lnk.Save();
             Esit((Environment.SystemDirectory + "\\notepad.exe").ToLowerInvariant(), (Kesif.KisayolHedefi(ksy + "\\a.lnk") ?? "").ToLowerInvariant(), "exe kisayolunun hedefi okunur"); Directory.Delete(ksy, true);
             foreach (string mk in Directory.GetFiles(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)).Where(x => x.EndsWith(".url") || x.EndsWith(".lnk"))) { var mo = Kesif.MagazaOyunu(Kesif.KisayolHedefi(mk)); if (mo != null) Console.WriteLine("       masaustu kisayolu: " + Path.GetFileName(mk) + " -> " + mo.Uygulama.Yollar[0]); }
-            // Windows 7 yolu: uygulama listesi klasörü yokmuş gibi yalnızca Başlat menüsü kısayolları
             var w7 = new System.Collections.Generic.Dictionary<string, Bulunan>(StringComparer.OrdinalIgnoreCase); Kesif.BaslatMenusu(w7);
             Console.WriteLine("       Windows 7 yolu: " + string.Join(", ", w7.Values.Select(x => x.Uygulama.Ad).OrderBy(x => x)));
             Esit(true, w7.Count > 3 && w7.Values.All(x => File.Exists(x.Simge) && x.Uygulama.Kapsar(x.Exe)), "Baslat menusu kisayollari okunur");
-            // sertifikadaki adres (Windows 8.1 ve oncesi)
             byte[] san = { 0x30, 0x0F, 0x82, 0x01, 0x61, 0x87, 0x04, 1, 1, 1, 1, 0x87, 0x04, 1, 0, 0, 1 };
             Esit("True True False False", string.Join(" ", new[] { "1.1.1.1", "1.0.0.1", "1.1.1.2", "97.135.4.1" }.Select(x => Dns.AdresYazili(san, System.Net.IPAddress.Parse(x).GetAddressBytes()))), "sertifikada yazili adres");
             Esit(false, Enumerable.Range(0, san.Length).Any(n => Dns.AdresYazili(san.Take(n).ToArray(), new byte[] { 1, 0, 0, 1 })), "kesik sertifika bolumu kabul edilmez");
             Esit("True False False", Dns.SertifikaUygun(null, System.Net.Security.SslPolicyErrors.None, "1.1.1.1") + " " + Dns.SertifikaUygun(null, System.Net.Security.SslPolicyErrors.RemoteCertificateNameMismatch, "1.1.1.1") + " " + Dns.SertifikaUygun(null, System.Net.Security.SslPolicyErrors.RemoteCertificateChainErrors, "1.1.1.1"), "baska sertifika hatasi bagislanmaz");
-            // diller
             foreach (string k in Dil.Anahtarlar) for (int i = 0; i < Dil.Kodlar.Length; i++) { Dil.Sec(Dil.Kodlar[i]); if (string.IsNullOrWhiteSpace(Dil.M(k)) || Dil.M(k, "x") != Dil.M(k).Replace("{0}", "x")) { hata++; Console.WriteLine("KALDI  metin " + k + " " + Dil.Kod); } }
             Esit("de en tr en fa vi", string.Join(" ", new[] { Dil.Sira(null, "de"), Dil.Sira(null, "ja"), Dil.Sira("tr", "de"), Dil.Sira("xx", "sv"), Dil.Sira(null, "fa"), Dil.Sira(null, "vi") }.Select(i => Dil.Kodlar[i])), "sistem dili gelir, bilinmeyende Ingilizce"); Dil.Sec("tr");
-            // bagis adresleri
             var bg = Bagis.Coz("{\"Sayfa\":\"https://ornek.test/b\",\"Tutarlar\":{\"5\":\"https://ornek.test/pl_5\",\"10\":\"\",\"20\":\"http://ornek.test/x\"}}");
             Esit("https://ornek.test/pl_5 https://ornek.test/b https://ornek.test/b https://ornek.test/b", string.Join(" ", new[] { "5", "10", "20", "500" }.Select(bg.Adres)), "tutarin baglantisi, yoksa sayfa acilir");
             foreach (string kotu in new[] { "", "http://ornek.test", "file:///C:/x.exe", "calc.exe" }) Esit(false, Bagis.Coz("{\"Sayfa\":\"" + kotu + "\"}").Var, "https olmayan bagis adresi kullanilmaz: " + kotu);

@@ -155,7 +155,7 @@ The result goes to `cikti\`. For the tests run `src\derle.ps1 -Ne test -Cikti ci
 
 ## License
 
-Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca)
+Copyright © 2026-2027 [YatkoRaca](https://github.com/YatkoRaca)
 
 | Permitted | Not permitted without authorization |
 | --- | --- |
@@ -163,6 +163,6 @@ Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca)
 | Share the **unmodified** package anywhere, with a link to this page | Publish a modified version or reuse its code |
 | Read and test the code, report bugs | Present it as the work of another person, or change the name or the donation link |
 
-Using an AI tool to carry out any of the prohibited actions is also prohibited. This table is only a summary; the [LICENSE](../LICENSE) applies. It is not an open source license: the code is public so that everyone can check it.
+This table is only a summary; the [LICENSE](../LICENSE) applies. It is not an open source license: the code is public so that everyone can check it.
 
 WinDivert in the `windivert\` folder belongs to basil00 and comes under [LGPLv3 / GPLv2](../windivert/LICENSE). Underpass is not affiliated with Discord, Roblox, Microsoft or any other company mentioned here.

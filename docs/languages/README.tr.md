@@ -205,6 +205,6 @@ Underpass bağımsız olarak geliştirilmektedir ve ücretsiz kalacaktır. Proje
 
 ## Lisans
 
-Telif hakkı © 2026 [YatkoRaca](https://github.com/YatkoRaca). Programın ücretsiz kullanılmasına ve değiştirilmeden paylaşılmasına izin verilir. Satılması, değiştirilmiş sürümlerinin yayımlanması veya başka bir kişiye ait gibi sunulması yasaktır. Geçerli metin [LICENSE](../../LICENSE) dosyasıdır. Underpass'in Discord, Roblox veya Microsoft ile bağlantısı yoktur.
+Telif hakkı © 2026-2027 [YatkoRaca](https://github.com/YatkoRaca). Programın ücretsiz kullanılmasına ve değiştirilmeden paylaşılmasına izin verilir. Satılması, değiştirilmiş sürümlerinin yayımlanması veya başka bir kişiye ait gibi sunulması yasaktır. Geçerli metin [LICENSE](../../LICENSE) dosyasıdır. Underpass'in Discord, Roblox veya Microsoft ile bağlantısı yoktur.
 
 [Tüm ayrıntılar: testler, ayarlar, kaldırma ve diğer sorular (İngilizce)](../DETAILS.md)

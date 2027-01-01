@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -15,11 +14,6 @@ using System.Windows.Media.Animation;
 
 namespace Underpass
 {
-    /// <summary>
-    /// Pencerenin üstündeki güvenlik kontrolü. Süs değil, durumun kendisi: tiki kapalı uygulamalar solda durur (çok kullanılanlar büyük,
-    /// kalanı küçük yığın), tiki açık olan kontrol sırasına yürür, engelli bir siteye gerçekten bağlanınca taranıp korumalı alana geçer.
-    /// Sürekli dönen hareketler yalnızca pencere öndeyken çalışır; oyun oynarken bilgisayarı yormaz.
-    /// </summary>
     class Sahne
     {
         const double Aralik = 42, SiraBas = 236, SagBas = 344, Zemin = 160, En = 38, Boy = 50, Bacak = 12, Kucuk = 15 / En, Orta = 34 / En;
@@ -40,7 +34,6 @@ namespace Underpass
             public T Parca<T>(string ad) where T : class { El.ApplyTemplate(); return El.ContentTemplate.FindName(ad, El) as T; }
         }
 
-        // Solda büyük duranlar: engele en çok takılan ya da en çok kullanılan önce. Bilgisayarda olmayanın yerini sıradaki alır.
         static readonly string[] CokKullanilan = { "Roblox", "Discord", "Brave", "Google Chrome", "Opera", "Steam", "Spotify", "Epic Games", "Telegram", "WhatsApp", "Instagram", "TikTok", "Firefox", "Mozilla", "Microsoft Edge", "Edge" };
 
         readonly Window w;
@@ -49,9 +42,9 @@ namespace Underpass
         readonly TextBlock solFazla, siraFazla, sagFazla;
         readonly DataTemplate sablon;
         readonly Dictionary<Satir, Kisi> kisiler = new Dictionary<Satir, Kisi>();
-        readonly List<Satir> gelenler = new List<Satir>(); // korumalı alandakiler, son gelen başta: kapının önünü boşaltır, öbürleri sağa kayar
+        readonly List<Satir> gelenler = new List<Satir>();
         bool acik, donuyor;
-        int gecenler, siraBekler; // biri taranırken arkasındaki bu kadar bekleyip öne yürür
+        int gecenler, siraBekler;
         double gen;
         IEnumerable<Satir> son = new Satir[0];
 
@@ -64,7 +57,7 @@ namespace Underpass
             alan.SizeChanged += delegate { if (Math.Abs(gen - Genislik()) > 0.5) Guncelle(son, acik); };
             w.Activated += delegate { Dondur(); };
             w.Deactivated += delegate { Dondur(); };
-            alan.IsVisibleChanged += delegate { Dondur(); }; // pencere gizlenince ve Top 10 sayfası açılınca
+            alan.IsVisibleChanged += delegate { Dondur(); };
         }
 
         T Bul<T>(string ad) { return (T)w.FindName(ad); }
@@ -77,7 +70,7 @@ namespace Underpass
         {
             int i = Array.FindIndex(CokKullanilan, a => s.Ad.StartsWith(a, StringComparison.OrdinalIgnoreCase));
             if (i < 0) i = CokKullanilan.Length;
-            return s.Secili ? i : i + 100; // kullanıcının kendi seçtiği her zaman önde
+            return s.Secili ? i : i + 100;
         }
 
         public void Guncelle(IEnumerable<Satir> satirlar, bool acikMi)
@@ -89,14 +82,12 @@ namespace Underpass
             siraBekler = yerler.Any(y => y.Value.Hal == Hal.Gecti && kisiler.ContainsKey(y.Key) && kisiler[y.Key].Yer.Hal != Hal.Gecti) ? 950 : 0;
             foreach (var y in yerler) Tasi(y.Key, y.Value);
             int gecen = yerler.Values.Count(y => y.Hal == Hal.Gecti);
-            // Korumalı alan: geçen her uygulamayla şehirde bir grup pencere daha yanar.
             for (int i = 0; i < 6; i++) Oynat(Bul<UIElement>("Pencere" + i), UIElement.OpacityProperty, !acik ? 0.1 : i < gecen * 2 ? 1 : i == 5 ? 0.45 : 0.16, 500, gecen > 0 && acik ? 1500 + i * 90 : 0);
             Oynat(Bul<UIElement>("Kubbe"), UIElement.OpacityProperty, !acik ? 0.12 : gecen > 0 ? 1 : 0.55, 700);
             if (degisti) Oynat(Bul<UIElement>("Safak"), UIElement.OpacityProperty, acik ? 1 : 0, acik ? 1400 : 500);
             KapiYaz();
         }
 
-        /// <summary>Herkesin duracağı yer. Dar pencerede sıra kısalır, sığmayanlar "+3" diye yazılır.</summary>
         Dictionary<Satir, Yer> Yerlestir(IEnumerable<Satir> satirlar)
         {
             var d = new Dictionary<Satir, Yer>();
@@ -119,7 +110,6 @@ namespace Underpass
 
             double yigin = sol + 46; i = 0;
             foreach (var s in bos.Take(OndeSayisi)) d[s] = new Yer { Hal = Hal.Onde, X = yigin + 60 + i++ * 37, Y = Zemin - 8, Olcek = Orta };
-            // Yığın: altta beş, üstünde dört... her logo biraz yamuk durur.
             i = 0; int kat = 0, katta = YiginSirasi;
             var kucuk = bos.Skip(OndeSayisi).ToList(); int sigan = YiginSirasi * (YiginSirasi + 1) / 2;
             foreach (var s in kucuk.Take(sigan))
@@ -153,7 +143,7 @@ namespace Underpass
             }
             var eski = k.Yer; k.Yer = yeni;
             if (eski.Hal != Hal.Gecti && yeni.Hal == Hal.Gecti) { Gecir(k); return; }
-            if (eski.Hal == Hal.Gecti && yeni.Hal != Hal.Gecti) // kapatıldı: kapıdan geri yürümez, yerinde belirir
+            if (eski.Hal == Hal.Gecti && yeni.Hal != Hal.Gecti)
             {
                 if (k.Geciyor) { k.Geciyor = false; gecenler--; }
                 Koy(k, yeni);
@@ -165,7 +155,6 @@ namespace Underpass
             if (eski.Gorunur != yeni.Gorunur) Oynat(k.El, UIElement.OpacityProperty, yeni.Gorunur ? 1 : 0, 250);
         }
 
-        /// <summary>Hareketsiz yerleştirir, süren her hareketi bitirir.</summary>
         void Koy(Kisi k, Yer y)
         {
             Birak(k.Konum, TranslateTransform.XProperty, y.X); Birak(k.Konum, TranslateTransform.YProperty, y.Y);
@@ -178,7 +167,6 @@ namespace Underpass
 
         static void Birak(Animatable o, DependencyProperty p, double deger) { if (o == null) return; o.BeginAnimation(p, null); o.SetValue(p, deger); }
 
-        /// <summary>Kollar geçince havaya kalkar; yığındakinin kolu bacağı görünmez.</summary>
         void Durus(Kisi k, int ms)
         {
             bool mutlu = k.Yer.Hal == Hal.Gecti && !k.Geciyor;
@@ -192,7 +180,7 @@ namespace Underpass
         void Yuru(Kisi k, Yer eski)
         {
             var y = k.Yer;
-            bool yiginda = eski.Hal == Hal.Yigin && y.Hal == Hal.Yigin; // yığın yeniden dizilirken yürünmez, kayılır
+            bool yiginda = eski.Hal == Hal.Yigin && y.Hal == Hal.Yigin;
             int ms = yiginda ? 300 : (int)Math.Max(350, Math.Min(1500, Math.Abs(y.X - k.Konum.X) * 7.5));
             int bekle = eski.Hal == Hal.Sira && y.Hal == Hal.Sira ? siraBekler : 0;
             var duz = new SineEase { EasingMode = EasingMode.EaseInOut };
@@ -203,7 +191,6 @@ namespace Underpass
             Durus(k, 250);
         }
 
-        /// <summary>Bacakları verilen aralıklarda (başlangıç, bitiş, ...) sallar, gövdeyi her adımda hafifçe kaldırır.</summary>
         static void Adimla(Kisi k, int toplam, params int[] aralik)
         {
             if (!Hareketli) return;
@@ -228,17 +215,15 @@ namespace Underpass
 
         static LinearDoubleKeyFrame Kare(double deger, int ms) { return new LinearDoubleKeyFrame(deger, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(ms))); }
 
-        /// <summary>Kapıya yürür, taranır, perde açılınca korumalı alana geçer ve sevinir.</summary>
         void Gecir(Kisi k)
         {
             if (!Hareketli) { Koy(k, k.Yer); Oynat(k.El, UIElement.OpacityProperty, k.Yer.Gorunur ? 1 : 0, 0); return; }
             var hedef = k.Yer; double bas = k.Konum.X;
-            int once = gecenler * 1100; // kapıda biri varsa onun geçmesini bekler
+            int once = gecenler * 1100;
             int gelis = once + (int)Math.Max(0, Math.Min(900, Math.Abs(SiraBas - bas) * 6)), bekle = gelis + 520, bitis = bekle + (int)((hedef.X - SiraBas) * 7.5);
             k.Geciyor = true; gecenler++;
             Durus(k, 200); Oynat(k.El, UIElement.OpacityProperty, 1, 150, once);
             bool dolanir = gelis - once > 30; int varis = Math.Max(gelis - once, 1);
-            // Sıranın önünde değilse öndekinin önünden dolanır, üstüne basmaz.
             Oynat(k.Konum, TranslateTransform.YProperty, Zemin + (dolanir ? 9 : 0), varis, once); Oynat(k.Egim, RotateTransform.AngleProperty, 0, 200);
             foreach (var p in new[] { ScaleTransform.ScaleXProperty, ScaleTransform.ScaleYProperty }) Oynat(k.Olcek, p, 1, varis, once);
             Adimla(k, bitis, once, gelis, bekle, bitis);
@@ -250,13 +235,12 @@ namespace Underpass
                 k.Geciyor = false; gecenler--;
                 Durus(k, 160);
                 Kutla(hedef.X);
-                if (!k.Yer.Ayni(hedef)) Yuru(k, hedef); // o geçerken yenisi geldiyse yer açar
+                if (!k.Yer.Ayni(hedef)) Yuru(k, hedef);
                 else { Oynat(k.Konum, TranslateTransform.YProperty, Zemin, 250); Sevin(k); }
                 Oynat(k.El, UIElement.OpacityProperty, k.Yer.Gorunur ? 1 : 0, 250);
                 KapiYaz();
             };
             k.Konum.BeginAnimation(TranslateTransform.XProperty, a);
-            // Tarama çizgisi baştan ayağa iner.
             var c = Bul<UIElement>("Tarama");
             Bul<TranslateTransform>("TaramaYer").BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, 50, Sure(420)) { BeginTime = TimeSpan.FromMilliseconds(gelis + 40) });
             var o = new DoubleAnimationUsingKeyFrames { Duration = Sure(bekle) };
@@ -286,7 +270,6 @@ namespace Underpass
             kutlama.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(1, 0, Sure(850)) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseIn } });
         }
 
-        /// <summary>Sahneden çıkan (listeden silinen, bilgisayardan kaldırılan) solar.</summary>
         void Gonder(Kisi k)
         {
             if (k.Geciyor) { k.Geciyor = false; gecenler--; }
@@ -295,7 +278,6 @@ namespace Underpass
             k.El.BeginAnimation(UIElement.OpacityProperty, a);
         }
 
-        /// <summary>Kapı: kapalıyken kırmızı, açıkken sarı ve tarıyor, biri geçerken yeşil ve perde açık.</summary>
         void KapiYaz()
         {
             bool gecis = gecenler > 0;
@@ -308,7 +290,6 @@ namespace Underpass
             donuyor = false; Dondur();
         }
 
-        /// <summary>Pencere öndeyken tarayıcı çubuk iner çıkar, korumalı alandakiler arada bir zıplar.</summary>
         void Dondur()
         {
             bool don = acik && Hareketli && w.IsActive && alan.IsVisible;

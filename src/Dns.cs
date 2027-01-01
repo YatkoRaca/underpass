@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -14,18 +13,15 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace Underpass
 {
-    /// <summary>Sahte DNS cevabını tanır ve doğrusunu şifreli DNS ile sorar.</summary>
     static class Dns
     {
-        // Türk Telekom hattında 29.12.2026'da ölçülen engel sayfası adresleri. Başka sağlayıcılarınkini EngelAdresleriniOgren bulur.
         static volatile HashSet<IPAddress> engelAdresleri = new HashSet<IPAddress>
         {
             IPAddress.Parse("195.175.254.2"),
             IPAddress.Parse("2a01:358:4014:a00::3"),
         };
-        static readonly string[] sunucular = { "https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query", "https://1.0.0.1/dns-query" }; // Windows 7 ve 8.1'in şifreleme listesi 8.8.8.8'e uymuyor
+        static readonly string[] sunucular = { "https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query", "https://1.0.0.1/dns-query" };
 
-        /// <summary>Sorunun bittiği yer; mesaj tek soruluk düzgün bir cevap değilse -1.</summary>
         static int SoruSonu(byte[] m)
         {
             if (m.Length < 17 || (m[2] & 0x80) == 0 || Paket.Oku16(m, 4) != 1) return -1;
@@ -40,10 +36,6 @@ namespace Underpass
 
         public static bool EngelAdresi(byte[] a) { return engelAdresleri.Contains(new IPAddress(a)); }
 
-        /// <summary>
-        /// Her sağlayıcının engel sayfası başka adrestedir. Birbiriyle ilgisi olmayan iki engelli site aynı adresi veriyorsa o, engel sayfasıdır.
-        /// Yeni bir adres öğrenildiyse true, internet yoksa null. Ağ sorusu sorar, arka planda çağrılır.
-        /// </summary>
         public static bool? EngelAdresleriniOgren(Func<string, IPAddress[]> sor)
         {
             var engelsiz = sor("example.com");
@@ -56,7 +48,6 @@ namespace Underpass
             return true;
         }
 
-        /// <summary>Engelsiz site de aynı adresi veriyorsa bu bir otel ya da kafe ağının giriş sayfasıdır; ona dokunulmaz. Ev içi adresler de sayılmaz.</summary>
         internal static List<IPAddress> OrtakAdresler(IPAddress[] engelli1, IPAddress[] engelli2, IPAddress[] engelsiz)
         {
             var l = new List<IPAddress>();
@@ -68,7 +59,7 @@ namespace Underpass
         static bool GenelAdres(IPAddress a)
         {
             byte[] b = a.GetAddressBytes();
-            if (b.Length == 16) return (b[0] & 0xE0) == 0x20; // 2000::/3
+            if (b.Length == 16) return (b[0] & 0xE0) == 0x20;
             return b[0] != 0 && b[0] != 10 && b[0] != 127 && b[0] < 224 && !(b[0] == 192 && b[1] == 168) && !(b[0] == 172 && (b[1] & 0xF0) == 16)
                 && !(b[0] == 169 && b[1] == 254) && !(b[0] == 100 && (b[1] & 0xC0) == 64);
         }
@@ -85,7 +76,6 @@ namespace Underpass
             return false;
         }
 
-        /// <summary>Cevaptaki IPv4 ve IPv6 adresleri.</summary>
         public static IEnumerable<byte[]> Adresler(byte[] m)
         {
             int o = SoruSonu(m);
@@ -109,7 +99,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Sorulan ad, küçük harfle; mesaj bozuksa null.</summary>
         public static string SoruAdi(byte[] m)
         {
             int son = SoruSonu(m);
@@ -123,18 +112,16 @@ namespace Underpass
             return ad.ToString().ToLowerInvariant();
         }
 
-        /// <summary>Aynı sorunun gerçek cevabı; alınamazsa null.</summary>
         public static byte[] DogrusunuSor(byte[] sahte)
         {
             int son = SoruSonu(sahte);
             if (son < 0) return null;
             var soru = new byte[son];
             Buffer.BlockCopy(sahte, 0, soru, 0, son);
-            soru[0] = soru[1] = 0; soru[2] = 1; soru[3] = 0; // kimlik 0, özyineleme istenir
+            soru[0] = soru[1] = 0; soru[2] = 1; soru[3] = 0;
             for (int i = 6; i < 12; i++) soru[i] = 0;
             if (Paket.Oku16(sahte, son - 4) == 28)
             {
-                // IPv6 sorusuna "adres yok" denir: engelli siteler tek yoldan, IPv4'ten gider ve tik kapanınca kesilebilir.
                 soru[0] = sahte[0]; soru[1] = sahte[1]; soru[2] = 0x81; soru[3] = 0x80;
                 return soru;
             }
@@ -162,10 +149,6 @@ namespace Underpass
             return true;
         }
 
-        /// <summary>
-        /// Sunucuya adıyla değil adresiyle bağlanılır (ad açıkta gitse o da engellenebilirdi). Windows 8.1 ve öncesi sertifikadaki adresleri
-        /// tanımayıp "ad uymuyor" diyebilir; o zaman adresin sertifikada yazılı olduğuna burada bakılır. Başka hiçbir hata bağışlanmaz.
-        /// </summary>
         internal static bool SertifikaUygun(X509Certificate sertifika, SslPolicyErrors hata, string adres)
         {
             if (hata == SslPolicyErrors.None) return true;
@@ -175,7 +158,6 @@ namespace Underpass
             return false;
         }
 
-        /// <summary>Sertifikanın "diğer adlar" bölümünde bu IP adresi var mı?</summary>
         internal static bool AdresYazili(byte[] b, byte[] ip)
         {
             int o = 1;

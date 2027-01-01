@@ -1,11 +1,9 @@
-﻿# Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-# Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-# kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-# Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-# All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-# by hand or with AI tools. See LICENSE.
+﻿# Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+# Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+# Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+# Free to use. You are welcome to share the official package and to read the code.
+# Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
-# Underpass.ico üretir: duvarın altından geçen yol.
 Add-Type -AssemblyName System.Drawing
 $parca = foreach ($b in 16,20,24,32,48,64,256) {
     $bmp = New-Object Drawing.Bitmap $b,$b; $g = [Drawing.Graphics]::FromImage($bmp); $g.SmoothingMode = 'AntiAlias'; $g.ScaleTransform($b/64, $b/64)

@@ -1,13 +1,9 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
-// Farklı türden programlar tikle açılıp kapanıyor mu? Gerçek sürücü ve gerçek bağlantıyla dener, yaklaşık 1 dakika sürer.
-// Önce yönetici olarak: CanliTest.exe kumanda <dosya>   Sonra: node test/cesit.mjs <dosya> <geçici klasör>
-// Açık bir Underpass, GoodbyeDPI ya da zapret varken sonuç yanıltır.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -16,7 +12,6 @@ const [dosya, gecici] = process.argv.slice(2), pf = process.env.ProgramFiles, pf
 const siteler = ['discord.com', 'www.roblox.com'];
 const calis = (exe, arg, sure = 14000) => new Promise(r => execFile(exe, arg, { timeout: sure, windowsHide: true, maxBuffer: 1 << 26 }, (h, cikti) => r({ tamam: !h, cikti: String(cikti) })));
 let no = 0;
-// Tarayıcı, sayfanın kendi içeriğini getirebildiyse geçmiş sayılır; hata sayfasında bu adres yoktur.
 const tarayici = exe => async s => { const c = await calis(exe, ['--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + path.join(gecici, 'p' + no++), '--dump-dom', `https://${s}/`]); return c.cikti.length > 20000 && !/neterror|ERR_[A-Z_]+/.test(c.cikti.slice(0, 200000).match(/<body[^>]*>/)?.[0] ?? ''); };
 const curl = exe => async s => { const c = await calis(exe, ['-s', '-o', 'NUL', '-m', '9', '-w', '%{http_code} %{ssl_verify_result}', `https://${s}/`]); return c.tamam && !c.cikti.startsWith('000') && c.cikti.trim().endsWith(' 0'); };
 const programlar = [

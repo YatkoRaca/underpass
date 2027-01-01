@@ -196,6 +196,6 @@ Underpass 由独立开发者开发，并将保持免费。您可以通过 Kreosu
 
 ## 许可
 
-版权所有 © 2026 [YatkoRaca](https://github.com/YatkoRaca)。允许免费使用本程序，并允许在不修改的情况下分享。禁止出售、发布修改版本或将其冒充为他人作品。以 [LICENSE](../../LICENSE) 文件为准。Underpass 与 Discord、Roblox 和 Microsoft 没有关联。
+版权所有 © 2026-2027 [YatkoRaca](https://github.com/YatkoRaca)。允许免费使用本程序，并允许在不修改的情况下分享。禁止出售、发布修改版本或将其冒充为他人作品。以 [LICENSE](../../LICENSE) 文件为准。Underpass 与 Discord、Roblox 和 Microsoft 没有关联。
 
 [全部详细信息：测试、设置、删除和更多问题（英文）](../DETAILS.md)

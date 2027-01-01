@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -27,12 +26,11 @@ using Forms = System.Windows.Forms;
 
 namespace Underpass
 {
-    /// <summary>Listedeki satırın ekrandaki hali.</summary>
     class Satir : INotifyPropertyChanged
     {
         public readonly Uygulama Uygulama;
-        public readonly string Exe;        // bilgisayarda bulunduysa
-        public string SimgeAdi;            // Windows'un simgeyi bulduğu ad
+        public readonly string Exe;
+        public string SimgeAdi;
         readonly Action<Satir> degisti;
         ImageSource simge;
         public Satir(Uygulama u, Action<Satir> degisti, string exe = null) { Uygulama = u; this.degisti = degisti; Exe = exe; }
@@ -47,35 +45,22 @@ namespace Underpass
         public string Durum { get { return Yok ? Dil.M("tespitYok") : !Aktif ? Dil.M("kapali") : Gecti ? Dil.M("baglandi") : yenileniyor ? Dil.M("yenileniyor") : Dil.M(Goruldu ? "devrede" : "hazir"); } }
         public string DurumAcik { get { return Yok ? Dil.M("tespitYokAcik") : !Aktif ? "" : Dil.M(Gecti ? "baglandiAcik" : Goruldu ? "devredeAcik" : "hazirAcik"); } }
         public string DurumIpucu { get { return Aktif || Yok ? DurumAcik : null; } }
-        /// <summary>Kullanıcının listesinde mi, yoksa yalnızca bilgisayarda mı bulundu.</summary>
         public bool Secili { get; private set; }
         public bool Yeni { get; private set; }
         public bool Bekliyor { get { return Tik && !Gecti && !Goruldu; } }
         public bool Devrede { get { return Aktif && !Gecti && Goruldu; } }
         bool bulunamadi;
-        /// <summary>Bilgisayar tarandı, bu uygulama çıkmadı.</summary>
         public bool Bulunamadi { set { if (bulunamadi == value) return; bulunamadi = value; DurumDegisti(); } }
-        /// <summary>
-        /// Karoda "tespit edilemedi" yazar ve tiklenemez. Uygulama.Aktif değişmez: kurulum dosyası (DiscordSetup.exe) yine engeli aşar,
-        /// uygulama kurulunca da eski haliyle geri gelir. Bağlantısı görülen uygulama kurulu sayılır.
-        /// </summary>
         public bool Yok { get { return bulunamadi && !Gecti && !Goruldu; } }
         public bool Bulundu { get { return !Yok; } }
-        /// <summary>İnternete bağlandı, Underpass onu izliyor: karo yeşile döner, logosu kapıdan geçer. Engelli siteye gitmiş olması gerekmez.</summary>
         public bool Gecen { get { return Tik && (Gecti || Goruldu); } }
-        /// <summary>Karodaki anahtar.</summary>
         public bool Tik { get { return Aktif && !Yok; } set { if (!Yok) Aktif = value; } }
-        /// <summary>Bağlantısı görüldü, engele takılmadı.</summary>
         public bool Goruldu { get; private set; }
         public void Gorundu() { if (Goruldu || !Aktif) return; Goruldu = true; DurumDegisti(); }
-        /// <summary>Bu oturumda engelli bir siteye bağlandı.</summary>
         public bool Gecti { get; private set; }
-        /// <summary>Son geçişin anı; ondan önce açılmış işlem takılı değildir, bir süre çalışmıştır.</summary>
         public DateTime SonGecis { get; private set; }
-        /// <summary>Takılı olduğunun ilk görüldüğü an; kendiliğinden düzelmesi için biraz beklenir.</summary>
         public DateTime? IlkTakili;
         Islem takili; bool yenileniyor;
-        /// <summary>Doluysa karoda "Yeniden başlat" düğmesi çıkar.</summary>
         public Islem Takili { get { return takili; } set { if (takili == value) return; takili = value; DurumDegisti(); } }
         public bool Yenileniyor { get { return yenileniyor; } set { yenileniyor = value; DurumDegisti(); } }
         public Visibility TakiliGorunur { get { return takili != null ? Visibility.Visible : Visibility.Collapsed; } }
@@ -89,7 +74,6 @@ namespace Underpass
             set { if (Uygulama.Aktif == value) return; Uygulama.Aktif = value; Gecti = Goruldu = false; TakiliUnut(); Bildir("Aktif"); DurumDegisti(); degisti(this); }
         }
         public void Kullanildi(bool d) { if (d) SonGecis = DateTime.UtcNow; bool gorulmus = Goruldu; if (!d) Goruldu = false; if (Goruldu == gorulmus && Gecti == d && takili == null && !yenileniyor) return; Gecti = d; TakiliUnut(); DurumDegisti(); }
-        /// <summary>Durum ya da dil değişti.</summary>
         public void DurumDegisti() { if (Secili && Gunluk.Acik) Gunluk.Degisince("SCREEN " + Ad, (Yok ? "not detected" : !Aktif ? "off" : Gecti ? "connected" : yenileniyor ? "restarting" : Goruldu ? "active" : "ready") + (takili != null ? " (stuck, restart button shown)" : "")); foreach (string a in new[] { "Tik", "Bulundu", "Gecen", "Gecti", "Bekliyor", "Devrede", "Durum", "DurumAcik", "DurumIpucu", "SilGorunur", "SilAdi", "TakiliGorunur", "DurumGorunur", "YenidenAdi", "YenidenIpucu" }) Bildir(a); }
         public void Sec(bool secili, bool yeni)
         {
@@ -109,7 +93,7 @@ namespace Underpass
         readonly Action<Ayarlar> kaydet;
         readonly Motor motor = new Motor();
         readonly ObservableCollection<Satir> satirlar = new ObservableCollection<Satir>(), bulunanlar = new ObservableCollection<Satir>();
-        List<Satir> bulunanTum = new List<Satir>(); // seçilenler ve aramaya uymayanlar dahil
+        List<Satir> bulunanTum = new List<Satir>();
         List<Satir> secilmeyen = new List<Satir>();
         readonly CheckBox anaAnahtar;
         readonly TextBlock durum, durumAlt, hataMetni, bulunanBos;
@@ -121,7 +105,7 @@ namespace Underpass
         readonly DispatcherTimer takiliSayac = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         int takiliTur;
         bool takiliBakiyor;
-        readonly HashSet<Satir> denenenler = new HashSet<Satir>(); // anahtar açıldığından beri kendiliğinden yeniden başlatılanlar
+        readonly HashSet<Satir> denenenler = new HashSet<Satir>();
         DateTime sonKesif;
         bool araniyor, acik;
         readonly Border hataKutusu;
@@ -139,7 +123,6 @@ namespace Underpass
             this.bagis = bagis ?? BagisOku();
             this.ayarlar = ayarlar; this.kaydet = kaydet;
             Dil.Sec(ayarlar.Dil);
-            // Pencere işlemciyle çizilir: ekran kartı sürücüsü programa yüklenmez (15 MB daha az bellek) ve oyunun ekran kartına dokunulmaz.
             RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
             W = PencereYukle();
             Tema.Uygula(W, Tema.Koyu(ayarlar.Tema));
@@ -147,7 +130,7 @@ namespace Underpass
             if (olcek > 1)
             {
                 ((FrameworkElement)W.Content).LayoutTransform = new ScaleTransform(olcek, olcek);
-                Bul<FrameworkElement>("AyarKutu").LayoutTransform = new ScaleTransform(olcek, olcek); // ayrı penceredir, kendiliğinden büyümez
+                Bul<FrameworkElement>("AyarKutu").LayoutTransform = new ScaleTransform(olcek, olcek);
                 W.MinHeight = Math.Min(W.MinHeight * olcek, SystemParameters.WorkArea.Height);
                 W.MinWidth *= olcek; W.Width *= olcek; W.Height = Math.Min(W.Height * olcek, SystemParameters.WorkArea.Height);
             }
@@ -183,8 +166,8 @@ namespace Underpass
             W.Closing += Kapaniyor;
             W.IsVisibleChanged += delegate { BellegiBirak(); };
             W.StateChanged += delegate { BellegiBirak(); };
-            W.SourceInitialized += delegate { Tema.Uygula(W, Tema.Koyu(ayarlar.Tema)); }; // başlık çubuğu ancak şimdi boyanabilir
-            W.Activated += delegate { if (sonKesif != default(DateTime) && DateTime.UtcNow - sonKesif > TimeSpan.FromSeconds(30)) KesfiBaslat(); }; // arada kurulanlar
+            W.SourceInitialized += delegate { Tema.Uygula(W, Tema.Koyu(ayarlar.Tema)); };
+            W.Activated += delegate { if (sonKesif != default(DateTime) && DateTime.UtcNow - sonKesif > TimeSpan.FromSeconds(30)) KesfiBaslat(); };
             temaDegisti = (g, e) => { if (e.Category == UserPreferenceCategory.General || e.Category == UserPreferenceCategory.Accessibility || e.Category == UserPreferenceCategory.Color) W.Dispatcher.BeginInvoke(new Action(() => Tema.Uygula(W, Tema.Koyu(ayarlar.Tema)))); };
             SystemEvents.UserPreferenceChanged += temaDegisti;
             DilleriKur();
@@ -197,7 +180,6 @@ namespace Underpass
             using (var o = new StreamReader(Kaynak("Pencere.xaml")))
             {
                 string x = o.ReadToEnd();
-                // Windows'ta animasyonlar kapatılmışsa tikler de kaymadan yer değiştirir.
                 if (!Sahne.Hareketli) x = System.Text.RegularExpressions.Regex.Replace(x, "Duration=\"0:0:[0-9.]+\"", "Duration=\"0:0:0\"");
                 return (Window)XamlReader.Parse(x);
             }
@@ -228,13 +210,12 @@ namespace Underpass
                 kutu.Children.Add(d);
             }
             pencere.Closed += delegate { kapandi = DateTime.UtcNow; };
-            // Açıkken düğmeye basınca pencere önce kendiliğinden kapanır; aynı tıklama onu yeniden açmasın.
             ac.Click += delegate { if ((DateTime.UtcNow - kapandi).TotalMilliseconds > 250) pencere.IsOpen = true; };
             pencere.Opened += delegate { foreach (RadioButton d in kutu.Children) if (d.IsChecked == true) d.Focus(); };
             kutu.PreviewKeyDown += (g, e) =>
             {
                 if (e.Key == System.Windows.Input.Key.Escape) { pencere.IsOpen = false; ac.Focus(); e.Handled = true; }
-                var d = e.OriginalSource as RadioButton; // seçim düğmesi Enter'a kendiliğinden uymaz
+                var d = e.OriginalSource as RadioButton;
                 if (e.Key == System.Windows.Input.Key.Enter && d != null) { d.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, d)); e.Handled = true; }
             };
         }
@@ -248,7 +229,7 @@ namespace Underpass
             pencere.Closed += delegate { kapandi = DateTime.UtcNow; };
             ac.Click += delegate { if ((DateTime.UtcNow - kapandi).TotalMilliseconds > 250) { oku(); pencere.IsOpen = true; } };
             pencere.Opened += delegate { foreach (string ad in new[] { "TemaOto", "TemaAcik", "TemaKoyu" }) { var d = Bul<RadioButton>(ad); if (d.IsChecked == true) d.Focus(); } };
-            Action kapat = () => { pencere.IsOpen = false; ac.Focus(); }; // odak kaybolmasın
+            Action kapat = () => { pencere.IsOpen = false; ac.Focus(); };
             Bul<FrameworkElement>("AyarKutu").PreviewKeyDown += (g, e) => { if (e.Key == System.Windows.Input.Key.Escape) { kapat(); e.Handled = true; } };
             RoutedEventHandler degisti = (g, e) =>
             {
@@ -281,7 +262,6 @@ namespace Underpass
             Bul<TextBlock>("Surum").Text = "Underpass " + BuSurum.ToString(3);
         }
 
-        /// <summary>Açılamazsa nedeni ekranda yazar.</summary>
         bool GunluguAc()
         {
             try { Gunluk.Ac(); }
@@ -316,7 +296,6 @@ namespace Underpass
             DurumuYaz();
         }
 
-        /// <summary>Pencere genişledikçe yan yana daha çok karo sığar.</summary>
         void KaroSutunu()
         {
             var liste = Bul<ItemsControl>("Liste");
@@ -324,7 +303,6 @@ namespace Underpass
             if (p != null) p.Columns = Math.Max(2, (int)(liste.ActualWidth / 210));
         }
 
-        /// <summary>Açılan sayfa hafifçe kayarak gelir.</summary>
         static void KayarakGel(FrameworkElement e, double x, double y)
         {
             if (!Sahne.Hareketli) return;
@@ -332,7 +310,6 @@ namespace Underpass
             Sahne.Oynat(t, TranslateTransform.XProperty, 0, 320); Sahne.Oynat(t, TranslateTransform.YProperty, 0, 320); Sahne.Oynat(e, UIElement.OpacityProperty, 1, 260);
         }
 
-        /// <summary>Program açılınca, günde bir kez. Motor o sırada çalışmaktadır, ekran hiçbir şeyi bekletmez.</summary>
         internal void GunlukDestek(DateTime gun)
         {
             string bugun = gun.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
@@ -343,7 +320,6 @@ namespace Underpass
             elleAcildi = false; bagisEkrani.Goster(true);
         }
 
-        /// <summary>Açılıştan biraz sonra, ardından günde bir. İnternet yoksa sessizce geçilir.</summary>
         void SurumBak()
         {
             if (ayarlar.SurumSorma) return;
@@ -363,7 +339,7 @@ namespace Underpass
             string m = Dil.M("yeniSurum", yeniSurum);
             Bul<TextBlock>("SurumMetni").Text = m;
             if (W.IsVisible || tepsi == null || soylenen == yeniSurum) return;
-            soylenen = yeniSurum; // pencere kapalıyken bir kez saatin yanından söylenir
+            soylenen = yeniSurum;
             tepsi.ShowBalloonTip(5000, "Underpass", m, Forms.ToolTipIcon.Info);
         }
 
@@ -373,24 +349,22 @@ namespace Underpass
 
         void GezginAc(string ne)
         {
-            // Program yönetici izniyle çalışır, tarayıcı öyle açılmasın: adresi masaüstünün kendi Gezgin'i açar.
             try { using (System.Diagnostics.Process.Start(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), ne)) { } }
             catch (Exception e) { Hata(Dil.M("sayfaAcilamadi", e.Message)); }
         }
 
-        /// <summary>Sessiz: Windows'la birlikte açılınca pencere çıkmaz, program saatin yanında bekler.</summary>
         public void Basla(bool sessiz)
         {
             this.sessiz = sessiz;
             string gunlukHatasi = null;
-            if (ayarlar.GunlukTut && !GunluguAc()) { gunlukHatasi = hataMetni.Text; Bul<CheckBox>("AyarGunluk").IsChecked = false; } // motordan önce: açılış da yazılsın
+            if (ayarlar.GunlukTut && !GunluguAc()) { gunlukHatasi = hataMetni.Text; Bul<CheckBox>("AyarGunluk").IsChecked = false; }
             TepsiKur();
             if (sessiz) BellegiBirak(); else { W.Show(); KesfiBaslat(); }
             surumSayac.Start();
-            try { acilis.Yenile(); } catch (Exception) { } // izinli kopya eski kalsa da çalışır
-            if (ayarlar.MotorAcik) MotoruDurdur(); // geçen sefer düzgün kapanmamış
+            try { acilis.Yenile(); } catch (Exception) { }
+            if (ayarlar.MotorAcik) MotoruDurdur();
             if (ayarlar.Acik) AcKapat(true, false);
-            else try { Yerel.Denetle(AppDomain.CurrentDomain.BaseDirectory); } catch (MotorHatasi e) { Hata(e.Message, e.Antivirus); } // antivirüs sürücüyü sildiyse anahtar açılmadan söylenir
+            else try { Yerel.Denetle(AppDomain.CurrentDomain.BaseDirectory); } catch (MotorHatasi e) { Hata(e.Message, e.Antivirus); }
             if (ayarlar.OkumaHatasi != null && hataKutusu.Visibility != Visibility.Visible) Hata(ayarlar.OkumaHatasi);
             if (gunlukHatasi != null && hataKutusu.Visibility != Visibility.Visible) Hata(gunlukHatasi);
         }
@@ -410,7 +384,6 @@ namespace Underpass
             if (ac && motor.Calisiyor) { GunlukDestek(DateTime.Now); BenzeriniAra(); }
         }
 
-        /// <summary>Sürücü kendiliğinden durdu. Dosyası silinmişse neden budur; değilse yeniden açması söylenir.</summary>
         void SurucuDurdu(string h)
         {
             MotoruDurdur();
@@ -419,7 +392,6 @@ namespace Underpass
             DurumuYaz();
         }
 
-        /// <summary>Aynı işi yapan başka bir program açıksa ikisi aynı bağlantıyı birden bozabilir.</summary>
         void BenzeriniAra()
         {
             ThreadPool.QueueUserWorkItem(delegate
@@ -431,7 +403,6 @@ namespace Underpass
             });
         }
 
-        /// <summary>Kapanma anı saklanır: ondan önce açılmış uygulama engeli aşarak çalışıyor olabilir, kendiliğinden kapatılmaz.</summary>
         void MotoruDurdur()
         {
             motor.Durdur();
@@ -440,16 +411,12 @@ namespace Underpass
             if (ayarlar.OkumaHatasi == null) Kaydet();
         }
 
-        /// <summary>
-        /// Önceden açılıp engele takılmış uygulama var mı diye yarım dakika sık, sonra beş dakikaya kadar seyrek bakılır: uzun süredir takılı
-        /// duran Discord denemelerinin arasını açar, kısa aramada hiç görünmeyebilir.
-        /// </summary>
         void TakiliAra() { takiliTur = 0; takiliSayac.Interval = TimeSpan.FromSeconds(0.5); if (motor.Calisiyor) takiliSayac.Start(); else takiliSayac.Stop(); }
 
         void TakiliBak()
         {
-            foreach (var s in satirlar) if (s.Takili != null && !Yeniden.Yasiyor(s.Takili)) s.Takili = null; // kullanıcı kendisi kapatmış
-            if (++takiliTur == 1) takiliSayac.Interval = TimeSpan.FromSeconds(2); // ilk bakış hemen: önceden açık uygulama beklemeden yeşile döner
+            foreach (var s in satirlar) if (s.Takili != null && !Yeniden.Yasiyor(s.Takili)) s.Takili = null;
+            if (++takiliTur == 1) takiliSayac.Interval = TimeSpan.FromSeconds(2);
             if (takiliTur == 15) takiliSayac.Interval = TimeSpan.FromSeconds(5);
             if (takiliTur > 70) { if (!motor.Calisiyor || !satirlar.Any(s => s.Takili != null)) takiliSayac.Stop(); return; }
             if (takiliBakiyor) return;
@@ -474,7 +441,6 @@ namespace Underpass
                 if (s == null || !s.Aktif || s.Gecti || s.Yenileniyor || s.Takili != null || t.Kok == null) continue;
                 if (s.IlkTakili == null) s.IlkTakili = simdi;
                 if (simdi - s.IlkTakili < TimeSpan.FromSeconds(6)) continue;
-                // Bu açılışında bir kez bağlanmış olana (sesli sohbet ya da oyun sürüyor olabilir) ancak kullanıcı isterse dokunulur.
                 if (s.SonGecis < t.Kok.An && !(t.Kok.An <= ayarlar.SonDurus) && t.Kendiliginden(simdi) && denenenler.Add(s)) YenidenBaslat(s, t.Kok, s.Uygulama.Hazir && s.Ad == "Discord", true);
                 else s.Takili = t.Kok;
             }
@@ -493,7 +459,7 @@ namespace Underpass
                 W.Dispatcher.BeginInvoke(new Action(() =>
                 {
                     s.IlkTakili = null;
-                    if (!oldu && kendiliginden && Yeniden.Yasiyor(kok)) { s.Yenileniyor = false; s.Takili = kok; return; } // kapanmak istemedi, karar kullanıcının
+                    if (!oldu && kendiliginden && Yeniden.Yasiyor(kok)) { s.Yenileniyor = false; s.Takili = kok; return; }
                     if (!oldu) { s.Yenileniyor = false; Hata(Dil.M("yenidenOlmadi", s.Ad)); return; }
                     var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
                     t.Tick += delegate { t.Stop(); if (s.Yenileniyor) s.Yenileniyor = false; };
@@ -516,7 +482,6 @@ namespace Underpass
         {
             araniyor = false; sonKesif = DateTime.UtcNow;
             var eski = bulunanTum;
-            // Listeden silinmiş Discord ya da Roblox sonradan kurulduysa hazır tanımıyla, bütün klasörüyle geri sunulur.
             foreach (var u in Ayarlar.Varsayilan().Uygulamalar.Where(u => !satirlar.Any(s => s.Uygulama.Hazir && s.Ad == u.Ad)))
             {
                 var b = l.FirstOrDefault(x => u.Kapsar(x.Exe)); string exe = b != null ? b.Exe : Kesif.Yeri(u);
@@ -524,7 +489,6 @@ namespace Underpass
                 u.Aktif = false;
                 l = l.Where(x => !u.Kapsar(x.Exe)).Concat(new[] { new Bulunan { Uygulama = u, Exe = exe, Simge = b != null ? b.Simge : exe } }).OrderBy(x => x.Uygulama.Ad, StringComparer.CurrentCultureIgnoreCase).ToList();
             }
-            // Zaten bilinenlerin satırı (simgesi, seçimi) olduğu gibi kalır.
             bulunanTum = l.Select(b => eski.FirstOrDefault(s => s.Yol == b.Uygulama.Yollar[0]) ?? new Satir(b.Uygulama, SatirDegisti, b.Exe) { SimgeAdi = b.Simge }).ToList();
             foreach (var s in satirlar)
             {
@@ -534,10 +498,9 @@ namespace Underpass
                 s.Bulunamadi = yer == null;
             }
             Suz();
-            DurumuGoster(acik); // kurulu olmadığı şimdi anlaşılanlar
+            DurumuGoster(acik);
         }
 
-        /// <summary>Alttaki listeyi yeniler: henüz seçilmemiş ve aramaya uyanlar.</summary>
         void Suz()
         {
             string a = ara.Text.Trim();
@@ -551,13 +514,11 @@ namespace Underpass
             bulunanBos.Visibility = uyan.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        /// <summary>Sahnede bilgisayardaki bütün uygulamalar durur. Kurulu olmayan yer tutmaz.</summary>
         void SahneyiYaz()
         {
             sahne.Guncelle(satirlar.Where(s => !s.Yok).Concat(secilmeyen), acik);
         }
 
-        /// <summary>Türkçede I'nın küçüğü ı'dır; "instagram" yazınca Instagram da bulunsun diye iki kurala da bakılır.</summary>
         internal static bool Uyuyor(string ad, string aranan)
         {
             const CompareOptions o = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
@@ -576,10 +537,8 @@ namespace Underpass
             ListeDegisti();
         }
 
-        /// <summary>Satır yukarıdaki listeye taşınınca klavye odağı da onunla gider.</summary>
         void OdakVer(Satir s)
         {
-            // Fareyle tıklayanın baktığı yer kaymasın.
             var son = System.Windows.Input.InputManager.Current.MostRecentInputDevice;
             if (son is System.Windows.Input.MouseDevice || son is System.Windows.Input.TouchDevice || son is System.Windows.Input.StylusDevice) return;
             W.Dispatcher.BeginInvoke(new Action(() =>
@@ -625,10 +584,10 @@ namespace Underpass
         {
             if (m != null) Gunluk.Yaz("ERROR SHOWN: " + m);
             Bul<Button>("HataDugme").Visibility = antivirus ? Visibility.Visible : Visibility.Collapsed;
-            if (m != null) bagisEkrani.Kapat(); // hata ana sayfada yazar
-            hataKutusu.Visibility = m == null ? Visibility.Collapsed : Visibility.Visible; // önce görünür: ekran okuyucu metni ancak o zaman okur
+            if (m != null) bagisEkrani.Kapat();
+            hataKutusu.Visibility = m == null ? Visibility.Collapsed : Visibility.Visible;
             hataMetni.Text = m ?? "";
-            if (m != null && tepsi != null && !W.IsVisible) tepsi.ShowBalloonTip(5000, "Underpass", m, Forms.ToolTipIcon.Warning); // pencere kapalıyken saatin yanından söylenir
+            if (m != null && tepsi != null && !W.IsVisible) tepsi.ShowBalloonTip(5000, "Underpass", m, Forms.ToolTipIcon.Warning);
         }
 
         Satir SatirBul(Uygulama u) { return satirlar.FirstOrDefault(x => x.Ad == u.Ad && x.Uygulama.Yollar.SequenceEqual(u.Yollar)); }
@@ -638,7 +597,7 @@ namespace Underpass
             var s = SatirBul(u);
             if (s == null || !acik || !s.Aktif) return;
             bool yeni = !s.Gecti;
-            s.Kullanildi(true); // son geçiş anı her seferinde tazelenir
+            s.Kullanildi(true);
             if (yeni) DurumuGoster(acik);
         }
 
@@ -703,11 +662,9 @@ namespace Underpass
                 if (oyun != null) { oyun.Uygulama.Aktif = true; Ekle(oyun.Uygulama, oyun.Exe); return; }
                 Uri dosya;
                 if (yol.StartsWith("file:", StringComparison.OrdinalIgnoreCase) && Uri.TryCreate(yol, UriKind.Absolute, out dosya)) yol = dosya.LocalPath;
-                // Web ya da ağ adresine giden kısayol: program yönetici izniyle çalışır, başkasının sunucusuna bağlanmasın.
                 if (!System.Text.RegularExpressions.Regex.IsMatch(yol, @"^[A-Za-z]:\\") || !File.Exists(yol)) yol = "";
             }
             if (yol == "") { Hata(Dil.M("kisayolYanlis")); return; }
-            // Seçilen yol bir bağlantıdan geçiyorsa (junction, subst) Windows çalışan programı asıl yoluyla bildirir; o saklanır.
             string asil = Yerel.ProgramYolu(yol);
             if (asil == null) { Hata(Dil.M("exeDegil")); return; }
             var yeni = Uygulama.ExedenYap(asil);
@@ -718,10 +675,9 @@ namespace Underpass
         void Ekle(Uygulama yeni, string secilen)
         {
             Hata(null);
-            if (!yeni.Kapsar(secilen)) secilen = yeni.Yollar[0]; // Opera: launcher.exe değil opera.exe
+            if (!yeni.Kapsar(secilen)) secilen = yeni.Yollar[0];
             var var = satirlar.FirstOrDefault(s => s.Uygulama.Kapsar(secilen));
             if (var != null) { var.Aktif = true; Hata(Dil.M("zatenListede", var.Ad)); return; }
-            // Bilgisayarda bulunanlardan biriyse onun adı ve simgesi kullanılır.
             var bulunan = bulunanTum.FirstOrDefault(s => !s.Secili && (s.Yol.Equals(yeni.Yollar[0], StringComparison.OrdinalIgnoreCase) || (yeni.Kapsar(s.Exe) && s.Uygulama.Kapsar(secilen))));
             if (bulunan != null) { bulunan.Aktif = true; return; }
             var satir = YeniSatir(yeni, null, true);
@@ -760,7 +716,6 @@ namespace Underpass
             W.Activate();
         }
 
-        /// <summary>Pencere gizlenince çizim için tutulan bellek Windows'a geri verilir; motor kendi kullandığını hemen geri alır.</summary>
         void BellegiBirak()
         {
             if (W.IsVisible && W.WindowState != WindowState.Minimized) return;
@@ -768,14 +723,13 @@ namespace Underpass
             t.Tick += delegate
             {
                 t.Stop();
-                if (W.IsVisible && W.WindowState != WindowState.Minimized) return; // arada geri açıldı
+                if (W.IsVisible && W.WindowState != WindowState.Minimized) return;
                 GC.Collect();
                 Yerel.BellegiBirak();
             };
             t.Start();
         }
 
-        /// <summary>Açıkken çarpı işareti pencereyi saate yakın simgeye küçültür; kapalıyken programdan çıkar.</summary>
         void Kapaniyor(object g, CancelEventArgs e)
         {
             if (!cikiyor && motor.Calisiyor && tepsi != null)

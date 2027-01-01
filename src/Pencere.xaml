@@ -1,10 +1,9 @@
 <!--
-  Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-  Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-  kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-  Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-  All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-  by hand or with AI tools. See LICENSE.
+  Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+  Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+  Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+  Free to use. You are welcome to share the official package and to read the code.
+  Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 -->
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -13,10 +12,8 @@
         FontFamily="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Ideal">
   <Window.Resources>
-    <!-- Bahnschrift: trafik levhalarının yazısı DIN 1451, Windows'la gelir. Dar ve kalın hali levhadaki gibi. -->
     <FontFamily x:Key="Levha">Bahnschrift, Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI</FontFamily>
 
-    <!-- Bayraklar, 30x20 -->
     <DrawingImage x:Key="Bayrak.tr"><DrawingImage.Drawing><DrawingGroup ClipGeometry="M2,0 H28 A2,2 0 0 1 30,2 V18 A2,2 0 0 1 28,20 H2 A2,2 0 0 1 0,18 V2 A2,2 0 0 1 2,0 Z"><GeometryDrawing Brush="#E30A17" Geometry="M0,0 H30 V20 H0 Z"/><GeometryDrawing Brush="#FFFFFF" Geometry="M5,10 A5,5 0 1 0 15,10 A5,5 0 1 0 5,10 Z"/><GeometryDrawing Brush="#E30A17" Geometry="M7.25,10 A4,4 0 1 0 15.25,10 A4,4 0 1 0 7.25,10 Z"/><GeometryDrawing Brush="#FFFFFF" Geometry="M13.6,10 L15.4,9.42 L15.4,7.53 L16.51,9.06 L18.3,8.47 L17.19,10 L18.3,11.53 L16.51,10.94 L15.4,12.47 L15.4,10.58 Z"/></DrawingGroup></DrawingImage.Drawing></DrawingImage>
     <DrawingImage x:Key="Bayrak.en"><DrawingImage.Drawing><DrawingGroup ClipGeometry="M2,0 H28 A2,2 0 0 1 30,2 V18 A2,2 0 0 1 28,20 H2 A2,2 0 0 1 0,18 V2 A2,2 0 0 1 2,0 Z"><GeometryDrawing Brush="#012169" Geometry="M0,0 H30 V20 H0 Z"/><GeometryDrawing Geometry="M0,0 L30,20 M30,0 L0,20"><GeometryDrawing.Pen><Pen Brush="#FFFFFF" Thickness="4"/></GeometryDrawing.Pen></GeometryDrawing><DrawingGroup ClipGeometry="M15,10 H30 V20 Z M15,10 V20 H0 Z M15,10 H0 V0 Z M15,10 V0 H30 Z"><GeometryDrawing Geometry="M0,0 L30,20 M30,0 L0,20"><GeometryDrawing.Pen><Pen Brush="#C8102E" Thickness="2.7"/></GeometryDrawing.Pen></GeometryDrawing></DrawingGroup><GeometryDrawing Geometry="M15,0 V20 M0,10 H30"><GeometryDrawing.Pen><Pen Brush="#FFFFFF" Thickness="6.7"/></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Geometry="M15,0 V20 M0,10 H30"><GeometryDrawing.Pen><Pen Brush="#C8102E" Thickness="4"/></GeometryDrawing.Pen></GeometryDrawing></DrawingGroup></DrawingImage.Drawing></DrawingImage>
     <DrawingImage x:Key="Bayrak.de"><DrawingImage.Drawing><DrawingGroup ClipGeometry="M2,0 H28 A2,2 0 0 1 30,2 V18 A2,2 0 0 1 28,20 H2 A2,2 0 0 1 0,18 V2 A2,2 0 0 1 2,0 Z"><GeometryDrawing Brush="#000000" Geometry="M0,0 H30 V6.67 H0 Z"/><GeometryDrawing Brush="#DD0000" Geometry="M0,6.67 H30 V13.34 H0 Z"/><GeometryDrawing Brush="#FFCE00" Geometry="M0,13.34 H30 V20 H0 Z"/></DrawingGroup></DrawingImage.Drawing></DrawingImage>
@@ -45,7 +42,6 @@
       </Setter>
     </Style>
 
-    <!-- Açma kapama. Açıkken top yeşile, trafik ışığındaki "geç"e döner. -->
     <Style x:Key="Anahtar" TargetType="CheckBox">
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource OdakYuvarlak}"/>
@@ -151,7 +147,6 @@
       </Setter>
     </Style>
 
-    <!-- Sahnenin üstündeki düğmeler -->
     <Style x:Key="SahneDugme" TargetType="Button">
       <Setter Property="Foreground" Value="{DynamicResource SahneYazi}"/>
       <Setter Property="Cursor" Value="Hand"/>
@@ -235,7 +230,6 @@
       </Grid>
     </DataTemplate>
 
-    <!-- Yürüyen uygulama: gövdesi kendi logosu. Alt orta noktası yere basar. -->
     <DataTemplate x:Key="Kisi">
       <Canvas Width="38" Height="50">
         <Ellipse x:Name="Golge" Canvas.Left="2" Canvas.Top="46" Width="36" Height="8" Fill="#50000000"/>
@@ -252,7 +246,6 @@
       </Canvas>
     </DataTemplate>
 
-    <!-- Seçilen uygulama -->
     <DataTemplate x:Key="Karo">
       <Border x:Name="Zemin" Margin="5" Height="112" CornerRadius="12" Background="{DynamicResource Yuzey}" BorderBrush="{DynamicResource Cizgi}" BorderThickness="1.5" RenderTransformOrigin="0.5,0.5">
         <Border.RenderTransform><TransformGroup><ScaleTransform x:Name="Buyu"/><TranslateTransform x:Name="Kalk"/></TransformGroup></Border.RenderTransform>
@@ -313,7 +306,6 @@
       </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Bilgisayarda bulunan, henüz seçilmemiş uygulama -->
     <DataTemplate x:Key="SatirSablonu">
       <Border x:Name="Zemin" Padding="10,0" MinHeight="48" CornerRadius="8" Background="Transparent">
         <DockPanel>
@@ -342,7 +334,6 @@
       </Setter>
     </Style>
 
-    <!-- Çubuk listenin üstüne binmez, kenardaki boşlukta durur; görünüp kaybolması listeyi oynatmaz. -->
     <ControlTemplate x:Key="Kaydirma" TargetType="ScrollViewer">
       <Grid>
         <ScrollContentPresenter Margin="{TemplateBinding Padding}"/>
@@ -351,8 +342,6 @@
       </Grid>
     </ControlTemplate>
 
-    <!-- Destekçiler: kupa ve kürsü basamağı -->
-    <!-- Bağış düğmesi: hepsi aynı boyda; BorderBrush üstüne gelince görünen renktir -->
     <Style x:Key="Kademe" TargetType="Button">
       <Setter Property="Foreground" Value="{DynamicResource Yazi}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Height" Value="104"/><Setter Property="Margin" Value="5"/>
       <Setter Property="FocusVisualStyle" Value="{StaticResource Odak}"/><Setter Property="ToolTip" Value="{DynamicResource M.destekIpucu}"/>
@@ -385,12 +374,10 @@
 
   <Grid x:Name="Kok">
   <DockPanel>
-    <!-- Güvenlik kontrolü: solda uygulamalar, ortada kapı ve sırası, sağda korumalı alan. Yol 132 ile 176 arasında, derinlik yönü sağa 28, yukarı 44. -->
     <Grid x:Name="SahneAlani" DockPanel.Dock="Top" Height="196" ClipToBounds="True" FlowDirection="LeftToRight">
       <Rectangle Fill="{DynamicResource Gok}"/>
       <Grid Height="118" VerticalAlignment="Top" Visibility="{DynamicResource SusGorunur}">
         <Rectangle Fill="{DynamicResource Ufuk}"/>
-        <!-- Açılınca korumalı alanda gün ağarır -->
         <Rectangle x:Name="Safak" Opacity="0" Fill="{DynamicResource Gunes}"/>
       </Grid>
       <Rectangle Fill="{DynamicResource Yeralti}" Margin="0,118,0,0"/>
@@ -407,30 +394,24 @@
           <Path x:Name="Pencere4" Fill="{DynamicResource SehirIsik}" Opacity="0.1" Data="M346,103 h2.6 v3.6 h-2.6 Z M370,99 h2.6 v3.6 h-2.6 Z M364,107 h2.6 v3.6 h-2.6 Z M425,83 h2.6 v3.6 h-2.6 Z M441,95 h2.6 v3.6 h-2.6 Z M482,107 h2.6 v3.6 h-2.6 Z M526,107 h2.6 v3.6 h-2.6 Z M572,79 h2.6 v3.6 h-2.6 Z M603,78 h2.6 v3.6 h-2.6 Z M643,83 h2.6 v3.6 h-2.6 Z M664,68 h2.6 v3.6 h-2.6 Z M664,76 h2.6 v3.6 h-2.6 Z M670,76 h2.6 v3.6 h-2.6 Z M670,92 h2.6 v3.6 h-2.6 Z M698,76 h2.6 v3.6 h-2.6 Z M728,97 h2.6 v3.6 h-2.6 Z M756,82 h2.6 v3.6 h-2.6 Z M762,82 h2.6 v3.6 h-2.6 Z M784,104 h2.6 v3.6 h-2.6 Z M804,78 h2.6 v3.6 h-2.6 Z M804,86 h2.6 v3.6 h-2.6 Z M827,63 h2.6 v3.6 h-2.6 Z M839,71 h2.6 v3.6 h-2.6 Z M845,79 h2.6 v3.6 h-2.6 Z M833,87 h2.6 v3.6 h-2.6 Z M833,95 h2.6 v3.6 h-2.6 Z M827,103 h2.6 v3.6 h-2.6 Z M915,72 h2.6 v3.6 h-2.6 Z M921,80 h2.6 v3.6 h-2.6 Z M944,86 h2.6 v3.6 h-2.6 Z M938,102 h2.6 v3.6 h-2.6 Z M979,89 h2.6 v3.6 h-2.6 Z M997,60 h2.6 v3.6 h-2.6 Z M997,92 h2.6 v3.6 h-2.6 Z M1030,77 h2.6 v3.6 h-2.6 Z M1048,77 h2.6 v3.6 h-2.6 Z M1042,85 h2.6 v3.6 h-2.6 Z M1030,93 h2.6 v3.6 h-2.6 Z M1077,83 h2.6 v3.6 h-2.6 Z M1065,99 h2.6 v3.6 h-2.6 Z M1071,99 h2.6 v3.6 h-2.6 Z M1090,91 h2.6 v3.6 h-2.6 Z"/>
           <Path x:Name="Pencere5" Fill="{DynamicResource SehirIsik}" Opacity="0.1" Data="M376,107 h2.6 v3.6 h-2.6 Z M407,81 h2.6 v3.6 h-2.6 Z M407,97 h2.6 v3.6 h-2.6 Z M425,99 h2.6 v3.6 h-2.6 Z M459,87 h2.6 v3.6 h-2.6 Z M465,87 h2.6 v3.6 h-2.6 Z M514,91 h2.6 v3.6 h-2.6 Z M520,91 h2.6 v3.6 h-2.6 Z M514,99 h2.6 v3.6 h-2.6 Z M548,79 h2.6 v3.6 h-2.6 Z M554,79 h2.6 v3.6 h-2.6 Z M554,87 h2.6 v3.6 h-2.6 Z M578,79 h2.6 v3.6 h-2.6 Z M584,79 h2.6 v3.6 h-2.6 Z M578,87 h2.6 v3.6 h-2.6 Z M572,103 h2.6 v3.6 h-2.6 Z M609,94 h2.6 v3.6 h-2.6 Z M629,80 h2.6 v3.6 h-2.6 Z M649,59 h2.6 v3.6 h-2.6 Z M643,91 h2.6 v3.6 h-2.6 Z M649,91 h2.6 v3.6 h-2.6 Z M649,99 h2.6 v3.6 h-2.6 Z M682,92 h2.6 v3.6 h-2.6 Z M704,100 h2.6 v3.6 h-2.6 Z M716,105 h2.6 v3.6 h-2.6 Z M756,58 h2.6 v3.6 h-2.6 Z M750,90 h2.6 v3.6 h-2.6 Z M756,90 h2.6 v3.6 h-2.6 Z M778,96 h2.6 v3.6 h-2.6 Z M804,102 h2.6 v3.6 h-2.6 Z M827,87 h2.6 v3.6 h-2.6 Z M874,91 h2.6 v3.6 h-2.6 Z M921,72 h2.6 v3.6 h-2.6 Z M921,104 h2.6 v3.6 h-2.6 Z M950,86 h2.6 v3.6 h-2.6 Z M950,102 h2.6 v3.6 h-2.6 Z M967,81 h2.6 v3.6 h-2.6 Z M1009,92 h2.6 v3.6 h-2.6 Z M997,100 h2.6 v3.6 h-2.6 Z M1024,77 h2.6 v3.6 h-2.6 Z M1024,93 h2.6 v3.6 h-2.6 Z M1030,101 h2.6 v3.6 h-2.6 Z M1077,99 h2.6 v3.6 h-2.6 Z M1096,91 h2.6 v3.6 h-2.6 Z"/>
         </Canvas>
-        <!-- Yol: üstü, ön kenarı, karo çizgileri -->
         <Rectangle Canvas.Left="-600" Canvas.Top="132" Width="1700" Height="44" Fill="{DynamicResource Yol}"/>
         <Path Fill="{DynamicResource KorumaliYol}" Data="M284,176 L312,132 H1100 V176 Z"/>
         <Path Stroke="{DynamicResource YolKenari}" StrokeThickness="1" Opacity="0.16" Data="M-604,176 l28,-44 M-556,176 l28,-44 M-508,176 l28,-44 M-460,176 l28,-44 M-412,176 l28,-44 M-364,176 l28,-44 M-316,176 l28,-44 M-268,176 l28,-44 M-220,176 l28,-44 M-172,176 l28,-44 M-124,176 l28,-44 M-76,176 l28,-44 M-28,176 l28,-44 M20,176 l28,-44 M68,176 l28,-44 M116,176 l28,-44 M164,176 l28,-44 M212,176 l28,-44 M260,176 l28,-44 M308,176 l28,-44 M356,176 l28,-44 M404,176 l28,-44 M452,176 l28,-44 M500,176 l28,-44 M548,176 l28,-44 M596,176 l28,-44 M644,176 l28,-44 M692,176 l28,-44 M740,176 l28,-44 M788,176 l28,-44 M836,176 l28,-44 M884,176 l28,-44 M932,176 l28,-44 M980,176 l28,-44 M1028,176 l28,-44 M-600,154 H1100"/>
         <Rectangle Canvas.Left="-600" Canvas.Top="176" Width="1700" Height="9" Fill="{DynamicResource YolOnu}"/>
         <Path Stroke="{DynamicResource YolKenari}" StrokeThickness="1.4" Data="M-600,176 H1100"/>
         <Path Stroke="{DynamicResource YolKenari}" StrokeThickness="1" Opacity="0.5" Data="M-600,132 H1100"/>
-        <!-- Kapının uzak direği: yürüyenlerin arkasında kalır -->
         <Rectangle Canvas.Left="283" Canvas.Top="52" Width="16" Height="87" Fill="{DynamicResource DuvarKoyu}"/>
         <Path Fill="{DynamicResource DuvarGolge}" Data="M299,139 V52 L304,44 V131 Z"/>
-        <!-- Korumalı alanın kubbesi -->
         <Canvas x:Name="Kubbe" Opacity="0.12" Visibility="{DynamicResource SusGorunur}">
           <Path Stroke="{DynamicResource KubbeCizgi}" Fill="{DynamicResource KubbeIci}" StrokeThickness="1.6" Data="M312,150 C312,28 508,28 508,150"/>
           <Path Fill="{DynamicResource SahneYesil}" Data="M410,46 L422,50 V60 C422,68 416,73 410,76 C404,73 398,68 398,60 V50 Z"/>
           <Path Stroke="{DynamicResource KalkanCizgi}" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M404.5,60.5 L408.5,64.5 L416,56.5"/>
         </Canvas>
         <Canvas x:Name="Kisiler"/>
-        <!-- Tarama çizgisi -->
         <Rectangle x:Name="Tarama" Canvas.Left="208" Canvas.Top="108" Width="56" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource SahneYesil}" Opacity="0"><Rectangle.RenderTransform><TranslateTransform x:Name="TaramaYer"/></Rectangle.RenderTransform></Rectangle>
-        <!-- Kapının perdesi ve üstünde gezen çubuk -->
         <Path x:Name="PerdeKapali" Fill="{DynamicResource Engel}" Opacity="0.5" Data="M272,170 V92 L294,58 V136 Z"/>
         <Path x:Name="PerdeAcik" Fill="{DynamicResource Lamba}" Opacity="0" Data="M272,170 V92 L294,58 V136 Z"/>
         <Path x:Name="Cubuk" Stroke="{DynamicResource Lamba}" StrokeThickness="2.4" Opacity="0" Data="M272,102 L294,68"><Path.RenderTransform><TranslateTransform x:Name="CubukYer"/></Path.RenderTransform></Path>
-        <!-- Kapının üstü ve yakın direği: yürüyenlerin önünde -->
         <Path Fill="{DynamicResource DuvarAcik}" Data="M260,82 H276 L304,38 H288 Z"/>
         <Path Fill="{DynamicResource DuvarKoyu}" Data="M276,82 L304,38 V52 L276,96 Z"/>
         <Rectangle Canvas.Left="260" Canvas.Top="82" Width="16" Height="94" Fill="{DynamicResource Duvar}"/>
@@ -440,7 +421,6 @@
         <Ellipse x:Name="IsikKapali" Canvas.Left="264.5" Canvas.Top="89.5" Width="7" Height="7" Fill="{DynamicResource Engel}"/>
         <Ellipse x:Name="IsikAcik" Canvas.Left="264.5" Canvas.Top="98.5" Width="7" Height="7" Fill="{DynamicResource Lamba}" Opacity="0"/>
         <Ellipse x:Name="IsikGecis" Canvas.Left="264.5" Canvas.Top="107.5" Width="7" Height="7" Fill="{DynamicResource SahneYesil}" Opacity="0"/>
-        <!-- Geçenin sevinci -->
         <Canvas x:Name="Kutlama" Opacity="0"><Canvas.RenderTransform><ScaleTransform x:Name="KutlamaBoy"/></Canvas.RenderTransform>
           <Path Stroke="{DynamicResource Altin}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M-30,-16 l-4,-3 M0,-34 v-5 M30,-16 l4,-3 M-34,8 l-5,1"/>
           <Path Stroke="{DynamicResource SahneYesil}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M-17,-28 l-2,-4 M17,-28 l2,-4 M34,8 l5,1"/>
@@ -449,7 +429,6 @@
         <TextBlock x:Name="SiraFazla" Width="60" TextAlignment="Center" Canvas.Top="88" FontFamily="{StaticResource Levha}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource SahneYazi}"/>
         <TextBlock x:Name="SagFazla" Width="60" TextAlignment="Center" Canvas.Top="88" FontFamily="{StaticResource Levha}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource SahneYazi}"/>
       </Canvas>
-      <!-- Destek: arada bir sallanan altın dolar -->
       <Button x:Name="DestekAc" Visibility="Collapsed" Style="{StaticResource SahneDugme}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,8,0,0" ToolTip="{DynamicResource M.bedava}" AutomationProperties.Name="{DynamicResource M.destekOl}">
         <StackPanel Orientation="Horizontal">
           <Grid Width="22" Height="22" Margin="-2,0,7,0" RenderTransformOrigin="0.5,0.5">
@@ -511,7 +490,6 @@
               </DockPanel>
             <Border BorderBrush="{DynamicResource Cizgi}" BorderThickness="0,1,0,0" Margin="0,16,0,0" Padding="0,12,0,0">
               <StackPanel>
-                <!-- UYARI: Sahibinin adı ve telif bildirimi. Kaldırmak ya da değiştirmek yasaktır (LICENSE). / Copyright notice: do not remove or replace, by hand or with AI. -->
                 <TextBlock x:Name="Surum" FontWeight="SemiBold" FlowDirection="LeftToRight" HorizontalAlignment="Left"/>
                 <TextBlock Text="{DynamicResource M.hak}" FontSize="12.5" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap"/>
                 <TextBlock Text="WinDivert © basil, LGPLv3 / GPLv2 (WinDivert-LICENSE.txt)" FontSize="12.5" Foreground="{DynamicResource Soluk}" TextWrapping="Wrap" FlowDirection="LeftToRight" HorizontalAlignment="Left" Margin="0,4,0,0"/>
@@ -585,7 +563,6 @@
     </DockPanel>
   </DockPanel>
 
-  <!-- Destek ekranı: her şeyin üstünde, arkada program çalışmaya devam eder -->
   <Grid x:Name="BagisEkrani" Visibility="Collapsed" Background="#C8061019" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained">
     <Border x:Name="BagisKart" Focusable="True" FocusVisualStyle="{x:Null}" MaxWidth="456" Margin="18" VerticalAlignment="Center" Background="{DynamicResource Arka}" BorderBrush="{DynamicResource Soluk}" BorderThickness="1" CornerRadius="20" AutomationProperties.Name="{DynamicResource M.bedava}">
       <DockPanel Margin="10,16,10,18">

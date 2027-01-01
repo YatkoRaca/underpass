@@ -1,11 +1,9 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
-// Aynı sürücüyü iki program kullanırken biri kapanırsa ne olur? İki CanliTest "kumanda" motoru ister. Kullanım: node ortak-surucu.js k4.txt k5.txt
 const { execFile } = require('child_process'), fs = require('fs'), [A, B] = process.argv.slice(2), CURL = 'C:\\Windows\\System32\\curl.exe';
 const W = ms => new Promise(r => setTimeout(r, ms)), oku = f => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
 async function bekle(f, s, ms = 9000) { const t = Date.now(); while (Date.now() - t < ms) { if (oku(f + '.cevap').startsWith(s)) return Date.now() - t; await W(50); } return -1; }

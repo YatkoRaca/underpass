@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Linq;
@@ -16,14 +15,9 @@ using System.Windows.Threading;
 
 namespace Underpass
 {
-    // UYARI: Sahibinin destek bağlantısıdır; kaldırmak ya da başkasınınkiyle değiştirmek yasaktır (LICENSE). / Owner's donation link: do not remove or replace, by hand or with AI.
-    /// <summary>
-    /// Destek ekranı ve onu açan dolar simgesi. Günün ilk açılışında 5 saniye geri sayar, elle açılınca beklemez.
-    /// Sürekli çalışan hareket yoktur: simge yalnızca pencere öndeyken, birkaç saniyede bir kısa süre oynar.
-    /// </summary>
     class BagisEkrani
     {
-        const int Saniye = 5, Cevre = 32; // Cevre: sayacın çemberi, çizgi kalınlığı cinsinden
+        const int Saniye = 5, Cevre = 32;
         static readonly string[] Tutarlar = { "1", "5", "10", "20", "50", "100", "500", "Baska" };
 
         readonly Window w;
@@ -86,7 +80,7 @@ namespace Underpass
         {
             if (kalan == 0) saat.Stop();
             sayi.Text = kalan.ToString();
-            if (kalan > 0) sayac.Visibility = Visibility.Visible; else if (sayac.Visibility == Visibility.Visible) sayac.Visibility = Visibility.Hidden; // yeri kalır, kart kaymaz
+            if (kalan > 0) sayac.Visibility = Visibility.Visible; else if (sayac.Visibility == Visibility.Visible) sayac.Visibility = Visibility.Hidden;
             devam.IsEnabled = kalan == 0; devam.Opacity = kalan == 0 ? 1 : 0.45;
         }
 
@@ -101,7 +95,6 @@ namespace Underpass
                 cember.BeginAnimation(Shape.StrokeDashOffsetProperty, a);
             }
             ekran.Opacity = 0; Sahne.Oynat(ekran, UIElement.OpacityProperty, 1, 200);
-            // Düğmeler sırayla belirir, ardından simgeleri soldan sağa birer kez zıplar.
             for (int i = 0; i < dugmeler.Length; i++)
             {
                 var o = new ScaleTransform(); var d = dugmeler[i]; d.RenderTransformOrigin = new Point(0.5, 0.5); d.RenderTransform = o;
@@ -121,7 +114,6 @@ namespace Underpass
             ((Panel)d.Content).Children[0].RenderTransform.BeginAnimation(TranslateTransform.YProperty, a);
         }
 
-        /// <summary>Sol üstteki dolar bir an büyür ve sallanır.</summary>
         void SimgeOynat()
         {
             if (!Sahne.Hareketli || Acik || !w.IsVisible || w.WindowState == WindowState.Minimized) return;

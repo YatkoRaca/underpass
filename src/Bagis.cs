@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -12,17 +11,13 @@ using System.Web.Script.Serialization;
 
 namespace Underpass
 {
-    // UYARI: Sahibinin destek bağlantısıdır; kaldırmak ya da başkasınınkiyle değiştirmek yasaktır (LICENSE). / Owner's donation link: do not remove or replace, by hand or with AI.
-    /// <summary>Bağış adresleri. Hepsi programa gömülüdür (bagis.json); program bağışla ilgili hiçbir yere bağlanmaz.</summary>
     class Bagis
     {
         public string Sayfa { get; set; }
-        public Dictionary<string, string> Tutarlar { get; set; } // tutarı seçili gelen ödeme bağlantıları
+        public Dictionary<string, string> Tutarlar { get; set; }
 
-        /// <summary>Bağış sayfası yoksa programda destek bölümü hiç görünmez.</summary>
         [ScriptIgnore] public bool Var { get { return Sayfa != null; } }
 
-        /// <summary>Tutarın kendi bağlantısı yoksa bağış sayfası açılır.</summary>
         public string Adres(string tutar) { string a; return Tutarlar.TryGetValue(tutar, out a) ? a : Sayfa; }
 
         public static Bagis Coz(string json)

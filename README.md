@@ -193,6 +193,6 @@ Underpass is developed independently and will remain free. Contributions to its 
 
 ## License
 
-Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). The program may be used free of charge and shared unmodified. Selling it, publishing modified versions or presenting it as the work of another person is prohibited. The [LICENSE](LICENSE) file applies. Underpass is not affiliated with Discord, Roblox or Microsoft.
+Copyright © 2026-2027 [YatkoRaca](https://github.com/YatkoRaca). The program may be used free of charge and shared unmodified. Selling it, publishing modified versions or presenting it as the work of another person is prohibited. The [LICENSE](LICENSE) file applies. Underpass is not affiliated with Discord, Roblox or Microsoft.
 
 [Full details: tests, settings, removal, further questions and building](docs/DETAILS.md)

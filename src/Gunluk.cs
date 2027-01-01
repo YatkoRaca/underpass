@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Concurrent;
@@ -25,18 +24,13 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Underpass
 {
-    /// <summary>
-    /// Ayarlar'dan açılan sorun günlüğü. Kapalıyken hiçbir şey yazılmaz ve denenmez. Dosya İngilizcedir ve üstüne eklenerek büyür.
-    /// Site adları ve adresleri günlüğe girmez; her site "site 1, site 2" diye sıra numarasıyla ve engelli olup olmadığıyla geçer.
-    /// Windows kullanıcı adı ve bilgisayarın dışarıdan görünen adresi de yazılmaz: dosya herkese açık bir sayfaya konabilir.
-    /// </summary>
     static class Gunluk
     {
         public const string DosyaAdi = "Underpass-log.txt";
-        const int EnCok = 10 * 1024 * 1024, Kalan = 5 * 1024 * 1024; // dolunca en eski yarısı atılır
+        const int EnCok = 10 * 1024 * 1024, Kalan = 5 * 1024 * 1024;
         class Bag { public int No, An; }
 
-        static readonly object kilit = new object(); // dosya ve oturum
+        static readonly object kilit = new object();
         static readonly ConcurrentQueue<string> kuyruk = new ConcurrentQueue<string>();
         static readonly AutoResetEvent uyar = new AutoResetEvent(false);
         static readonly Dictionary<string, string> sonlar = new Dictionary<string, string>();
@@ -44,18 +38,15 @@ namespace Underpass
         static readonly Dictionary<string, Bag> baglar = new Dictionary<string, Bag>();
         static volatile List<Uygulama> uygulamalar = new List<Uygulama>();
         static FileStream dosya;
-        static volatile object oturum; // null: günlük kapalı
+        static volatile object oturum;
         const string Tarayici = @"^(chrome|brave|msedge|firefox|opera|vivaldi|browser|chromium)\.exe$";
         const string Araya = "(?i)goodbye|zapret|winws|windivert|vpn|wireguard|wintun|warp|tap0|adguard|proxy|avast|avg|aswt|kaspersky|^avp|klif|ekrn|eset|epfw|bitdefender|bdservice|mcafee|mfe|norton|symantec|nortonsvc|avira|sophos|panda|malwarebytes|mbam|drweb|360|comodo|gdata|fsecure|f-secure|netfilter|nfsdk|proxifier|opera";
 
         const string WindowsKendi = "(?i)^(WarpJITSvc|WinHttpAutoProxySvc|ndproxy|nsiproxy|RasAgileVpn|rhproxy|WindowsTrustedRTProxy)=";
 
         public static bool Acik { get { return oturum != null; } }
-        /// <summary>Yazılan dosya; henüz açılmadıysa null.</summary>
         public static string Yol { get; private set; }
         public static volatile bool MotorAcik;
-
-        // ---- Programın çağırdıkları. Günlük kapalıyken hemen dönerler. ----
 
         public static void Yaz(string s)
         {
@@ -63,7 +54,6 @@ namespace Underpass
             kuyruk.Enqueue(DateTime.Now.ToString("HH:mm:ss.fff ", System.Globalization.CultureInfo.InvariantCulture) + Gizle(s)); uyar.Set();
         }
 
-        /// <summary>Kullanıcı klasörünün adı yazılmaz, satır tek satır kalır.</summary>
         internal static string Gizle(string s)
         {
             s = Regex.Replace(s, @"(?i)([\\/]Users[\\/])[^\\/""]+", "$1*").Replace("\r", " ").Replace("\n", " ");
@@ -72,7 +62,6 @@ namespace Underpass
             return s;
         }
 
-        /// <summary>Aynı anahtar için metin değişmedikçe yinelenmez.</summary>
         public static void Degisince(string anahtar, string s)
         {
             if (oturum == null) return;
@@ -95,7 +84,7 @@ namespace Underpass
 
         public static void Liste(IEnumerable<Uygulama> liste)
         {
-            var l = liste.Select(x => x.Kopya()).ToList(); uygulamalar = l; // günlük sonradan açılınca da bilinsin
+            var l = liste.Select(x => x.Kopya()).ToList(); uygulamalar = l;
             if (oturum != null) ListeYaz();
         }
 
@@ -104,7 +93,6 @@ namespace Underpass
             Degisince("selected apps", string.Join("; ", uygulamalar.Where(x => x.Aktif).Select(x => x.Ad + " [" + string.Join(" | ", x.Yollar) + "]")));
         }
 
-        /// <summary>Bir programın açtığı güvenli bağlantı.</summary>
         public static void Acilis(byte[] p, int boy, int ip, int veri, uint pid, string yol, Uygulama u, string sonuc)
         {
             if (oturum == null) return;
@@ -117,12 +105,11 @@ namespace Underpass
                 if (baglar.Count > 4096) baglar.Clear();
                 baglar[adres] = new Bag { No = no, An = Environment.TickCount };
             }
-            string exe = yol == null ? "OWNER NOT FOUND (pid " + pid + ")" : yol.Substring(yol.LastIndexOf('\\') + 1); // uygulama adı da olabilir, dosya adında geçmeyen harf taşıyabilir
+            string exe = yol == null ? "OWNER NOT FOUND (pid " + pid + ")" : yol.Substring(yol.LastIndexOf('\\') + 1);
             Say("connections: " + exe + (u == null ? "" : " (selected: " + u.Ad + ")") + " -> " + sonuc);
             if (u != null || yol == null || Izlenen(exe)) Yaz("CONNECTION " + exe + (u == null ? " (not selected)" : " (selected: " + u.Ad + ")") + " IPv" + (p[0] >> 4) + " site " + no + (ad == null ? " (name not in this packet)" : "") + ", " + (boy - veri) + " bytes" + (Paket.EskiTls(p, veri, boy) ? ", TLS 1.2" : "") + " -> " + sonuc);
         }
 
-        /// <summary>UDP üzerinden açılan bağlantı. Siteye dair hiçbir şey yazılmaz.</summary>
         public static void Quic(bool v6, string yol, Uygulama u, bool kapat)
         {
             if (oturum == null) return;
@@ -138,15 +125,11 @@ namespace Underpass
             if (ms < 10000) Yaz("RESET site " + b.No + " IPv" + (p[0] >> 4) + " after " + ms + " ms, distance " + Paket.Uzaklik(p[p[0] >> 4 == 6 ? 7 : 8]) + " hops -> " + sonuc);
         }
 
-        // ---- Açma, kapama ----
-
-        /// <summary>Günlüğü açar. Dosya varsa sonuna eklenir. Hiçbir yere yazılamıyorsa hata verir.</summary>
         public static void Ac()
         {
             lock (kilit)
             {
                 if (oturum != null) return;
-                // Önce programın klasörü: masaüstü, yönetici şifresini başkası girdiyse o kişinin masaüstüdür.
                 Exception son = null;
                 foreach (string k in new[] { AppDomain.CurrentDomain.BaseDirectory, Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) })
                     try { string y = Path.Combine(k, DosyaAdi); dosya = DosyaAc(y); Yol = y; break; }
@@ -164,7 +147,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Günlüğü kapatır. Dosya olduğu yerde kalır.</summary>
         public static void Kapat(string neden)
         {
             lock (kilit)
@@ -179,7 +161,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Program beklenmedik biçimde kapanırken son satırlar da dosyaya insin.</summary>
         public static void Coktu(Exception e) { Yaz("CRASH " + e); Bosalt(); }
 
         static void Bosalt()
@@ -196,11 +177,10 @@ namespace Underpass
                     dosya.Write(v, 0, v.Length); dosya.Flush();
                     if (dosya.Length > EnCok) Kirp(dosya, Kalan);
                 }
-                catch (Exception e) { if (!(e is IOException || e is UnauthorizedAccessException)) throw; } // disk dolmuş olabilir; program etkilenmez
+                catch (Exception e) { if (!(e is IOException || e is UnauthorizedAccessException)) throw; }
             }
         }
 
-        /// <summary>Dosyanın yalnızca son kısmını bırakır, ilk satırı yarım kalmaz.</summary>
         internal static void Kirp(FileStream f, int kalan)
         {
             var v = new byte[kalan]; f.Position = f.Length - kalan;
@@ -218,10 +198,6 @@ namespace Underpass
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         static extern uint GetFinalPathNameByHandleW(SafeFileHandle h, StringBuilder ad, uint boy, uint bayrak);
 
-        /// <summary>
-        /// Program yönetici izniyle yazar, klasör ise kullanıcınındır. İzinsiz bir program bu adla korumalı bir dosyaya bağlantı koyup oraya
-        /// yazdıramasın: bağlantı izlenmez, birden çok adı olan ya da başka yere çıkan dosya açılmaz.
-        /// </summary>
         internal static FileStream DosyaAc(string yol)
         {
             yol = Path.GetFullPath(yol);
@@ -242,7 +218,6 @@ namespace Underpass
             catch { h.Dispose(); throw; }
         }
 
-        /// <summary>Açık dosyanın bağlantılar çözülmüş gerçek yolu; dosya sistemi söyleyemiyorsa null.</summary>
         internal static string SonYol(SafeFileHandle h)
         {
             var ad = new StringBuilder(1024); uint n = GetFinalPathNameByHandleW(h, ad, 1024, 0);
@@ -251,7 +226,6 @@ namespace Underpass
             return s.StartsWith(@"\\?\UNC\") ? @"\\" + s.Substring(8) : s.StartsWith(@"\\?\") ? s.Substring(4) : s;
         }
 
-        /// <summary>Kısa yazılmış (PROGRA~1) yol açılmış haliyle karşılaştırılır.</summary>
         static bool AyniYol(string asil, string yol)
         {
             var uzun = new StringBuilder(1024);
@@ -259,8 +233,6 @@ namespace Underpass
             return asil.Equals(y, StringComparison.OrdinalIgnoreCase);
         }
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern uint GetLongPathNameW(string kisa, StringBuilder uzun, uint boy);
-
-        // ---- Kendi gözlemleri ----
 
         static void Izle(object bu)
         {
@@ -270,7 +242,7 @@ namespace Underpass
             for (int i = 0; oturum == bu; i++)
             {
                 Dene("status", Durum); Dene("files", Dosyalar);
-                if (i % 30 == 0) Dene("usage", Kullanim); // on dakikada bir
+                if (i % 30 == 0) Dene("usage", Kullanim);
                 acikTur = MotorAcik ? acikTur + 1 : 0;
                 if (acikTur == 3 && !denendi) { denendi = true; Dene("test", Sinama); Dene("site test", SiteleriDene); }
                 for (int s = 0; s < 20 && oturum == bu; s++) Thread.Sleep(1000);
@@ -293,7 +265,7 @@ namespace Underpass
         {
             const string NT = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion", AYAR = @"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
             var lm = Registry.LocalMachine;
-            int yapi; string ad = "" + Kayit(lm, NT, "ProductName"); // Windows 11 de burada kendine 10 der
+            int yapi; string ad = "" + Kayit(lm, NT, "ProductName");
             if (int.TryParse("" + Kayit(lm, NT, "CurrentBuild"), out yapi) && yapi >= 22000) ad = ad.Replace("Windows 10", "Windows 11");
             Yaz("Windows: " + ad + " " + Kayit(lm, NT, "DisplayVersion") + ", build " + Kayit(lm, NT, "CurrentBuild") + "." + Kayit(lm, NT, "UBR") + ", .NET " + Kayit(lm, @"SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full", "Release") + ", language " + System.Globalization.CultureInfo.InstalledUICulture.Name + ", processors " + Environment.ProcessorCount + ", up " + (int)(Yerel.AcikKalma() / 60000) + " min");
             Yaz("program: " + System.Reflection.Assembly.GetExecutingAssembly().Location + ", running copies " + Process.GetProcessesByName("Underpass").Length + ", interface language " + Dil.Kod + ", engine " + (MotorAcik ? "on" : "off"));
@@ -301,14 +273,13 @@ namespace Underpass
             Yaz("proxy: enabled=" + (Kayit(Registry.CurrentUser, AYAR, "ProxyEnable") ?? 0) + ", address=" + (sunucu == null ? "none" : Regex.IsMatch("" + sunucu, @"127\.0\.0\.1|localhost") ? "this computer" : "another computer") + ", automatic script=" + (Kayit(Registry.CurrentUser, AYAR, "AutoConfigURL") == null ? "no" : "yes"));
         }
 
-        /// <summary>Sürücüyü engelleyebilecek her şey: antivirüsler, Defender'ın bizim dosyalarla ilgili kararları, çekirdek korumaları, benzer araçlar.</summary>
         static void Koruma()
         {
             Yaz("antivirus: " + string.Join(", ", Wmi(@"root\SecurityCenter2", "SELECT displayName, productState FROM AntiVirusProduct", o => o["displayName"] + " (" + Convert.ToInt64(o["productState"]).ToString("X") + ")")));
             Yaz("firewall: " + string.Join(", ", Wmi(@"root\SecurityCenter2", "SELECT displayName FROM FirewallProduct", o => "" + o["displayName"])));
             var bizim = Wmi(@"root\Microsoft\Windows\Defender", "SELECT ThreatID, Resources, InitialDetectionTime, ActionSuccess FROM MSFT_MpThreatDetection", o =>
             {
-                var r = (o["Resources"] as string[] ?? new string[0]).Where(x => Regex.IsMatch(x, "(?i)^(container)?file:.*(windivert|underpass)")).Select(x => x.Split('|')[0]).ToArray(); // indirme adresi ve komut satırı kayıtları yazılmaz
+                var r = (o["Resources"] as string[] ?? new string[0]).Where(x => Regex.IsMatch(x, "(?i)^(container)?file:.*(windivert|underpass)")).Select(x => x.Split('|')[0]).ToArray();
                 return r.Length == 0 ? null : "threat " + o["ThreatID"] + " at " + o["InitialDetectionTime"] + ", acted " + o["ActionSuccess"] + ": " + string.Join(" | ", r);
             }).Where(x => x != null).ToList();
             Yaz("Windows Defender actions on Underpass files: " + (bizim.Count == 0 ? "none" : string.Join("; ", bizim)));
@@ -344,11 +315,10 @@ namespace Underpass
             }
         }
 
-        /// <summary>Engelin bu internette nasıl çalıştığı. Yalnızca programın kendi sorduğu üç bilinen ad kullanılır.</summary>
         static void Sinama()
         {
             string ne = "TEST (engine " + (MotorAcik ? "on" : "off") + ") ";
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12; // motor daha açılmamış olabilir
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             foreach (string ad in new[] { "discord.com", "www.roblox.com", "example.com" })
             {
                 var a = Dns.WindowsaSor(ad);
@@ -371,10 +341,6 @@ namespace Underpass
         internal static readonly uint Ben = Yerel.BuIslem();
         internal static readonly Uygulama Deneme = new Uygulama { Ad = "log test", Aktif = true };
 
-        /// <summary>
-        /// Engeli motorun kendisiyle aşıp sitenin cevabını yazar. Bağlantı kesiliyorsa sorun engelde, site hata kodu döndürüyorsa sitededir;
-        /// tarayıcıda ikisi de "site açılmıyor" diye görünür.
-        /// </summary>
         static string Site(string adres)
         {
             var sure = Stopwatch.StartNew(); SiteDeneniyor = true;
@@ -388,7 +354,6 @@ namespace Underpass
                 using (c) using (var o = new StreamReader(c.GetResponseStream(), Encoding.UTF8))
                 {
                     string g = o.ReadToEnd(); DateTime saat;
-                    // Bilgisayarın saati yanlışsa bütün güvenli bağlantılar hata verir.
                     string fark = DateTime.TryParse(c.Headers["Date"], System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AdjustToUniversal, out saat) ? ", computer clock off by " + (int)Math.Round((DateTime.UtcNow - saat).TotalMinutes) + " min" : "";
                     return ((int)c.StatusCode < 400 ? "OPENED" : "REACHED, BUT THE SITE RETURNED AN ERROR") + ", code " + (int)c.StatusCode + ", " + g.Length + " characters, " + sure.ElapsedMilliseconds + " ms, server " + c.Server + fark;
                 }
@@ -414,10 +379,9 @@ namespace Underpass
 
         class Ozet { public int Web, Baska, Yerel, Bekleyen, Engel; public HashSet<string> Araci = new HashSet<string>(); }
 
-        /// <summary>Tikli uygulamalar ve tarayıcılar çalışıyor mu, internete kendileri mi çıkıyor, yoksa bağlantı bu bilgisayardaki başka bir programa mı gidiyor?</summary>
         static void Durum()
         {
-            var satirlar = new List<Tuple<byte[], int, int, bool, uint>>(); // uzak adres, yerel kapı, uzak kapı, bekliyor, işlem
+            var satirlar = new List<Tuple<byte[], int, int, bool, uint>>();
             foreach (bool v6 in new[] { false, true })
             {
                 byte[] t = Yerel.TcpTablosu(v6); int boy = v6 ? 56 : 24;

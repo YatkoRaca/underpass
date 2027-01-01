@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.ComponentModel;
@@ -20,18 +19,13 @@ using Microsoft.Win32;
 
 namespace Underpass
 {
-    /// <summary>
-    /// "Windows açılınca başlat" ve "yönetici iznini bir kez iste" ayarları. İkisi de Windows'un Görev Zamanlayıcı'sında, yalnızca yöneticinin
-    /// değiştirebildiği birer görevdir. Görev sormadan yönetici izniyle açtığı için kullanıcının klasöründeki dosyayı değil, yalnızca
-    /// yöneticinin yazabildiği klasördeki kopyayı çalıştırır; yoksa izinsiz bir program o dosyayı değiştirip yönetici olabilirdi.
-    /// </summary>
     class Acilis
     {
         public const string OturumArg = "--oturum", YukseltArg = "--yukseltildi", OneGetir = @"Local\Underpass.OneGetir";
         const string OnEk = "Underpass-";
         static readonly string Klasor = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Underpass App");
         static readonly string Exe = Path.Combine(Klasor, "Underpass.exe");
-        static readonly string[] Dosyalar = { "WinDivert.dll", "WinDivert64.sys", "WinDivert-LICENSE.txt", "LICENSE.txt", "Underpass.exe" }; // exe sonda: yarım kalan kopya yeni sayılmaz
+        static readonly string[] Dosyalar = { "WinDivert.dll", "WinDivert64.sys", "WinDivert-LICENSE.txt", "LICENSE.txt", "Underpass.exe" };
 
         [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int pid);
         [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode)] static extern bool WTSQuerySessionInformationW(IntPtr sunucu, int oturum, int bilgi, out IntPtr deger, out int boy);
@@ -42,10 +36,6 @@ namespace Underpass
 
         static FileStream kendi;
 
-        /// <summary>
-        /// Yönetici olarak başlar başlamaz çağrılır. Dosya program kapanana kadar açık tutulur: kullanıcının klasöründeyken bile adı
-        /// değiştirilemez, yerine başkası konamaz. İzinli kopya bu tutulan dosyadan alınır.
-        /// </summary>
         public static void Tut() { kendi = new FileStream(Kendisi, FileMode.Open, FileAccess.Read, FileShare.Read); }
 
         public static bool Yonetici()
@@ -53,7 +43,6 @@ namespace Underpass
             using (var k = WindowsIdentity.GetCurrent()) return new WindowsPrincipal(k).IsInRole(WindowsBuiltInRole.Administrator);
         }
 
-        /// <summary>Çalışan Underpass varsa penceresini öne getirir. Yönetici izni gerekmez.</summary>
         public static bool AcikOlaniGetir()
         {
             try
@@ -66,7 +55,6 @@ namespace Underpass
             catch (Exception e) { if (e is UnauthorizedAccessException || e is IOException || e is WaitHandleCannotBeOpenedException) return false; throw; }
         }
 
-        /// <summary>Haberi izinsiz açılan ikinci Underpass da verebilsin.</summary>
         public static EventWaitHandleSecurity OneGetirIzni()
         {
             var i = new EventWaitHandleSecurity();
@@ -75,26 +63,25 @@ namespace Underpass
             return i;
         }
 
-        /// <summary>İzinsiz açılmış program kendini yönetici izniyle açar: ayar açıksa sormadan, değilse Windows'un sorusuyla.</summary>
         public static void Yukselt()
         {
             if (GorevleAc()) return;
             try { using (Process.Start(new ProcessStartInfo(Kendisi, YukseltArg) { Verb = "runas", UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(Kendisi) })) { } }
-            catch (Win32Exception e) { if (e.NativeErrorCode != 1223) throw; } // kullanıcı "Hayır" dedi
+            catch (Win32Exception e) { if (e.NativeErrorCode != 1223) throw; }
         }
 
         static bool GorevleAc()
         {
             try
             {
-                if (!KopyaSaglam(Kendisi, Klasor)) return false; // başka sürüm açılıyor ya da kopyanın dosyası eksik
+                if (!KopyaSaglam(Kendisi, Klasor)) return false;
                 object gorev = Cagir(Kok(), "GetTask", Ad(false));
                 AllowSetForegroundWindow(-1);
                 Cagir(gorev, "Run", new object[] { null });
             }
             catch (Exception) { return false; }
             for (int i = 0; i < 80; i++) { Thread.Sleep(100); if (AcikMi()) return true; }
-            return false; // görev bozuksa izin sorularak açılır
+            return false;
         }
 
         static bool AcikMi()
@@ -110,13 +97,10 @@ namespace Underpass
             return File.Exists(a) && File.Exists(b) && new FileInfo(a).Length == new FileInfo(b).Length && File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b));
         }
 
-        /// <summary>Kopyadaki program ve sürücü dosyaları elimizdekiyle aynı mı? (Antivirüs sürücüyü silmiş olabilir.)</summary>
         internal static bool KopyaSaglam(string exe, string klasor)
         {
             return Dosyalar.Where(ad => !ad.EndsWith(".txt")).All(ad => Ayni(Path.Combine(Path.GetDirectoryName(exe), ad), Path.Combine(klasor, ad)));
         }
-
-        // ---- Buradan aşağısı yönetici izniyle çalışır ----
 
         public virtual bool Var(bool oturum)
         {
@@ -131,9 +115,9 @@ namespace Underpass
                 if (!OturumunSahibi()) throw new InvalidOperationException(Dil.M("ayarYonetici"));
                 if (!SessizYukseltmeSerbest()) throw new InvalidOperationException(Dil.M("ayarUac"));
                 Kopyala();
-                Sil(oturum); // aynı adla önceden konmuş görevin sahibi ve izinleri kalmasın
-                object gorev = Cagir(Kok(), "RegisterTask", Ad(oturum), Xml(oturum), 2, null, null, 3, Izinler()); // 2: yalnızca yeni oluştur, 3: oturumun kendi kimliği
-                if (!Korumali((string)Cagir(gorev, "GetSecurityDescriptor", 5))) { Sil(oturum); throw new SecurityException(Ad(oturum)); } // 5: sahibi ve izinleri
+                Sil(oturum);
+                object gorev = Cagir(Kok(), "RegisterTask", Ad(oturum), Xml(oturum), 2, null, null, 3, Izinler());
+                if (!Korumali((string)Cagir(gorev, "GetSecurityDescriptor", 5))) { Sil(oturum); throw new SecurityException(Ad(oturum)); }
             }
             else
             {
@@ -145,14 +129,10 @@ namespace Underpass
         static void Sil(bool oturum)
         {
             object kok = Kok();
-            try { Cagir(kok, "GetTask", Ad(oturum)); } catch (IOException) { return; } // yok
+            try { Cagir(kok, "GetTask", Ad(oturum)); } catch (IOException) { return; }
             Cagir(kok, "DeleteTask", Ad(oturum), 0);
         }
 
-        /// <summary>
-        /// Windows'un izin sorusu "her zaman bildir" ya da şifre isteyen düzeydeyse görev o korumayı boşa çıkarırdı: kullanıcının ortam
-        /// değişkenleri görevin açtığı .NET programına da geçer. Varsayılan düzeyde Windows'un kendi programları da sormadan yükselir.
-        /// </summary>
         static bool SessizYukseltmeSerbest()
         {
             using (var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"))
@@ -162,7 +142,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Görevin sahibi yönetici mi ve ondan başkası değiştiremiyor mu?</summary>
         internal static bool Korumali(string sddl)
         {
             const int YAZMA = 0x2 | 0x4 | 0x10 | 0x40 | 0x100 | 0x10000 | 0x40000 | 0x80000 | 0x10000000 | 0x40000000;
@@ -171,7 +150,6 @@ namespace Underpass
             return yetkili(t.Owner) && t.DiscretionaryAcl != null && t.DiscretionaryAcl.Cast<GenericAce>().OfType<KnownAce>().All(a => a.AceType == AceType.AccessDenied || yetkili(a.SecurityIdentifier) || (a.AccessMask & YAZMA) == 0);
         }
 
-        /// <summary>Zip'ten yeni sürüm açılınca izinli kopya da yenilenir; ayarlar kapatılmışsa artık kopya silinir.</summary>
         public virtual void Yenile()
         {
             if (KopyadanCalisiyor || !Directory.Exists(Klasor)) return;
@@ -179,7 +157,6 @@ namespace Underpass
             else if (Surum(Kendisi) >= Surum(Exe) && !KopyaSaglam(Kendisi, Klasor)) Kopyala();
         }
 
-        /// <summary>Dosya yoksa ya da yarım kalmışsa 0: üstüne sağlamı kopyalanır.</summary>
         internal static Version Surum(string exe)
         {
             try { return AssemblyName.GetAssemblyName(exe).Version; }
@@ -202,22 +179,20 @@ namespace Underpass
                     if (ad == "Underpass.exe") { kendi.Position = 0; kendi.CopyTo(yeni); }
                     else using (var f = File.OpenRead(k))
                     {
-                        // Kopyayı herkes okuyabilir: klasöre konmuş bir bağlantı, yalnızca yöneticinin okuyabildiği bir dosyayı buraya taşımasın.
                         if (asil != null && !Path.Combine(asil, ad).Equals(Gunluk.SonYol(f.SafeFileHandle), StringComparison.OrdinalIgnoreCase)) throw new IOException(k);
-                        f.CopyTo(yeni); // sürücü her açılışta özetinden denetlenir
+                        f.CopyTo(yeni);
                     }
-                File.Delete(h); File.Move(h + ".yeni", h); // yarım kalan yazma çalışan kopyayı bozmasın
+                File.Delete(h); File.Move(h + ".yeni", h);
             }
         }
 
         static void Temizle()
         {
-            if (KopyadanCalisiyor) return; // çalışan dosya silinemez, zip'teki program bir dahaki açılışta siler
+            if (KopyadanCalisiyor) return;
             foreach (string ad in Dosyalar) { File.Delete(Path.Combine(Klasor, ad)); File.Delete(Path.Combine(Klasor, ad + ".yeni")); }
             if (Directory.Exists(Klasor) && !Directory.EnumerateFileSystemEntries(Klasor).Any()) Directory.Delete(Klasor);
         }
 
-        /// <summary>Yazma yalnızca yöneticilerde ve Windows'ta, okuma ve çalıştırma herkeste.</summary>
         internal static DirectorySecurity KlasorIzni()
         {
             var i = new DirectorySecurity();
@@ -225,11 +200,10 @@ namespace Underpass
             return i;
         }
 
-        /// <summary>Görevi kullanıcı yalnızca okuyabilir ve başlatabilir; ne çalıştıracağını ancak yönetici değiştirir.</summary>
         static string Izinler() { return "O:BAG:BAD:P(A;;FA;;;BA)(A;;FA;;;SY)(A;;GRGX;;;" + Sid().Value + ")"; }
 
         static SecurityIdentifier Sid() { using (var k = WindowsIdentity.GetCurrent()) return k.User; }
-        static string Ad(bool oturum) { return OnEk + (oturum ? "Oturum-" : "Elle-") + Sid().Value; } // bilgisayarı paylaşanların görevleri karışmasın
+        static string Ad(bool oturum) { return OnEk + (oturum ? "Oturum-" : "Elle-") + Sid().Value; }
 
         internal static string Xml(bool oturum)
         {
@@ -240,14 +214,13 @@ namespace Underpass
                 "<Principals><Principal id=\"Author\"><UserId>" + sid + "</UserId><LogonType>InteractiveToken</LogonType><RunLevel>HighestAvailable</RunLevel></Principal></Principals>" +
                 "<Settings><MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy><DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>" +
                 "<IdleSettings><StopOnIdleEnd>false</StopOnIdleEnd><RestartOnIdle>false</RestartOnIdle></IdleSettings><ExecutionTimeLimit>PT0S</ExecutionTimeLimit><Priority>5</Priority></Settings>" +
-                "<Actions Context=\"Author\"><Exec><Command>" + SecurityElement.Escape(Exe) + "</Command>" + "<Arguments>" + (oturum ? OturumArg : YukseltArg) + "</Arguments>" + // izin verilemezse program görevi yeniden çağırmaz
+                "<Actions Context=\"Author\"><Exec><Command>" + SecurityElement.Escape(Exe) + "</Command>" + "<Arguments>" + (oturum ? OturumArg : YukseltArg) + "</Arguments>" +
                 "<WorkingDirectory>" + SecurityElement.Escape(Klasor) + "</WorkingDirectory></Exec></Actions></Task>";
         }
 
-        /// <summary>Standart hesapta başkasının yönetici şifresiyle açıldıysa görev o yöneticinin olur, işe yaramaz.</summary>
         static bool OturumunSahibi()
         {
-            using (var k = WindowsIdentity.GetCurrent()) return k.Name.Equals(OturumBilgisi(7) + "\\" + OturumBilgisi(5), StringComparison.OrdinalIgnoreCase); // 7: alan, 5: kullanıcı
+            using (var k = WindowsIdentity.GetCurrent()) return k.Name.Equals(OturumBilgisi(7) + "\\" + OturumBilgisi(5), StringComparison.OrdinalIgnoreCase);
         }
 
         static string OturumBilgisi(int bilgi)
@@ -259,13 +232,12 @@ namespace Underpass
 
         static bool GorevKaldi()
         {
-            object l = Cagir(Kok(), "GetTasks", 1); // 1: gizliler dahil
+            object l = Cagir(Kok(), "GetTasks", 1);
             foreach (object g in (System.Collections.IEnumerable)l)
                 if (((string)g.GetType().InvokeMember("Name", BindingFlags.GetProperty, null, g, null)).StartsWith(OnEk, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
         }
 
-        /// <summary>Görev Zamanlayıcı'nın kök klasörü.</summary>
         internal static object Kok()
         {
             object s = Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("0F87369F-A4E5-4CFC-BD3E-73E6154572DD")));

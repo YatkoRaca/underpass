@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.IO;
@@ -16,7 +15,6 @@ using System.Windows.Media.Imaging;
 
 namespace Underpass
 {
-    /// <summary>Pencereyi yönetici izni olmadan açar, ekleme/silme/tik işlerini dener ve ekran görüntüsü alır.</summary>
     static class EkranTest
     {
         static int hata;
@@ -38,7 +36,6 @@ namespace Underpass
 
         static Ayarlar Turkce() { var a = Ayarlar.Varsayilan(); a.Dil = "tr"; return a; }
 
-        /// <summary>Görünen yazılardan sığmayıp kesileni bulur.</summary>
         static void Sigiyor(DependencyObject o, string nerede)
         {
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++)
@@ -57,7 +54,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Her dilde, en dar pencerede de yazılar sığıyor mu; bayrak seçince her şey anında değişiyor mu?</summary>
         static void DilDene(string klasor)
         {
             var ay = Turkce(); ay.Uygulamalar.Add(new Uygulama { Ad = "Olmayan", Aktif = true, Yollar = new System.Collections.Generic.List<string> { @"C:\yok-boyle\x.exe" } }); string kaydedilen = null; var p = new Pencere(ay, x => kaydedilen = x.Dil, Bagis.Coz(OrnekBagis));
@@ -78,7 +74,6 @@ namespace Underpass
             acilir.IsOpen = false; p.W.Close(); Dil.Sec("tr");
         }
 
-        /// <summary>Kurulu olmayan uygulama: karoda söylenir, tiklenemez, kurulunca kendiliğinden geri gelir; kurulum dosyası hep geçer.</summary>
         static void YokDene(string klasor)
         {
             string k = Path.Combine(Path.GetTempPath(), "up-" + Guid.NewGuid().ToString("N")) + "\\"; Directory.CreateDirectory(k + "biri\\AppData");
@@ -102,7 +97,6 @@ namespace Underpass
                 File.Delete(k + "Yazi\\Yazi.exe"); p.BulunanlariGoster(bos); Esit("tespit edilemedi Visible", s[1].Durum + " " + s[1].SilGorunur, "elle eklenmis uygulama silinmisse listeden cikarilabilir");
                 Esit("", Kesif.Yeri(new Uygulama { Yollar = new System.Collections.Generic.List<string> { "\\\\sunucu\\pay\\x.exe" } }), "ag yoluna bakilmaz, yok da denmez");
                 p.W.Close();
-                // Silme tuşu gerçekten siler, kaydeder ve yeniden açılınca geri gelmez.
                 ay = Turkce(); ay.Uygulamalar[1].Yollar = new System.Collections.Generic.List<string> { k + "*\\Roblox\\" }; kayit = 0;
                 p = new Pencere(ay, x => kayit++); p.W.ShowInTaskbar = false; p.W.ShowActivated = false; p.W.WindowStartupLocation = WindowStartupLocation.Manual; p.W.Left = -3000; p.W.Show(); p.DurumuGoster(true); p.BulunanlariGoster(bos); Bekle(300);
                 liste = (ItemsControl)p.W.FindName("Liste"); p.W.UpdateLayout(); Func<Button> silTusu = () => Ilk<Button>(liste.ItemContainerGenerator.ContainerFromIndex(1), x => "Sil".Equals(x.Tag) && x.IsVisible);
@@ -127,7 +121,6 @@ namespace Underpass
             foreach (string l in new[] { "Liste", "BulunanListe" }) foreach (Satir s in ((ItemsControl)p.W.FindName(l)).Items) if (s.SimgeAdi != null) s.Simge = Kesif.SimgeAl(s.SimgeAdi, 64);
         }
 
-        /// <summary>README'deki görüntü. Bilgisayardaki gerçek liste görünmesin diye örnek uygulamalarla çekilir.</summary>
         static int Tanitim(string klasor)
         {
             var ay = Turkce(); var p = new Pencere(ay, x => { });
@@ -138,10 +131,8 @@ namespace Underpass
             Tema.Uygula(p.W, false); p.DurumuGoster(false); Bekle(600); p.DurumuGoster(true); p.KullanimGoster(ay.Uygulamalar[0].Kopya()); Bekle(1500); Cek(p.W, klasor + "\\underpass-light.png"); p.W.Close(); return 0;
         }
 
-        /// <summary>1.0: tema seçimi, günlük, silinen sürücü dosyası.</summary>
         static void TeshisDene(string klasor)
         {
-            // Tema: seçim hemen uygulanır, kaydedilir, yeniden açılınca geri gelir; sahne de değişir.
             var ay = Turkce(); int kayit = 0; ay.Acik = false; var p = new Pencere(ay, x => kayit++, Bagis.Coz(OrnekBagis), new SahteAcilis());
             p.W.ShowInTaskbar = false; p.W.ShowActivated = false; p.W.WindowStartupLocation = WindowStartupLocation.Manual; p.W.Left = -3000; p.W.Show(); p.BulunanlariGoster(Kesif.Tara().Where(b => Uygulama.Bul(ay.Uygulamalar.ToArray(), b.Exe ?? "") != null).ToList()); Simgeler(p); p.DurumuGoster(true);
             Func<string, RadioButton> sec = ad => (RadioButton)p.W.FindName(ad); Action<ButtonBase> bas = b => b.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, b));
@@ -152,11 +143,9 @@ namespace Underpass
             Esit(true, a > 150 && k < 80, "sahne aydinlikta aydinlik (" + (int)a + "), karanlikta karanlik (" + (int)k + ")");
             Esit("koyu True", Ayarlar.Coz(ay.Metin()).Tema + " " + (Ayarlar.Coz("{\"Uygulamalar\":[],\"Tema\":\"sacma\"}") != null), "secim saklanir, bozuk deger sorun cikarmaz"); sec("TemaOto").IsChecked = true; bas(sec("TemaOto")); Esit(null, ay.Tema, "Windows'unkine donulur");
 
-            // Ekran okuyucuya söylenen adlar.
             var grup = (GroupBox)((FrameworkElement)((FrameworkElement)p.W.FindName("TemaListe")).Parent).Parent; Esit(Dil.M("gorunum"), System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(grup).GetName(), "gorunum secenekleri grubunun adi okunur");
             foreach (string t in new[] { "1", "500" }) Esit("Destek ol: $" + t, System.Windows.Automation.AutomationProperties.GetName((DependencyObject)p.W.FindName("Bagis" + t)), "destek dugmesi ne yaptigini soyler");
 
-            // Günlük: tik açar, kapatınca dosya kalır, yeniden açınca üstüne eklenir.
             string yol = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Gunluk.DosyaAdi); File.Delete(yol); var tik = (CheckBox)p.W.FindName("AyarGunluk"); var goster = (Button)p.W.FindName("GunlukGoster");
             Gunluk.Yaz("kapaliyken"); Esit("False False Collapsed", Gunluk.Acik + " " + File.Exists(yol) + " " + goster.Visibility, "kapaliyken dosya olusmaz");
             tik.IsChecked = true; bas(tik); Gunluk.Yaz("birinci"); Bekle(1500); Esit("True True Visible", Gunluk.Acik + " " + ay.GunlukTut + " " + goster.Visibility, "tik gunlugu acar");
@@ -166,7 +155,6 @@ namespace Underpass
             Esit(false, m.IndexOf(Environment.UserName, StringComparison.OrdinalIgnoreCase) >= 0 || m.IndexOf(Environment.MachineName, StringComparison.OrdinalIgnoreCase) >= 0, "kullanici ve bilgisayar adi yazilmaz");
             Esit(false, System.Text.RegularExpressions.Regex.Replace(m, @"[A-Za-z]:\\[^;\r\n]*", "").Where(c => "çğıöşüÇĞİÖŞÜ".IndexOf(c) >= 0).Any() && !m.Contains("could not read"), "gunluk Ingilizce");
 
-            // Bağlantı konmuş yere yazılmaz; büyüyen dosyanın eskisi atılır.
             string d = Path.Combine(Path.GetTempPath(), "gecit-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(d); d = Yerel.ProgramYolu(Sahte(d + "\\a.exe")).Replace("\\a.exe", ""); File.WriteAllText(d + "\\hedef.txt", "korunan");
             Func<string, string> dene = y => { try { using (Gunluk.DosyaAc(y)) return "acildi"; } catch (Exception) { return "reddedildi"; } };
             Komut("mklink /H \"" + d + "\\sert.txt\" \"" + d + "\\hedef.txt\""); Esit("True reddedildi", File.Exists(d + "\\sert.txt") + " " + dene(d + "\\sert.txt"), "baska adi olan dosyaya yazilmaz");
@@ -174,7 +162,6 @@ namespace Underpass
             using (var f = Gunluk.DosyaAc(d + "\\uzun.txt")) { var v = System.Text.Encoding.ASCII.GetBytes(string.Concat(Enumerable.Range(0, 1000).Select(i => "satir " + i.ToString("0000") + "\r\n"))); f.Write(v, 0, v.Length); Gunluk.Kirp(f, 100); }
             string uz = File.ReadAllText(d + "\\uzun.txt"); Esit("True True True", uz.StartsWith("satir 0") + " " + uz.EndsWith("satir 0999\r\n") + " " + (uz.Length <= 100), "dolunca yalniz son satirlar kalir");
 
-            // Sürücü dosyaları: silinmiş, değişmiş, zip'in içinden açılmış.
             Func<string> denetle = () => { try { Yerel.Denetle(d); return "saglam"; } catch (MotorHatasi e) { return e.Antivirus + " " + e.Message; } }; string buradan = AppDomain.CurrentDomain.BaseDirectory;
             Esit("False " + Dil.M("zipAcilmadi"), denetle(), "zip'in icinden acilmis"); File.WriteAllText(d + "\\LICENSE.txt", ""); Esit("True " + Dil.M("dosyaYok", "WinDivert.dll"), denetle(), "silinmis kutuphane");
             File.Copy(buradan + "WinDivert.dll", d + "\\WinDivert.dll"); Esit("True " + Dil.M("dosyaYok", "WinDivert64.sys"), denetle(), "antivirusun sildigi surucu adiyla soylenir"); File.WriteAllText(d + "\\WinDivert64.sys", "bozuk"); Esit("False " + Dil.M("dosyaDegismis", "WinDivert64.sys"), denetle(), "degismis surucu");
@@ -183,7 +170,6 @@ namespace Underpass
             p.HataGoster("x", false); Esit(false, ((UIElement)p.W.FindName("HataDugme")).IsVisible, "baska hatada dugme cikmaz"); p.W.Close();
         }
 
-        /// <summary>Sahnenin kalabalık, dar, geniş ve açık temalı halleri. Yalnız sahneye bakmak içindir.</summary>
         static int SahneDene(string klasor)
         {
             var ay = Turkce(); var p = new Pencere(ay, x => { });
@@ -198,7 +184,6 @@ namespace Underpass
 
         const string OrnekBagis = "{\"Sayfa\":\"https://ornek.test/\"}";
 
-        /// <summary>Destek ekranı kare kare: açılış, geri sayım, düğmenin açılması.</summary>
         static int DestekFilmi(string klasor)
         {
             var p = new Pencere(Turkce(), x => { }, Bagis.Coz(OrnekBagis));
@@ -209,11 +194,9 @@ namespace Underpass
             p.W.Close(); return 0;
         }
 
-        /// <summary>Çalıştırılabilir gerçek bir program: bu testin kendi kopyası.</summary>
         static string Sahte(string yol) { Directory.CreateDirectory(Path.GetDirectoryName(yol)); File.Copy(System.Reflection.Assembly.GetExecutingAssembly().Location, yol, true); return yol; }
         static void Komut(string s) { using (var c = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", "/c " + s) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })) { c.StandardOutput.ReadToEnd(); c.WaitForExit(); } }
 
-        /// <summary>Saçma dosyalar reddedilir; geçerli ama programın kendisinin bulamadığı exe'ler eklenir ve çalışınca tanınır.</summary>
         static void ExeDene(Pencere p, Ayarlar ay, string d)
         {
             int n = ay.Uygulamalar.Count; string k = d + "-exe\\"; Directory.CreateDirectory(k); Func<string> hataYazi = () => ((TextBlock)p.W.FindName("HataMetni")).Text;
@@ -229,7 +212,6 @@ namespace Underpass
             foreach (var e in ekle)
             {
                 p.ExeEkle(e[1]); n++; var u = ay.Uygulamalar.Last();
-                // Çalıştırılır ve Windows'un bildirdiği yol, motorun baktığı gibi listede aranır.
                 using (var c = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e[1], "x bekle") { UseShellExecute = false, CreateNoWindow = true }))
                 {
                     string yol = Yerel.IslemYolu((uint)c.Id); c.WaitForExit();
@@ -240,7 +222,6 @@ namespace Underpass
             Komut("rmdir \"" + k + "baglanti\"");
         }
 
-        /// <summary>Hareketi kare kare çeker: soldan birinin sıraya yürüyüşü, açılış, iki geçiş. Dosya adı saniyenin binde biridir.</summary>
         static int Film(string klasor, bool hepsi)
         {
             var ay = Turkce(); var p = new Pencere(ay, x => { });
@@ -259,7 +240,6 @@ namespace Underpass
             p.W.Close(); return 0;
         }
 
-        /// <summary>Engele takılmış programın taklidi: alt işlemi sahte adrese bağlanmayı bekler. "pencere" olanı kapatılmak istenince açık kalır.</summary>
         static int TakilanProgram(string tur)
         {
             if (tur == "takil-ust") using (System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(System.Reflection.Assembly.GetExecutingAssembly().Location, "x takil-alt") { UseShellExecute = false, CreateNoWindow = true })) { }
@@ -274,17 +254,14 @@ namespace Underpass
             System.Threading.Thread.Sleep(45000); return 0;
         }
 
-        /// <summary>Yalnız testin kendi geçici klasöründen çalışan işlemler. Kullanıcının aynı adlı programları asla sayılmaz.</summary>
         static System.Collections.Generic.List<System.Diagnostics.Process> Benimkiler(string klasor)
         {
             return System.Diagnostics.Process.GetProcesses().Where(c => { string y = Yerel.IslemYolu((uint)c.Id); return y != null && y.StartsWith(klasor, StringComparison.OrdinalIgnoreCase); }).ToList();
         }
 
-        /// <summary>Takılı program tanınır; kapatma kaydedilmemiş işe ve başka programlara dokunmaz. Yeniden açma yönetici ister, burada yalnız hatası denenir.</summary>
         static void TakiliDene(string klasor)
         {
             string k = Path.Combine(Path.GetTempPath(), "gecit-" + Guid.NewGuid().ToString("N")); k = Path.GetDirectoryName(Yerel.ProgramYolu(Sahte(k + "\\kok.exe"))) + "\\";
-            // Aradaki cmd kapanır; başlatanı kalmayan program kullanıcının açtığı gibi görünür.
             Func<string, string, System.Diagnostics.Process> ac = (ad, tur) =>
             {
                 string yol = Sahte(k + ad + "\\" + ad + ".exe"); using (var cmd = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("cmd.exe", "/c start \"\" /b \"" + yol + "\" x " + tur) { UseShellExecute = false, CreateNoWindow = true })) cmd.WaitForExit(5000);
@@ -312,7 +289,6 @@ namespace Underpass
                 Esit("False False", Yeniden.Kapat(pu, k2, false) + " " + c2.HasExited, "kaydedilsin mi diye soran program acik kalir");
                 IntPtr ort, kim = Yeniden.Kimlik(k2); Esit("True True", (kim != IntPtr.Zero) + " " + (Yeniden.CreateEnvironmentBlock(out ort, kim, false) && ort != IntPtr.Zero && System.Runtime.InteropServices.Marshal.PtrToStringUni(ort).Contains("=")), "uygulamanin kendi kullanicisinin ortami alinir");
                 var c4 = ac("Kayit", "takil-kaydet"); Bekle(1500); Esit("True True", Yeniden.Kapat(uyg("Kayit"), Yeniden.Kok(uyg("Kayit"), (uint)c4.Id), false) + " " + File.Exists(k + "Kayit\\kayit.txt"), "penceresini kapatip dosya kaydeden programin kaydi yarim kalmaz");
-                // Ekran
                 var ay = Turkce(); ay.Uygulamalar.Add(pu); var p = new Pencere(ay, x => { }); p.W.ShowInTaskbar = false; p.W.ShowActivated = false; p.W.WindowStartupLocation = WindowStartupLocation.Manual; p.W.Left = -3000; p.W.Show(); p.DurumuGoster(true);
                 var satir = ((ItemsControl)p.W.FindName("Liste")).Items.Cast<Satir>().ToList(); var an = DateTime.UtcNow; var dc = ay.Uygulamalar[0];
                 bool canli = true; Action<Uygulama, Islem, int> bak = (x, y, sn) => p.TakiliGoster(new System.Collections.Generic.List<Takili> { new Takili { Uygulama = x.Kopya(), Kok = y, Canli = canli } }, an.AddSeconds(sn));
@@ -346,7 +322,7 @@ namespace Underpass
             goster("1.0", "1.0.0.0"); Esit(false, kutu.IsVisible, "ayni surumde haber yok"); goster("1.0", "1.1.0.0"); Esit(false, kutu.IsVisible, "eski surumde haber yok");
             goster("1.10", "1.9.0.0"); Esit("True Yeni sürüm çıktı: 1.10", kutu.IsVisible + " " + ((TextBlock)p.W.FindName("SurumMetni")).Text, "1.10, 1.9'dan yenidir"); Cek(p.W, klasor + "\\surum.png");
             Bas((Button)p.W.FindName("SurumGec")); Esit("False 1.10", kutu.IsVisible + " " + ay.GecilenSurum, "gecilen surum kapanir"); goster("1.10", "1.9.0.0"); Esit(false, kutu.IsVisible, "gecilen surum bir daha soylenmez"); goster("1.11", "1.9.0.0"); Esit(true, kutu.IsVisible, "sonraki surum soylenir");
-            ((System.Windows.Threading.DispatcherTimer)typeof(Pencere).GetField("surumSayac", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(p)).Stop(); // açılıştan 10 sn sonraki bakış sayıya karışmasın
+            ((System.Windows.Threading.DispatcherTimer)typeof(Pencere).GetField("surumSayac", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(p)).Stop();
             int bakis = 0; p.SonSurum = () => { bakis++; return v("9.9"); }; var h = (CheckBox)p.W.FindName("AyarSurum"); Action tikla = () => { h.IsChecked = h.IsChecked != true; h.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, h)); Bekle(300); };
             tikla(); Esit("False True 0", kutu.IsVisible + " " + ay.SurumSorma + " " + bakis, "haber kapatilinca GitHub'a bakilmaz"); tikla(); Esit("True False 1", kutu.IsVisible + " " + ay.SurumSorma + " " + bakis, "acilinca hemen bakilir");
             Esit("9.9 True", ay.GecilenSurum == "1.10" ? "9.9 " + Ayarlar.Coz(new Ayarlar { SurumSorma = true, Uygulamalar = ay.Uygulamalar }.Metin()).SurumSorma : "", "secim saklanir"); p.SurumGoster(null, v("1.0"));
@@ -360,12 +336,11 @@ namespace Underpass
             public override void Yenile() { Yenilendi++; }
         }
 
-        /// <summary>Ayarlar bölümü ve sessiz açılış. Bilgisayara görev ya da dosya konmaz; görev tanımı Windows'a yalnızca denetletilir.</summary>
         static void AyarDene(string klasor)
         {
             foreach (bool oturum in new[] { true, false })
             {
-                string sonuc = "gecerli"; try { Acilis.Cagir(Acilis.Kok(), "RegisterTask", "Underpass-Deneme", Acilis.Xml(oturum), 1, null, null, 3, null); } catch (Exception h) { sonuc = h.Message; } // 1: yalnızca denetle
+                string sonuc = "gecerli"; try { Acilis.Cagir(Acilis.Kok(), "RegisterTask", "Underpass-Deneme", Acilis.Xml(oturum), 1, null, null, 3, null); } catch (Exception h) { sonuc = h.Message; }
                 Esit("gecerli", sonuc, "gorev tanimini Windows kabul eder (" + (oturum ? "oturum" : "elle") + ")");
                 Esit(oturum, Acilis.Xml(oturum).Contains("LogonTrigger") && Acilis.Xml(oturum).Contains(Acilis.OturumArg), "yalniz oturum gorevi kendiliginden calisir");
             }
@@ -461,7 +436,6 @@ namespace Underpass
             p.ExeEkle(d + "\\app-1.2.3\\Ornek.exe"); Esit(n + 1, ay.Uygulamalar.Count, "ayni uygulama iki kez eklenmez");
             ExeDene(p, ay, d); n = ay.Uygulamalar.Count - 1;
             Cek(p.W, a[0] + "\\2-hata.png");
-            // Kısayollar: bozuk ya da web / ağ adresine giden biri programı kapatmamalı, bağlanmamalı
             foreach (string adres in new[] { "https://ornek.test/a.exe", @"\\ornek.test\p\a.exe", "file://ornek.test/p/a.exe", @"C:\a|b.exe", "file:///C:/yok/a.exe", "" })
             {
                 File.WriteAllText(d + "\\k.url", "[InternetShortcut]\r\nURL=" + adres + "\r\n"); var sure = System.Diagnostics.Stopwatch.StartNew(); p.ExeEkle(d + "\\k.url");
@@ -481,7 +455,6 @@ namespace Underpass
             sil.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, sil)); Esit(n, ay.Uygulamalar.Count, "Sil dugmesi siler");
             Esit(true, ay.Uygulamalar.All(u => u.Ad != "Ornek"), "dogru satir silindi");
             var brave = ay.Uygulamalar.First(u => u.Ad == "Brave");
-            // bilgisayarda bulunanlar
             var bul = (ItemsControl)p.W.FindName("BulunanListe"); int bn = bul.Items.Count; Esit(true, bn > 0, "bilgisayardaki uygulamalar listelendi (" + bn + ")");
             Esit(false, bul.Items.Cast<Satir>().Any(s => s.Ad == "Brave" || s.Ad == "Discord"), "secili olanlar altta tekrar cikmaz");
             var ilk = (Satir)bul.Items[0]; ilk.Aktif = true;

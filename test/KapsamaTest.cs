@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -13,16 +12,12 @@ using System.Linq;
 
 namespace Underpass
 {
-    /// <summary>
-    /// Bu bilgisayarda açık olan her programı listeye eklenmiş gibi dener: internete bağlanan exe'leri de kapsanıyor mu? Hiçbir
-    /// şeye dokunmaz, site adı göstermez. "KACAN", uygulamanın kendi klasöründe olup bağlanan ama kapsanmayan exe demektir.
-    /// </summary>
     static class KapsamaTest
     {
         [STAThread]
         static int Main()
         {
-            var bagli = new HashSet<uint>(); Yerel.BaglantilariKes((adres, pid) => { bagli.Add(pid); return false; }); // yalnızca sayar, hiçbirini kesmez
+            var bagli = new HashSet<uint>(); Yerel.BaglantilariKes((adres, pid) => { bagli.Add(pid); return false; });
             var acik = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase); var ust = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var p in Process.GetProcesses()) { string y = Yerel.IslemYolu((uint)p.Id); if (y != null) ust[y] = Yerel.IslemYolu(Yerel.UstIslem((uint)p.Id)); if (y != null) acik[y] = (acik.ContainsKey(y) && acik[y]) || bagli.Contains((uint)p.Id); }
             int kacan = 0;

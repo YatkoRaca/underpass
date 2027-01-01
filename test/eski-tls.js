@@ -1,11 +1,9 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
-// curl.exe listedeyken engelli siteleri TLS 1.2 (Discord güncelleyicisi gibi) ve 1.3 ile dener. Kullanım: node eski-tls.js kumanda.txt
 const { execFile } = require('child_process'), fs = require('fs'), K = process.argv[2], CURL = 'C:\\Windows\\System32\\curl.exe';
 const W = ms => new Promise(r => setTimeout(r, ms));
 async function ayarla(s) { fs.writeFileSync(K, s); for (let i = 0; i < 100; i++) { await W(50); try { if (fs.readFileSync(K + '.cevap', 'utf8') === s) return; } catch { } } throw Error('motor cevap vermedi'); }

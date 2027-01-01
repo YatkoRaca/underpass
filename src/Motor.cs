@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -15,38 +14,22 @@ using System.Threading.Tasks;
 
 namespace Underpass
 {
-    /// <summary>
-    /// Sadece bağlantı açılışlarını (443'e giden TLS ve QUIC) ve gelen DNS cevaplarını eline alır.
-    /// Oyun, ses ve indirme trafiği çekirdekte bu süzgeçlere takılmadan geçer. Tiki açık uygulamada da yalnızca
-    /// engelli sitelerin açılışı değiştirilir; bazı sunucular bölünmüş açılışta takılıyor.
-    ///
-    /// Adresleri programlar yerine Windows sorduğu için sahte DNS cevabı herkes adına düzeltilir. Tiki kapalı
-    /// uygulamanın bundan yararlanmaması için, düzeltilmiş siteye açtığı bağlantı burada kesilir; Underpass yokken
-    /// engel sistemi ne yapıyorsa o olur. Site adları sadece bu karşılaştırma için bellekte durur, hiçbir yere
-    /// yazılmaz ve gösterilmez.
-    /// </summary>
     class Motor
     {
         const string TlsSuzgeci = "outbound and !loopback and ip and tcp.DstPort == 443 and tcp.PayloadLength > 5 " +
                                   "and tcp.Payload[0] == 0x16 and tcp.Payload[1] == 0x03 and tcp.Payload[5] == 0x01";
         const string DnsSuzgeci = "inbound and !loopback and udp.SrcPort == 53 and udp.PayloadLength > 12";
-        // Giden soruların kopyası: cevap ancak bu bilgisayarın gerçekten sorduğu bir şeye aitse dikkate alınır.
         const string SoruSuzgeci = "outbound and !loopback and udp.DstPort == 53 and udp.PayloadLength > 12";
         const string QuicSuzgeci = "outbound and !loopback and ip and udp.DstPort == 443 and udp.PayloadLength >= 1200 and udp.Payload[0] >= 0xC0";
-        // Tarayıcılar birçok siteye TCP yerine QUIC ile bağlanır; IPv6'da yalnızca kimin bağlandığına bakılır.
         const string Quic6Suzgeci = "outbound and !loopback and ipv6 and udp.DstPort == 443 and udp.PayloadLength >= 1200 and udp.Payload[0] >= 0xC0";
-        // İki pakete yayılan açılışın ikinci yarısı. Yalnızca kopyası dinlenir, trafik beklemez.
         const string DevamSuzgeci = "outbound and !loopback and ip and tcp.DstPort == 443 and tcp.PayloadLength > 0 and tcp.PayloadLength < 1200 " +
                                     "and (tcp.Payload[0] < 0x14 or tcp.Payload[0] > 0x17 or tcp.Payload[1] != 0x03)";
-        // Sunucunun bağlantıyı kabul etmesi (uzaklığı için) ve bağlantının kesilmesi. Bunun da yalnızca kopyası dinlenir.
         const string CevapSuzgeci = "inbound and !loopback and tcp.SrcPort == 443 and (tcp.Rst or (ip and tcp.Syn and tcp.Ack))";
-        // 31.12.2026'da ölçüldü: engel IPv6'da da aynı. Açılışın kopyası dinlenir; kesilen adrese IPv6'dan yeni bağlantı kurulmaz.
         const string Tls6Suzgeci = "outbound and !loopback and ipv6 and tcp.DstPort == 443 and tcp.PayloadLength > 5 " +
                                    "and tcp.Payload[0] == 0x16 and tcp.Payload[1] == 0x03 and tcp.Payload[5] == 0x01";
         const string Kurma6Suzgeci = "outbound and !loopback and ipv6 and tcp.DstPort == 443 and tcp.Syn and !tcp.Ack";
-        const ulong Dinle = 0x0001 | 0x0004; // SNIFF | RECV_ONLY
+        const ulong Dinle = 0x0001 | 0x0004;
         const int EnCokDnsIsi = 32, EnCokKayit = 20000;
-        // Yemin ömrü. 29.12.2026'da ölçüldü: engel sistemi 8. durakta, Discord ve Roblox sunucuları 19-20. durakta.
         const int YemOmru = 10;
         static readonly IntPtr Gecersiz = new IntPtr(-1);
 
@@ -62,29 +45,23 @@ namespace Underpass
         volatile Uygulama[] uygulamalar = new Uygulama[0];
         int dnsIsleri;
 
-        // Düzeltilen siteler ve gerçek adresleri; program kapanınca yok olur.
         readonly object siteKilidi = new object();
         readonly HashSet<string> siteler = new HashSet<string>();
         readonly HashSet<uint> adresler = new HashSet<uint>();
-        // Adresi Underpass'e sormadan bulunmuş (ör. tarayıcının kendi şifreli DNS'i) ama hatta kesilen siteler.
         readonly HashSet<uint> kesilenler = new HashSet<uint>();
-        // Aynı sitenin her sunucusunda bir kez daha kesilmemek için adları, IPv6 adresleri ve henüz sonucu belli olmayan açılışlar.
         readonly HashSet<string> kesilenAdlar = new HashSet<string>(), kesilen6 = new HashSet<string>();
         readonly Dictionary<string, Dokunulmayan> dokunulmayanlar = new Dictionary<string, Dokunulmayan>();
         volatile object oturumu;
         volatile HashSet<Uygulama> gorulenler = new HashSet<Uygulama>();
-        readonly Dictionary<uint, int> uzakliklar = new Dictionary<uint, int>();        // engelli adres -> durak sayısı
-        readonly Dictionary<string, int> sorular = new Dictionary<string, int>(); // sunucu, kapı, numara -> an
+        readonly Dictionary<uint, int> uzakliklar = new Dictionary<uint, int>();
+        readonly Dictionary<string, int> sorular = new Dictionary<string, int>();
         readonly Dictionary<ulong, Yarim> ilkler = new Dictionary<ulong, Yarim>(), devamlar = new Dictionary<ulong, Yarim>();
 
-        /// <summary>Uygulama engelli bir siteye buradan bağlandı. Nereye bağlandığı bildirilmez. Arka plan iş parçacığından gelir.</summary>
         public event Action<Uygulama> Kullanildi;
-        /// <summary>Uygulamanın bağlantısı görüldü ve engele takılmadı; değiştirecek bir şey yoktu. Uygulama başına bir kez bildirilir.</summary>
         public event Action<Uygulama> Goruldu;
         public event Action<string> BeklenmedikDurdu;
         public bool Calisiyor { get { return calisiyor; } }
 
-        /// <summary>Listeyi çalışırken değiştirir. Tiki kapanan uygulamanın engelli sitelere açık bağlantıları kesilir.</summary>
         public void ListeyiAyarla(IEnumerable<Uygulama> liste)
         {
             var aktif = new List<Uygulama>();
@@ -96,10 +73,6 @@ namespace Underpass
             if (calisiyor) AcikBaglantilariKes(eski, yeni);
         }
 
-        /// <summary>
-        /// Listeden çıkan uygulamaların bağlantılarını keser. Hiç listede olmamış programlara dokunmaz: aynı adreste engelsiz siteler de
-        /// durabilir ve onların engelli siteye bağlantısı zaten açılırken kesilir.
-        /// </summary>
         void AcikBaglantilariKes(Uygulama[] eski, Uygulama[] yeni)
         {
             Yerel.BaglantilariKes((adres, pid) =>
@@ -110,10 +83,6 @@ namespace Underpass
             });
         }
 
-        /// <summary>
-        /// Tiki açık olup hâlâ engelin verdiği sahte adrese bağlanmaya çalışan uygulamalar. O adresi motor açılmadan önce öğrenmişlerdir;
-        /// 31.12.2026'da ölçüldü: Discord aynı adresi yirmişer saniye bekleyerek tekrar tekrar deniyor.
-        /// </summary>
         public List<Takili> Takililar()
         {
             var l = new List<Takili>(); var liste = uygulamalar;
@@ -130,10 +99,6 @@ namespace Underpass
             return l;
         }
 
-        /// <summary>
-        /// İnternete bağlı duran uygulamalar. Underpass'ten önce açılmış tarayıcı eski bağlantılarını kullanır, dakikalarca yenisini açmayabilir;
-        /// 31.12.2026'da ölçüldü: 93 açık bağlantısı olan Opera GX 35 saniyede bir tane bile açmadı. Engel sayfasını bekleyen sayılmaz.
-        /// </summary>
         public List<Uygulama> Baglilar()
         {
             var liste = uygulamalar;
@@ -148,7 +113,6 @@ namespace Underpass
             return new List<Uygulama>(bagli);
         }
 
-        /// <summary>Kurulmuş, bilgisayarın kendisine ya da engel sayfasına gitmeyen bağlantı.</summary>
         static bool Disarida(byte[] a, bool kurulu)
         {
             var ip = new IPAddress(a);
@@ -166,8 +130,6 @@ namespace Underpass
             ServicePointManager.DefaultConnectionLimit = 8;
             try
             {
-                // Windows iki parçayı tek demette verebiliyor. TLS hattı önde olunca demeti ayırır,
-                // arkadaki dinleyiciye parçalar tek tek gelir.
                 tls = Ac(TlsSuzgeci, 100, 0); dns = Ac(DnsSuzgeci, 0, 0);
                 Ac(QuicSuzgeci, 0, 0); Ac(Kurma6Suzgeci, 0, 0);
                 Ac(DevamSuzgeci, 0, Dinle); Ac(CevapSuzgeci, 0, Dinle); Ac(SoruSuzgeci, 0, Dinle); Ac(Tls6Suzgeci, 0, Dinle); Ac(Quic6Suzgeci, 0, Dinle);
@@ -183,18 +145,16 @@ namespace Underpass
                 hat.Is = new Thread(() => Dongu(hat.H, isle, dinle)) { IsBackground = true, Priority = ThreadPriority.AboveNormal };
                 hat.Is.Start();
             }
-            Yerel.DnsOnbelleginiTemizle(); // önceden alınmış sahte adresler
+            Yerel.DnsOnbelleginiTemizle();
             EngelOgren(oturumu = new object());
         }
 
-        /// <summary>Windows'la birlikte açılınca internet henüz gelmemiş olabilir; cevap alınana dek beş dakika boyunca yeniden sorulur.</summary>
         async void EngelOgren(object oturum)
         {
             for (int i = 0; i < 30 && calisiyor && oturum == oturumu; i++)
             {
                 bool? yeni = null;
                 try { yeni = await Task.Run(() => Dns.EngelAdresleriniOgren(Dns.WindowsaSor)).ConfigureAwait(false); } catch (Exception) { }
-                // Bu sorular önbelleğe henüz tanınmayan sahte adresi koymuş olabilir.
                 Gunluk.Yaz("looking for the block page address: " + (yeni == null ? "no internet, will retry" : yeni == true ? "NEW ADDRESS LEARNED" : "nothing new"));
                 if (yeni == true && calisiyor) Yerel.DnsOnbelleginiTemizle();
                 if (yeni != null) return;
@@ -208,11 +168,11 @@ namespace Underpass
             calisiyor = false;
             Gunluk.MotorAcik = false; Gunluk.Yaz("ENGINE STOPPED");
             const int GELEN = 1;
-            foreach (var h in hatlar) Yerel.WinDivertShutdown(h.H, GELEN); // kuyruktaki paketler işlenir, sonra döngü biter
+            foreach (var h in hatlar) Yerel.WinDivertShutdown(h.H, GELEN);
             foreach (var h in hatlar) h.Is.Join(3000);
             Kapat();
             AcikBaglantilariKes(uygulamalar, new Uygulama[0]);
-            Yerel.DnsOnbelleginiTemizle(); // düzeltilmiş adresler de kalmasın
+            Yerel.DnsOnbelleginiTemizle();
             lock (siteKilidi)
             {
                 siteler.Clear(); adresler.Clear(); kesilenler.Clear(); kesilen6.Clear(); kesilenAdlar.Clear(); dokunulmayanlar.Clear(); uzakliklar.Clear();
@@ -240,7 +200,7 @@ namespace Underpass
             switch (e)
             {
                 case 2: throw new MotorHatasi(Dil.M("dosyaYok", "WinDivert64.sys"), true);
-                case 5: case 225: case 226: // program zaten yönetici; 5, izin değil engel demektir
+                case 5: case 225: case 226:
                     throw new MotorHatasi(Dil.M("dosyaEngelli", "WinDivert64.sys"), true);
                 case 654: throw new MotorHatasi(Dil.M("surucuBaska"));
                 case 1753: throw new MotorHatasi(Dil.M("hizmetKapali"));
@@ -262,14 +222,14 @@ namespace Underpass
                 if (!Yerel.WinDivertRecv(h, paket, (uint)paket.Length, out n, adres))
                 {
                     int e = Marshal.GetLastWin32Error();
-                    if (e == 122) continue; // sığmayan tek paket
+                    if (e == 122) continue;
                     Gunluk.Degisince("driver reading", "ended, error " + e + (calisiyor ? ", UNEXPECTED" : ", normal when the engine stops"));
                     if (calisiyor && BeklenmedikDurdu != null) BeklenmedikDurdu(Dil.M("surucuDurdu", e));
                     return;
                 }
                 bool halledildi = false;
                 try { halledildi = isle(h, paket, (int)n, adres); }
-                catch (Exception e) { Gunluk.Hata("packet/" + isle.Method.Name, e); } // ne olursa olsun paket aşağıda olduğu gibi yoluna devam eder
+                catch (Exception e) { Gunluk.Hata("packet/" + isle.Method.Name, e); }
                 if (!halledildi && !dinle) Yerel.WinDivertSend(h, paket, n, out g, adres);
             }
         }
@@ -284,7 +244,7 @@ namespace Underpass
             string yol = pid == 0 ? null : Yerel.IslemYolu(pid);
             if (yol == null) { Gunluk.Acilis(p, boy, ip, veri, pid, null, null, "left alone"); return false; }
             Uygulama u = Sahip(uygulamalar, yol, pid);
-            if (u == null && Gunluk.SiteDeneniyor && pid == Gunluk.Ben) u = Gunluk.Deneme; // günlüğün kendi denemesi de engeli aynı yoldan aşar
+            if (u == null && Gunluk.SiteDeneniyor && pid == Gunluk.Ben) u = Gunluk.Deneme;
             if (u == null)
             {
                 bool kesildi = TikiKapali(p, boy, adres, ip, veri);
@@ -293,7 +253,6 @@ namespace Underpass
             }
             if (!Engelli(Paket.Oku32(p, 16)) && !AdiKesilmis(p, veri, boy)) { Gunluk.Acilis(p, boy, ip, veri, pid, yol, u, "not known as blocked, left alone"); Dokunma(p, boy, ip, veri, u); return false; }
 
-            // TLS 1.2'de engel sistemi adı sunucunun şifresiz sertifikasından da okuyor. Önden giden yem onu yanıltır.
             if (Paket.EskiTls(p, veri, boy)) YemGonder(h, p, adres, ip, veri);
             var parcalar = Paket.Bol(p, boy, ip, veri);
             Gunluk.Acilis(p, boy, ip, veri, pid, yol, u, "BLOCKED, split into " + parcalar.Count);
@@ -301,7 +260,6 @@ namespace Underpass
             for (int i = 0; i < parcalar.Count; i++)
             {
                 uint g;
-                // İlk parça gitmediyse özgün paket gönderilir; sonrakini kaybedersek TCP kendisi yineler.
                 if (!Yerel.WinDivertSend(h, parcalar[i], (uint)parcalar[i].Length, out g, adres) && i == 0) return false;
             }
             var olay = Kullanildi;
@@ -309,7 +267,6 @@ namespace Underpass
             return true;
         }
 
-        /// <summary>Sitenin başka bir sunucusunda bağlantı kesilmişse bu adres de engelli sayılır.</summary>
         bool AdiKesilmis(byte[] p, int veri, int boy)
         {
             string ad = Paket.SiteAdi(p, veri, boy);
@@ -323,7 +280,6 @@ namespace Underpass
             }
         }
 
-        /// <summary>Olduğu gibi geçen açılışı hatırlar: hatta kesilirse site engellidir, kesilmezse uygulamanın çalıştığı bildirilir.</summary>
         void Dokunma(byte[] p, int boy, int ip, int veri, Uygulama u)
         {
             string k = Kimlik(p, ip, true), ad = Paket.SiteAdi(p, veri, boy);
@@ -355,10 +311,6 @@ namespace Underpass
             return true;
         }
 
-        /// <summary>
-        /// Kesildiği görülmüş IPv6 adresine bağlantı "kabul edilmedi" diye geri çevrilir; program IPv4'e döner ve engel orada aşılır.
-        /// Böylece engelli siteler tek yoldan gider, tik kapanınca bağlantıları kesilebilir.
-        /// </summary>
         bool Kurma6Paketi(IntPtr h, byte[] p, int boy, byte[] adres)
         {
             int ip = Paket.IpBoyu(p, boy, 6);
@@ -367,7 +319,7 @@ namespace Underpass
             if (Sahip6(p, ip) == null) return false;
             Gunluk.Yaz("IPv6 turned back, the app should switch to IPv4");
             uint g;
-            var gelen = (byte[])adres.Clone(); gelen[10] = (byte)(gelen[10] & ~0x02); // Outbound
+            var gelen = (byte[])adres.Clone(); gelen[10] = (byte)(gelen[10] & ~0x02);
             byte[] ret = Paket.Kapat(p, ip, true, 0, unchecked(Paket.Oku32(p, ip + 4) + 1));
             Yerel.WinDivertHelperCalcChecksums(ret, (uint)ret.Length, gelen, 0);
             return Yerel.WinDivertSend(h, ret, (uint)ret.Length, out g, gelen);
@@ -382,7 +334,6 @@ namespace Underpass
             return yol == null ? null : Sahip(uygulamalar, yol, pid);
         }
 
-        /// <summary>Bağlantının kimliği: karşı adres ve bizim kapımız; IPv4 ve IPv6 için.</summary>
         internal static string Kimlik(byte[] p, int ip, bool giden)
         {
             bool v6 = p[0] >> 4 == 6;
@@ -393,14 +344,13 @@ namespace Underpass
         {
             int uzaklik, omur = YemOmru; uint g;
             lock (siteKilidi) if (uzakliklar.TryGetValue(Paket.Oku32(p, 16), out uzaklik)) omur = Math.Min(omur, uzaklik - 2);
-            if (omur < 3) return; // sunucu çok yakın: yem ona ulaşır ve bağlantıyı bozar
+            if (omur < 3) return;
             byte[] yem = Paket.Yem(p, ip, veri, omur);
             var a = (byte[])adres.Clone();
             Yerel.WinDivertHelperCalcChecksums(yem, (uint)yem.Length, a, 0);
             Yerel.WinDivertSend(h, yem, (uint)yem.Length, out g, a);
         }
 
-        /// <summary>Sunucunun uzaklığını öğrenir; dokunulmamış bir açılış hatta kesildiyse adresi sonraki deneme için işaretler.</summary>
         bool CevapPaketi(IntPtr h, byte[] p, int boy, byte[] adres)
         {
             int ip = Paket.IpBoyu(p, boy, 6);
@@ -420,7 +370,6 @@ namespace Underpass
                 if (!dokunulmayanlar.TryGetValue(k, out d)) { Gunluk.Kesilme(p, ip, "was already split or not watched"); return true; }
                 dokunulmayanlar.Remove(k);
                 if (unchecked(Environment.TickCount - d.An) > 2000) return true;
-                // Sunucu cevap verdikten sonra kapanan sıradan bağlantı engel değildir: engel, sunucudan tek bayt gelmeden keser.
                 if (Paket.Oku32(p, ip + 4) != d.Onay) { Gunluk.Kesilme(p, ip, "the server had answered, not counted as a block"); return true; }
                 Gunluk.Kesilme(p, ip, "LEARNED AS BLOCKED, the next attempt will be split");
                 if (kesilenler.Count > EnCokKayit) kesilenler.Clear();
@@ -432,19 +381,17 @@ namespace Underpass
             return true;
         }
 
-        /// <summary>Tiki kapalı bir uygulamanın açılış paketi. Düzeltilmiş bir siteye gidiyorsa kesilir, yoksa dokunulmaz.</summary>
         bool TikiKapali(byte[] p, int boy, byte[] adres, int ip, int veri)
         {
             if (!AdresVar(Paket.Oku32(p, 16))) return false;
             string ad = Paket.SiteAdi(p, veri, boy);
             if (ad != null)
             {
-                // Aynı adreste engelsiz siteler de olabilir; karar adrese değil ada göre.
                 if (!SiteVar(ad)) return false;
                 Kes(p, ip, adres, (uint)(boy - veri), 0);
                 return true;
             }
-            Eslestir(p, boy, adres, ip, veri, ilkler, devamlar); // ad ikinci pakette
+            Eslestir(p, boy, adres, ip, veri, ilkler, devamlar);
             return false;
         }
 
@@ -455,7 +402,6 @@ namespace Underpass
             return true;
         }
 
-        /// <summary>Açılışın iki yarısı hangi sırayla gelirse gelsin birleştirir; site düzeltilmişlerdense bağlantıyı keser.</summary>
         void Eslestir(byte[] p, int boy, byte[] adres, int ip, int veri, Dictionary<ulong, Yarim> benim, Dictionary<ulong, Yarim> oteki)
         {
             var y = new Yarim { P = new byte[boy], Adres = (byte[])adres.Clone(), Ip = ip, Veri = veri, An = Environment.TickCount };
@@ -485,12 +431,11 @@ namespace Underpass
             if (d.Count > 256) d.Clear();
         }
 
-        /// <summary>Bağlantıyı iki uçta da kapatır. Program, engel sisteminin kestiği bağlantıyla aynı hatayı görür.</summary>
         void Kes(byte[] p, int ip, byte[] adres, uint boy, uint sunucuyaUlasan)
         {
             uint sira = Paket.Oku32(p, ip + 4), onay = Paket.Oku32(p, ip + 8), g;
-            var giden = (byte[])adres.Clone(); giden[10] = (byte)(giden[10] & ~0x01);  // Sniffed
-            var gelen = (byte[])giden.Clone(); gelen[10] = (byte)(gelen[10] & ~0x02);  // Outbound
+            var giden = (byte[])adres.Clone(); giden[10] = (byte)(giden[10] & ~0x01);
+            var gelen = (byte[])giden.Clone(); gelen[10] = (byte)(gelen[10] & ~0x02);
             byte[] programa = Paket.Kapat(p, ip, true, onay, unchecked(sira + boy));
             byte[] sunucuya = Paket.Kapat(p, ip, false, unchecked(sira + sunucuyaUlasan), onay);
             Yerel.WinDivertHelperCalcChecksums(programa, 40, gelen, 0);
@@ -511,7 +456,6 @@ namespace Underpass
             if (olay != null) try { olay(u); } catch (Exception) { }
         }
 
-        /// <summary>Düzeltilmiş sitelere QUIC kapalıdır; tarayıcı kendiliğinden TCP'ye döner ve tik orada uygulanır.</summary>
         bool QuicPaketi(IntPtr h, byte[] p, int boy, byte[] adres)
         {
             int ip = Paket.IpBoyu(p, boy, 17);
@@ -525,7 +469,6 @@ namespace Underpass
             return kapat;
         }
 
-        /// <summary>Bağlantının kimliği: karşı adres ve bizim kapı numaramız.</summary>
         static ulong Anahtar(byte[] p, int uzak, int kapi) { return ((ulong)Paket.Oku32(p, uzak) << 16) | (uint)Paket.Oku16(p, kapi); }
 
         bool Engelli(uint a) { lock (siteKilidi) return adresler.Contains(a) || kesilenler.Contains(a); }
@@ -561,7 +504,6 @@ namespace Underpass
             lock (siteKilidi) return sorular.TryGetValue(k, out an) && unchecked(Environment.TickCount - an) < 10000;
         }
 
-        /// <summary>Soruyu cevabıyla eşleştiren kimlik: DNS sunucusu, bizim kapımız ve soru numarası.</summary>
         internal static string SoruAnahtari(byte[] p, int boy, bool giden)
         {
             int ip = Paket.IpBoyu(p, boy, 17);
@@ -588,14 +530,13 @@ namespace Underpass
                 byte[] giden = paket;
                 try
                 {
-                    // Sorunun kopyası bir an geç işlenebilir. Hiç sorulmamışsa cevap olduğu gibi geçer, Windows zaten atar.
                     string k = SoruAnahtari(paket, paket.Length, false);
                     for (int i = 0; i < 10 && !Soruldu(k); i++) Thread.Sleep(5);
                     byte[] dogru = Soruldu(k) ? Dns.DogrusunuSor(mesaj) : null;
                     Gunluk.Say("DNS answers: FORGED, " + (dogru == null ? "COULD NOT CORRECT" : "corrected"));
                     if (dogru != null)
                     {
-                        SiteyiEkle(dogru); // cevap programa ulaşmadan önce
+                        SiteyiEkle(dogru);
                         giden = Paket.UdpDegistir(paket, ip, dogru);
                         Yerel.WinDivertHelperCalcChecksums(giden, (uint)giden.Length, a, 0);
                     }

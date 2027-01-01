@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -16,7 +15,6 @@ using System.Threading.Tasks;
 
 namespace Underpass
 {
-    /// <summary>Gerçek sürücü ve gerçek bağlantıyla deneme. Yönetici ister. Kullanım: CanliTest.exe sonuc.txt node.exe ping.js</summary>
     static class CanliTest
     {
         static readonly StringBuilder rapor = new StringBuilder();
@@ -31,7 +29,7 @@ namespace Underpass
         static bool Baglan(string exe, string site)
         {
             string s = Calistir(exe, "-s -o NUL -m 8 -w \"%{http_code} %{ssl_verify_result} %{exitcode}\" https://" + site + "/");
-            return s.EndsWith(" 0 0") && !s.StartsWith("000"); // sertifika doğrulandı ve cevap geldi
+            return s.EndsWith(" 0 0") && !s.StartsWith("000");
         }
         static void Dene(string baslik, string exe, int tekrar)
         {
@@ -51,7 +49,6 @@ namespace Underpass
             return "ortanca " + l[7].ToString("0") + " ms";
         }
 
-        /// <summary>Motoru açık tutar; dosyaya yazılan exe yollarını (| ile ayrılmış) listede açık sayar. "bitir" yazınca ya da 80 sn sonra kapanır.</summary>
         static int Kumanda(Motor motor, string klasor, string[] a)
         {
             string son = null, cevap = a[1] + ".cevap"; var sure = Stopwatch.StartNew();
@@ -116,7 +113,6 @@ namespace Underpass
                 motor.Durdur();
                 Dene("7 kapatildi secili", curl, 1);
                 motor.Baslat(klasor); Dene("8 yeniden acildi  ", curl, 1); motor.Durdur();
-                // IPv6: ilk deneme hatta kesilir; sonra IPv6 geri çevrilir, curl IPv4'e döner ve engel orada aşılır.
                 motor.Baslat(klasor);
                 string alti = "-s -o NUL -m 8 -w \"%{http_code} %{remote_ip} %{exitcode}\" --resolve \"discord.com:443:[2606:4700:4700::1111],162.159.135.232\" https://discord.com/";
                 for (int i = 1; i < 5; i++) Yaz("9 IPv6 secili " + i + ": " + Calistir(curl, alti));

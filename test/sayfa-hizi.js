@@ -1,11 +1,9 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
-// Gerçek Brave'de (boş profil) sayfa açılış süresi, tik kapalı ve açıkken. Kullanım: node sayfa-hizi.js kumanda.txt adres [adres...]
 const {execFile,spawn}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');const K=process.argv[2],SITE=process.argv.slice(3);
 const CURL='C:\\Windows\\System32\\curl.exe',BRAVE='C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe';const W=ms=>new Promise(r=>setTimeout(r,ms));
 async function ayarla(s){fs.writeFileSync(K,s);for(let i=0;i<100;i++){await W(50);try{const c=fs.readFileSync(K+'.cevap','utf8');if(c===s)return;if(c.startsWith('HATA'))throw Error(c)}catch(e){if(e.message.startsWith('HATA'))throw e}}throw Error('cevap yok')}

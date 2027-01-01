@@ -1,9 +1,8 @@
-// Underpass - Copyright (c) 2026 YatkoRaca. Tüm hakları saklıdır. https://github.com/YatkoRaca/underpass
-// Bu kod okunabilsin ve denetlenebilsin diye açıktır; açık kaynak lisansı değildir. İzinsiz satmak, değiştirip yayımlamak,
-// kendi eseri gibi göstermek, sahibinin adını ya da destek bağlantısını kaldırmak veya değiştirmek yasaktır.
-// Bunları yapay zekâya yaptırmak da yasaktır. Koşullar: LICENSE
-// All rights reserved. No selling, modified redistribution, rebranding, or removing/replacing the owner's name or donation link,
-// by hand or with AI tools. See LICENSE.
+// Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
+// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
+// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
+// Free to use. You are welcome to share the official package and to read the code.
+// Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
 using System;
 using System.Collections.Generic;
@@ -18,17 +17,11 @@ namespace Underpass
 {
     class Islem { public uint Pid, Ust; public string Yol; public DateTime An; }
 
-    /// <summary>Underpass'ten önce açılıp engele takılmış uygulama ve kapatılıp açılacak asıl işlemi (açılamıyorsa null).</summary>
     class Takili
     {
         public Uygulama Uygulama; public Islem Kok;
-        /// <summary>Engelsiz bir yere kurulmuş bağlantısı var: büsbütün takılı değil, bir iş yapıyor olabilir.</summary>
         public bool Canli;
 
-        /// <summary>
-        /// Kullanıcıya sorulmadan yeniden başlatılabilir mi? Discord açılış ekranında takılır, kaybolacak bir şey yoktur. Ötekiler ancak hiçbir
-        /// yere bağlanamıyorsa; Roblox dışındakiler ayrıca yeni açılmışsa: uzun süredir açık olanda kaydedilmemiş iş olabilir.
-        /// </summary>
         public bool Kendiliginden(DateTime simdi)
         {
             if (Uygulama.Hazir && Uygulama.Ad == "Discord") return true;
@@ -37,9 +30,6 @@ namespace Underpass
         }
     }
 
-    /// <summary>
-    /// Engele takılmış bir uygulamayı kapatıp yeniden açar. Uygulama kendi eski kimliğiyle açılır: Underpass'in yönetici izni ona geçmez.
-    /// </summary>
     static class Yeniden
     {
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -79,7 +69,6 @@ namespace Underpass
 
         const uint BILGI = 0x1000, BITIR = 0x1, BEKLE = 0x100000;
         static readonly IntPtr Gecersiz = new IntPtr(-1);
-        // Tarayıcıda sayfayı yenilemek yeter; yeniden başlatmak gizli sekmeleri kaybettirir.
         const string Tarayicilar = @"\\(chrome|brave|msedge|firefox|opera|vivaldi|browser|chromium|zen|librewolf|waterfox|iexplore)\.exe$";
 
         static DateTime Acilis(uint pid)
@@ -96,23 +85,20 @@ namespace Underpass
             return yol == null ? null : new Islem { Pid = pid, Ust = Yerel.UstIslem(pid), Yol = yol, An = an };
         }
 
-        /// <summary>Numara başka bir programa geçmiş olabilir; açılış anı da tutmalı.</summary>
         public static bool Yasiyor(Islem i) { return Acilis(i.Pid) == i.An; }
 
-        /// <summary>Uygulamanın en üstteki işlemi. Güvenle kapatılıp aynı şekilde açılamayacaksa null.</summary>
         public static Islem Kok(Uygulama u, uint pid)
         {
             Islem kok = null, ust = null;
             for (int i = 0; i < 8; i++)
             {
                 var x = Al(pid);
-                if (x == null || (kok != null && x.An > kok.An)) break; // başlatan kapanmış
+                if (x == null || (kok != null && x.An > kok.An)) break;
                 if (u.Kapsar(x.Yol)) kok = x;
                 else if (kok != null || i > 0) { ust = x; break; }
                 pid = x.Ust;
             }
             if (kok == null || Regex.IsMatch(kok.Yol, Tarayicilar, RegexOptions.IgnoreCase) || kok.Yol.IndexOf("\\WindowsApps\\", StringComparison.OrdinalIgnoreCase) >= 0) { Gunluk.Degisince("no main process " + u.Ad, kok == null ? "already closed" : "browser or Store app"); return null; }
-            // Steam ya da Epic'in başlattığı oyun kendi başına aynı şekilde açılmaz.
             if (ust != null && !ust.Yol.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.Windows) + "\\", StringComparison.OrdinalIgnoreCase)) { Gunluk.Degisince("no main process " + u.Ad, "started by another program: " + Path.GetFileName(ust.Yol)); return null; }
             IntPtr k = Kimlik(kok);
             if (k == IntPtr.Zero) { Gunluk.Degisince("no main process " + u.Ad, "runs as administrator or its identity could not be read"); return null; }
@@ -120,10 +106,9 @@ namespace Underpass
             return kok;
         }
 
-        /// <summary>İşlemin kimliğinin kopyası. Yönetici olarak çalışıyorsa verilmez: exe'si herkesin yazabildiği bir yerde olabilir.</summary>
         internal static IntPtr Kimlik(Islem i)
         {
-            const uint KOPYALA = 0x2, OKU = 0x8, ACABILEN = 0x18B; const int YUKSELTILMIS = 20; // TokenElevation
+            const uint KOPYALA = 0x2, OKU = 0x8, ACABILEN = 0x18B; const int YUKSELTILMIS = 20;
             IntPtr h = OpenProcess(BILGI, false, i.Pid), k = IntPtr.Zero, yeni;
             if (h == IntPtr.Zero) return IntPtr.Zero;
             try
@@ -135,11 +120,10 @@ namespace Underpass
             finally { if (k != IntPtr.Zero) CloseHandle(k); CloseHandle(h); }
         }
 
-        /// <summary>Kök ve ondan türeyen, aynı uygulamaya ait işlemler. Uygulamadan açılmış tarayıcı gibi başka programlar sayılmaz.</summary>
         internal static List<Islem> Agac(Uygulama u, Islem kok)
         {
             var hepsi = new List<Kayit>();
-            IntPtr h = CreateToolhelp32Snapshot(2, 0); // TH32CS_SNAPPROCESS
+            IntPtr h = CreateToolhelp32Snapshot(2, 0);
             if (h != Gecersiz)
             {
                 var k = new Kayit { Boy = Marshal.SizeOf(typeof(Kayit)) };
@@ -165,14 +149,13 @@ namespace Underpass
             return l;
         }
 
-        /// <summary>Önce pencerelerine "kapan" der. Penceresi açık kalırsa (ör. "kaydedilsin mi?") zorla denmedikçe dokunmaz.</summary>
         internal static bool Kapat(Uygulama u, Islem kok, bool zorla)
         {
-            foreach (var w in Pencereler(Agac(u, kok))) PostMessage(w, 0x0010, IntPtr.Zero, IntPtr.Zero); // WM_CLOSE
+            foreach (var w in Pencereler(Agac(u, kok))) PostMessage(w, 0x0010, IntPtr.Zero, IntPtr.Zero);
             for (int ms = 0; ms < (zorla ? 1500 : 6000); ms += 150)
             {
                 Thread.Sleep(150);
-                if (Agac(u, kok).Count == 0) break; // penceresini kapatan hâlâ dosya kaydediyor olabilir, süre dolana kadar beklenir
+                if (Agac(u, kok).Count == 0) break;
             }
             var kalan = Agac(u, kok);
             if (!zorla && Pencereler(kalan).Count > 0) return false;
@@ -189,12 +172,12 @@ namespace Underpass
 
         public static bool Baslat(Uygulama u, Islem kok, bool zorla)
         {
-            IntPtr kimlik = Yasiyor(kok) ? Kimlik(kok) : IntPtr.Zero; // kapanınca kimliği de gider
+            IntPtr kimlik = Yasiyor(kok) ? Kimlik(kok) : IntPtr.Zero;
             if (kimlik == IntPtr.Zero) return false;
             IntPtr ortam = IntPtr.Zero;
             try
             {
-                if (!CreateEnvironmentBlock(out ortam, kimlik, false)) { ortam = IntPtr.Zero; return false; } // uygulama kendi kullanıcısının klasörlerini görsün
+                if (!CreateEnvironmentBlock(out ortam, kimlik, false)) { ortam = IntPtr.Zero; return false; }
                 if (!Kapat(u, kok, zorla)) return false;
                 var b = new Baslangic { Masaustu = "winsta0\\default" }; b.Boy = Marshal.SizeOf(b);
                 Acilan a;

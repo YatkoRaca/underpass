@@ -184,6 +184,6 @@ Underpass được phát triển độc lập và sẽ luôn miễn phí. Có th
 
 ## Giấy phép
 
-Bản quyền © 2026 [YatkoRaca](https://github.com/YatkoRaca). Chương trình được phép sử dụng miễn phí và chia sẻ nguyên bản. Nghiêm cấm việc bán, phát hành bản đã sửa đổi hoặc trình bày như sản phẩm của người khác. Áp dụng theo tệp [LICENSE](../../LICENSE). Underpass không liên kết với Discord, Roblox hoặc Microsoft.
+Bản quyền © 2026-2027 [YatkoRaca](https://github.com/YatkoRaca). Chương trình được phép sử dụng miễn phí và chia sẻ nguyên bản. Nghiêm cấm việc bán, phát hành bản đã sửa đổi hoặc trình bày như sản phẩm của người khác. Áp dụng theo tệp [LICENSE](../../LICENSE). Underpass không liên kết với Discord, Roblox hoặc Microsoft.
 
 [Thông tin chi tiết: thử nghiệm, cài đặt, gỡ bỏ và các câu hỏi khác (tiếng Anh)](../DETAILS.md)
