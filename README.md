@@ -4,11 +4,14 @@
 
 # Underpass
 
-<img src="docs/lang-en-on.svg" height="34" alt="English">
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="34" alt="Türkçe"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="34" alt="Español"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="34" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="34" alt="العربية"></a>
+<img src="docs/lang-en-on.svg" height="32" alt="English">
+<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
 
 ### Like a VPN for only the apps you pick, without the VPN.
 
@@ -54,6 +57,15 @@ Is **Discord or Roblox blocked** by your internet provider? Underpass gets past 
 
 [Full comparison](docs/DETAILS.md#vpn-or-underpass)
 
+## Where are they blocked?
+
+| App | Countries reported to block it |
+|---|---|
+| **Discord** | Turkey, Russia, Iran, China, Cambodia, Tanzania |
+| **Roblox** | Turkey, Egypt, Iraq, Oman, Qatar, Palestine |
+
+Checked on 1 January 2027 with [OONI](https://explorer.ooni.org/) measurements and news reports; this can change at any time. So far we have tested Underpass only in Turkey. Elsewhere it may or may not work, and the blocks in Iran and China are harder to get past. [Tell us how it goes in your country](../../issues/new/choose).
+
 ## Getting started
 
 1. [Download the zip](../../releases/latest), right-click it and choose **Extract All**.
@@ -71,6 +83,14 @@ Is **Discord or Roblox blocked** by your internet provider? Underpass gets past 
 | **not detected** | The app is not on this PC |
 
 Made for 64-bit Windows 10 and 11. Windows 7 and 8.1 may work, but there is no guarantee; [send us your log](#something-not-working) if they don't and we will look for a fix.
+
+## Settings
+
+- **Start with Windows:** opens no window and waits next to the clock.
+- **Ask for admin permission only once:** opens without the prompt from then on.
+- **Tell me about new versions:** checks GitHub once a day and downloads nothing.
+- **Appearance:** like Windows, light or dark.
+- **Keep a log:** helps to find a problem. It is off until you turn it on.
 
 ## How it works
 
@@ -119,6 +139,18 @@ Underpass tells you when a new version is here. You decide whether to download i
 <summary><b>How do I remove it?</b></summary>
 
 Turn off **Start with Windows** and **Ask for admin permission only once** in Settings, choose **Exit** next to the clock and delete the folder.
+
+</details>
+<details>
+<summary><b>Can I close the window?</b></summary>
+
+Yes. Underpass keeps working next to the clock. To stop it completely, right-click the icon and choose **Exit**; your internet works as it did before.
+
+</details>
+<details>
+<summary><b>Can GoodbyeDPI or zapret run at the same time?</b></summary>
+
+Close them first. They do the same job and can get in each other's way.
 
 </details>
 

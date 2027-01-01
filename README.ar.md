@@ -6,11 +6,14 @@
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="34" alt="English"></a>
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="34" alt="Türkçe"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="34" alt="Español"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="34" alt="Русский"></a>
-<img src="docs/lang-ar-on.svg" height="34" alt="العربية">
+<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
+<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
+<img src="docs/lang-ar-on.svg" height="32" alt="العربية">
+<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
 
 ### مثل VPN للتطبيقات التي تختارها فقط، لكن من دون VPN.
 
@@ -56,6 +59,15 @@
 
 [المقارنة الكاملة (بالإنجليزية)](docs/DETAILS.md#vpn-or-underpass)
 
+## أين هما محجوبان؟
+
+| التطبيق | دول أُفيد بوجود حجب فيها |
+|---|---|
+| **Discord** | تركيا، روسيا، إيران، الصين، كمبوديا، تنزانيا |
+| **Roblox** | تركيا، مصر، العراق، عُمان، قطر، فلسطين |
+
+أُعدت هذه القائمة في 1 يناير 2027 بالاعتماد على قياسات [OONI](https://explorer.ooni.org/) والأخبار، وقد تتغير في أي وقت. لم نختبر Underpass حتى الآن إلا في تركيا وعلى اتصال منزلي واحد، لذلك قد يعمل في بلدك وقد لا يعمل. [أخبرنا كيف يعمل لديك](../../issues/new/choose) حتى نحسّن البرنامج.
+
 ## كيف تبدأ
 
 1. [نزّل ملف zip](../../releases/latest)، وانقر عليه بالزر الأيمن واختر **استخراج الكل**.
@@ -72,6 +84,14 @@
 | **غير موجود** | التطبيق غير موجود على هذا الجهاز |
 
 صُمم لنظامي Windows 10 و11 بإصدار 64 بت. قد يعمل على Windows 7 و8.1 لكن دون ضمان؛ وإن لم يعمل [فأرسل إلينا السجل](#هناك-مشكلة) وسنبحث عن حل.
+
+## الإعدادات
+
+- **التشغيل مع بدء Windows:** لا تُفتح نافذة، بل ينتظر البرنامج بجانب الساعة.
+- **طلب إذن المسؤول مرة واحدة فقط:** يفتح بعد ذلك دون أن يسأل من جديد.
+- **الإعلام بالإصدارات الجديدة:** يتحقق من GitHub مرة في اليوم ولا ينزّل شيئًا من تلقاء نفسه.
+- **المظهر:** مثل Windows أو فاتح أو داكن.
+- **الاحتفاظ بسجل:** يساعد على معرفة سبب المشكلة، وهو متوقف إلى أن تفعّله.
 
 ## كيف يعمل
 
@@ -119,6 +139,18 @@
 <summary><b>كيف أزيله؟</b></summary>
 
 من الإعدادات أوقف **التشغيل مع بدء Windows** و**طلب إذن المسؤول مرة واحدة فقط**، ثم اختر **خروج** من الأيقونة بجانب الساعة واحذف المجلد.
+
+</details>
+<details>
+<summary><b>هل يمكنني إغلاق النافذة؟</b></summary>
+
+نعم. يواصل Underpass العمل بجانب الساعة. لإيقافه تمامًا انقر على الأيقونة بالزر الأيمن واختر **خروج**، وسيعمل الإنترنت لديك كما كان.
+
+</details>
+<details>
+<summary><b>هل يمكن تشغيل GoodbyeDPI أو zapret في الوقت نفسه؟</b></summary>
+
+أغلقهما أولًا. فهي تؤدي العمل نفسه وقد يعطّل بعضها بعضًا.
 
 </details>
 

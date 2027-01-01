@@ -4,11 +4,14 @@
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="34" alt="English"></a>
-<img src="docs/lang-tr-on.svg" height="34" alt="Türkçe">
-<a href="README.es.md"><img src="docs/lang-es.svg" height="34" alt="Español"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="34" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="34" alt="العربية"></a>
+<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
+<img src="docs/lang-tr-on.svg" height="32" alt="Türkçe">
+<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
 
 ### Sadece seçtiğin uygulamalara özel VPN gibi, ama VPN değil.
 
@@ -54,6 +57,15 @@ Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows 
 
 [Ayrıntılı karşılaştırma (İngilizce)](docs/DETAILS.md#vpn-or-underpass)
 
+## Nerelerde engelli?
+
+| Uygulama | Engellediği bildirilen ülkeler |
+|---|---|
+| **Discord** | Türkiye, Rusya, İran, Çin, Kamboçya, Tanzanya |
+| **Roblox** | Türkiye, Mısır, Irak, Umman, Katar, Filistin |
+
+Türkiye'de Roblox Ağustos 2024'ten, Discord Ekim 2024'ten beri kapalı. Liste 1 Ocak 2027'de [OONI](https://explorer.ooni.org/) ölçümlerine ve haberlere bakılarak hazırlandı, her an değişebilir. Underpass'i şimdiye kadar sadece Türkiye'de, tek bir ev internetinde denedik. Başka bir sağlayıcıda ya da ülkede çalışmayabilir; İran ve Çin'deki engeli aşmak daha zor. [Sende nasıl çalıştığını yaz](../../issues/new/choose), listeyi ve programı ona göre geliştirelim.
+
 ## Nasıl kullanılır?
 
 1. [Zip dosyasını indir](../../releases/latest), sağ tıkla ve **Tümünü ayıkla**'yı seç.
@@ -71,6 +83,14 @@ Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows 
 | **tespit edilemedi** | Uygulama bu bilgisayarda yok |
 
 64 bit Windows 10 ve 11 için yapıldı. Windows 7 ve 8.1'de çalışabilir ama garantisi yok; çalışmazsa [günlük dosyanı gönder](#bir-sorun-mu-var), çözüm arayalım.
+
+## Ayarlar
+
+- **Windows açılınca başlat:** pencere açılmaz, program saatin yanında hazır bekler.
+- **Yönetici iznini bir kez iste:** sonraki açılışlarda izin penceresi çıkmaz.
+- **Yeni sürümü haber ver:** günde bir kez GitHub'a bakar, kendiliğinden bir şey indirmez.
+- **Görünüm:** Windows gibi, aydınlık ya da karanlık.
+- **Günlük tut:** sorun çıkınca nedenini bulmaya yarar. Sen açmadıkça kapalıdır.
 
 ## Nasıl çalışıyor?
 
@@ -119,6 +139,30 @@ Yeni sürüm çıkınca Underpass haber verir. İndirip indirmemek sana kalmış
 <summary><b>Nasıl kaldırırım?</b></summary>
 
 Ayarlar'dan **Windows açılınca başlat** ve **Yönetici iznini bir kez iste** seçeneklerini kapat, saatin yanındaki simgeden **Çıkış** de ve klasörü sil.
+
+</details>
+<details>
+<summary><b>Pencereyi kapatabilir miyim?</b></summary>
+
+Evet. Underpass saatin yanında çalışmaya devam eder. Tamamen kapatmak için simgeye sağ tıklayıp **Çıkış** de; internetin eskisi gibi çalışır.
+
+</details>
+<details>
+<summary><b>GoodbyeDPI ya da zapret aynı anda açık kalabilir mi?</b></summary>
+
+Önce onları kapat. Aynı işi yaptıkları için birbirlerini bozabilirler.
+
+</details>
+<details>
+<summary><b>Discord "hazır" yazısında kaldı, ne yapayım?</b></summary>
+
+Discord büyük ihtimalle Underpass'ten önce açılmıştır. Discord'u saatin yanındaki simgesinden de tamamen kapat ve yeniden aç. Düzelmezse bilgisayarı yeniden başlatıp önce Underpass'i aç.
+
+</details>
+<details>
+<summary><b>Arkadaşıma nasıl göndereyim?</b></summary>
+
+Bu sayfanın bağlantısını at. Böylece hep son sürümü indirir ve dosyanın değiştirilmediğinden emin olur.
 
 </details>
 

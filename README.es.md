@@ -4,11 +4,14 @@
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="34" alt="English"></a>
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="34" alt="Türkçe"></a>
-<img src="docs/lang-es-on.svg" height="34" alt="Español">
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="34" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="34" alt="العربية"></a>
+<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
+<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<img src="docs/lang-es-on.svg" height="32" alt="Español">
 
 ### Como una VPN solo para las aplicaciones que elijas, pero sin VPN.
 
@@ -54,6 +57,15 @@ Totalmente gratis. Sin instalador, sin cuenta y sin anuncios. Por ahora, solo pa
 
 [Comparación completa (en inglés)](docs/DETAILS.md#vpn-or-underpass)
 
+## ¿Dónde están bloqueados?
+
+| Aplicación | Países donde se ha informado de un bloqueo |
+|---|---|
+| **Discord** | Turquía, Rusia, Irán, China, Camboya, Tanzania |
+| **Roblox** | Turquía, Egipto, Irak, Omán, Catar, Palestina |
+
+Comprobado el 1 de enero de 2027 con mediciones de [OONI](https://explorer.ooni.org/) y noticias; puede cambiar en cualquier momento. Hasta ahora solo hemos probado Underpass en Turquía. En otros países puede que no funcione. [Cuéntanos cómo va en el tuyo](../../issues/new/choose).
+
 ## Cómo empezar
 
 1. [Descarga el zip](../../releases/latest), haz clic derecho y elige **Extraer todo**.
@@ -71,6 +83,14 @@ Totalmente gratis. Sin instalador, sin cuenta y sin anuncios. Por ahora, solo pa
 | **no detectada** | La aplicación no está en este equipo |
 
 Hecho para Windows 10 y 11 de 64 bits. Puede funcionar en Windows 7 y 8.1, pero sin garantía; si no funciona, [envíanos tu registro](#algo-no-funciona) y buscaremos una solución.
+
+## Ajustes
+
+- **Iniciar con Windows:** no abre ninguna ventana y espera junto al reloj.
+- **Pedir permiso de administrador solo una vez:** después se abre sin preguntar.
+- **Avisar de nuevas versiones:** consulta GitHub una vez al día y no descarga nada.
+- **Apariencia:** como Windows, claro u oscuro.
+- **Guardar un registro:** ayuda a encontrar un problema. Está apagado hasta que lo actives.
 
 ## Cómo funciona
 
@@ -119,6 +139,12 @@ Underpass te avisa cuando hay una versión nueva. Tú decides si la descargas; n
 <summary><b>¿Cómo lo elimino?</b></summary>
 
 En Ajustes, desactiva **Iniciar con Windows** y **Pedir permiso de administrador solo una vez**, elige **Salir** en el icono junto al reloj y borra la carpeta.
+
+</details>
+<details>
+<summary><b>¿Puedo cerrar la ventana?</b></summary>
+
+Sí. Underpass sigue funcionando junto al reloj. Para detenerlo del todo, haz clic derecho en el icono y elige **Salir**; tu internet volverá a funcionar como antes.
 
 </details>
 
