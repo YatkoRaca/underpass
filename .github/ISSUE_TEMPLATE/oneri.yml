@@ -1,0 +1,20 @@
+name: Idea or app request
+description: Something Underpass should do, or a problem you would like a free app for.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: You can write in any language. This page is public, so leave out personal details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - An improvement for Underpass
+        - A new free app
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help, and what would you use it for?
+    validations: { required: true }

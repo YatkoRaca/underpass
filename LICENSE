@@ -1,0 +1,328 @@
+UNDERPASS LICENSE
+Version 1.0
+
+Copyright (c) 2026 YatkoRaca (https://github.com/YatkoRaca). All rights reserved.
+Official repository: https://github.com/YatkoRaca/underpass
+
+This is not an open source license. The source code is public so that anyone can
+read it and check that the program is safe. It is not free to take, resell or
+republish.
+
+SHORT SUMMARY (for convenience only; the numbered terms below are what apply)
+
+  You may      use Underpass for free, share the official package unmodified, read
+               and test the code, make videos and articles about it.
+  You may not  sell it, publish a changed version, reuse its code, rename it, claim
+               it as yours, or remove or replace the owner's name or donation link,
+               whether by hand or with AI.
+
+
+1. DEFINITIONS
+
+"Owner" means YatkoRaca, the author and copyright holder.
+
+"Program" means Underpass in every form: the source code, compiled files, user
+interface, texts, translations, graphics, icons, animations, documentation, tests
+and build scripts, and any part of them. It does not include the third-party
+components described in section 8.
+
+"Official Package" means the unmodified release archive published by the Owner in
+the Official Repository.
+
+"Official Repository" means https://github.com/YatkoRaca/underpass or any other
+address that the Owner announces there as its replacement.
+
+"Modified Version" means anything based on or derived from the Program or a part of
+it, including versions that are edited, patched, renamed, rebranded, repackaged,
+translated into another human or programming language, decompiled and rebuilt, or
+rewritten from the Program's code with an AI system or another tool.
+
+"Distribute" means to make available to anyone else in any way, including
+uploading, publishing, sending, hosting, mirroring, bundling, renting or selling.
+
+"You" means the person or organization using, copying or sharing the Program.
+
+
+2. ACCEPTANCE
+
+The Program is protected by copyright. Only this License gives You permission to
+use, copy or share it. By doing any of these You accept this License. If You do not
+accept it, do not use, copy or share the Program.
+
+
+3. WHAT YOU MAY DO
+
+Free of charge, and as long as You follow this License, the Owner gives You a
+worldwide, non-exclusive, non-transferable permission to:
+
+3.1  Use. Download, install and run the Official Package on any number of computers,
+     at home, at school or at work.
+
+3.2  Share the Official Package. Give it to anyone and share it anywhere, if all of
+     the following are true:
+       a) it is complete and not modified in any way;
+       b) this file and WinDivert-LICENSE.txt stay in it;
+       c) it is free of charge, with no payment, subscription, survey, forced
+          advertisement, paid link shortener or similar step required to get it;
+       d) nothing is added to it or bundled with it, such as an installer, a
+          download manager, adware or another program;
+       e) when You share it online, You include a visible link to the Official
+          Repository.
+     Ordinary advertising on the website, channel or page where You share it is
+     allowed, as long as point c) is respected.
+
+3.3  Talk about it. Share the Program's name and link, and publish reviews,
+     articles, tutorials, videos, streams and screenshots about it, including ones
+     that earn money from ordinary advertising or sponsorship, as long as You do not
+     suggest that You made the Program or that the Owner endorses You.
+
+3.4  Read and check the code. Read the source code, study how it works, review it
+     for security, and publish Your findings. Findings may quote short excerpts of
+     the code where needed to explain them.
+
+3.5  Build and test. Compile the Program and try changes to it on Your own computers
+     for Your own private use. You may not Distribute the result.
+
+3.6  Contribute. Keep a copy or fork on GitHub, as GitHub's features allow, in order
+     to propose changes to the Official Repository. See section 7.
+
+All rights not expressly given here are reserved by the Owner.
+
+
+4. WHAT YOU MAY NOT DO
+
+Without the Owner's prior written permission You may not:
+
+4.1  Sell or monetize. Sell, rent, lease, sublicense or charge for the Program or a
+     Modified Version, put it behind a payment or subscription, or make it part of a
+     paid or ad-supported product, service, package or device.
+
+4.2  Publish Modified Versions or the code. Distribute a Modified Version, or
+     re-upload the source code or a part of it to a code host, download site, forum,
+     app store, chat group, file host or any other place. Share the link to the
+     Official Repository instead. The only exceptions are the short excerpts in 3.4
+     and the fork right in 3.6.
+
+4.3  Reuse the code or design. Use all or part of the Program's code, graphics,
+     interface design, animations, texts or translations in another project, whether
+     or not that project is free or open source.
+
+4.4  Claim or rebrand it. Present the Program as Your own work or anyone else's,
+     Distribute it under another name, logo or publisher, or create the impression
+     that Your copy is the official one.
+
+4.5  Remove or change notices. Remove, hide, change or replace the Owner's name, the
+     copyright notices, the warnings in the source files, this License, or the links
+     to the Official Repository.
+
+4.6  Touch the donation link. Remove, hide, disable, redirect or replace the donation
+     link, button or screen in any copy that You Distribute, or collect money in the
+     name of the Program or the Owner.
+
+4.7  Make it harmful. Add malware, spyware, adware, cryptocurrency miners, tracking
+     or data collection to the Program, or use its name to spread such software.
+
+4.8  Get around this License. Help, pay or instruct someone else to do any of the
+     above, or use an automated tool to do it.
+
+
+5. ARTIFICIAL INTELLIGENCE AND AUTOMATED TOOLS
+
+5.1  Everything forbidden in section 4 is equally forbidden when it is done with or
+     by an AI system, code generator, converter, decompiler or other tool. The person
+     who gives the instruction is responsible for the result.
+
+5.2  Code that an AI system or another tool has rewritten, translated, restructured or
+     renamed on the basis of the Program's code is a Modified Version.
+
+5.3  You may use AI tools for what section 3 allows, for example to explain the code,
+     review it for security, or prepare a contribution to the Official Repository.
+
+5.4  The Program may not be collected or used as training data for an AI model without
+     the Owner's written permission, except where applicable law or the terms of the
+     platform hosting the Official Repository allow it regardless of this License.
+
+
+6. NAME, LOGO AND NO ENDORSEMENT
+
+6.1  This License gives You no right to use the names "Underpass" and "YatkoRaca" or
+     the Program's logo, except to refer truthfully to the Program and its Owner.
+
+6.2  Underpass is an independent project. It is not affiliated with, sponsored by or
+     endorsed by Discord, Roblox, Microsoft, GitHub, Cloudflare, Google or any other
+     company whose product is mentioned in it or works with it. All other names, logos
+     and trademarks belong to their respective owners.
+
+
+7. CONTRIBUTIONS AND FEEDBACK
+
+7.1  If You submit code, text, translations, graphics or other material to the
+     Official Repository, You keep Your copyright in it. You give the Owner a
+     permanent, irrevocable, worldwide, royalty-free, non-exclusive and transferable
+     right to use, change, publish, sublicense and Distribute it as part of the
+     Program, under this License or any other terms.
+
+7.2  You confirm that the material is Your own work or that You have the right to
+     submit it on these terms.
+
+7.3  The Owner may use ideas, app requests, suggestions and bug reports freely and
+     without payment, including to make other programs.
+     The Owner does not have to accept a contribution or act on a report.
+
+
+8. THIRD-PARTY COMPONENTS (WINDIVERT)
+
+8.1  The Program uses WinDivert, copyright (c) basil. The files in the windivert
+     folder, and WinDivert.dll and WinDivert64.sys in the Official Package, are not
+     covered by this License. Their own license applies: LGPLv3 or GPLv2, see
+     windivert/LICENSE, included in the package as WinDivert-LICENSE.txt.
+
+8.2  They are the unmodified official 2.2.2 release. Source code:
+     https://github.com/basil00/WinDivert/tree/v2.2.2
+
+8.3  Nothing in this License limits the rights that WinDivert's license gives You. In
+     particular, to use a modified version of WinDivert with the Program, You may
+     modify and compile the Program for Your own use and reverse engineer it for
+     debugging such modifications.
+
+
+9. YOUR RESPONSIBILITIES
+
+9.1  You are responsible for how You use the Program and for following the laws, court
+     and administrative decisions, contracts and network rules that apply to You and
+     to the place where You use it. Do not use it where that is not permitted.
+
+9.2  You are responsible for following the terms of the apps, games and services that
+     You use with the Program. Some anti-cheat systems do not accept drivers of the
+     kind the Program uses. Quit the Program before starting such a game. The Owner
+     does not promise that no account will be restricted or banned.
+
+9.3  The Program needs administrator rights and changes how network traffic of the
+     apps You select is sent. Download it only from the Official Repository or from
+     someone You trust, and compare the published SHA-256 value if in doubt.
+
+9.4  The Program is not a VPN and not an anonymity or security tool. It does not hide
+     Your IP address or Your activity.
+
+
+10. PRIVACY AND NETWORK CONNECTIONS
+
+10.1 The Program has no user accounts, advertising or analytics, and does not send the
+     Owner a record of the apps You use or the sites You visit.
+
+10.2 To work, the Program makes these connections of its own: encrypted DNS queries for
+     affected addresses to Cloudflare (1.1.1.1, 1.0.0.1) or Google (8.8.8.8), and a
+     check of the Official Repository about once a day for a new version, which can be
+     turned off in the settings. The check only informs You; it does not download or
+     install anything. These providers can see Your IP address and handle it under
+     their own privacy policies.
+
+10.3 The donation page opens in Your browser only when You choose to open it. It is run
+     by a third party under its own terms and privacy policy.
+
+10.4 The Program can keep a troubleshooting log. It is off until You turn it on in the
+     settings, is stored only on Your computer and is never sent by the Program. It
+     contains technical details such as app names, the Windows version and the names of
+     security programs and network adapters, but not the names of sites You visit.
+     While it is on, the Program also tests connections to discord.com, www.roblox.com
+     and example.com. If You choose to publish the log, You decide what is shared.
+
+10.5 This section describes the Program as published with this version of the License.
+     Later versions may work differently and will come with their own description.
+
+
+11. DONATIONS
+
+Donations are voluntary. The Program works the same with or without one. A donation is
+not a purchase. It helps the Owner maintain the Program and make other free programs,
+and gives no ownership, additional license rights, priority support or promise of
+future features. Payments and refunds are handled under the terms of the payment
+provider and applicable law.
+
+
+12. SUPPORT AND CHANGES TO THE PROGRAM
+
+The Owner does not have to provide support, updates or bug fixes, and may change or
+stop the Program at any time. The Program may stop working when a network, an operating
+system or an app changes.
+
+
+13. NO WARRANTY
+
+To the extent permitted by law, the Program is provided "as is" and "as available",
+without warranty of any kind, express or implied, including warranties of
+merchantability, fitness for a particular purpose, title, non-infringement,
+uninterrupted or error-free operation, security, or the ability to reach any
+particular app, site or service.
+
+
+14. LIMITATION OF LIABILITY
+
+14.1 To the extent permitted by law, the Owner is not liable for any direct, indirect,
+     incidental, special or consequential damage arising from the Program or from being
+     unable to use it. This includes lost data, lost profit, service interruptions,
+     device problems, account restrictions or bans, and claims or penalties resulting
+     from how You used it.
+
+14.2 Nothing in this License excludes or limits liability that cannot be excluded or
+     limited by law, such as liability for intent or gross negligence.
+
+
+15. TERMINATION
+
+15.1 Your rights under this License end automatically if You break it.
+
+15.2 If it is Your first violation and You fully correct it within 14 days after
+     learning of it, Your rights are restored. This does not apply to selling the
+     Program, claiming it as Your own, replacing the donation link or adding harmful
+     software.
+
+15.3 When Your rights end, You must stop using and sharing the Program and delete the
+     copies You control, including those You uploaded.
+
+15.4 The Owner may ask hosts, stores, platforms and payment providers to remove
+     violating copies, for example with a copyright (DMCA) notice, and may use every
+     other remedy available by law. Not acting on a violation at once does not waive
+     any right.
+
+15.5 Sections 1, 4 to 8, 11 and 13 to 18 continue to apply after termination. The
+     rights that WinDivert's license gives You are not affected.
+
+
+16. PERMISSION REQUESTS
+
+Permission for anything this License does not allow must be given by the Owner in
+writing and in advance. It covers only the case it names. Requests can be started
+through the Official Repository or the Owner's GitHub profile. No answer means no
+permission.
+
+
+17. RIGHTS THAT ARE NOT AFFECTED
+
+This License does not limit rights that cannot be taken away by contract, such as
+mandatory consumer rights, statutory copyright exceptions, and the rights that GitHub's
+Terms of Service give to other GitHub users.
+
+
+18. GENERAL TERMS
+
+18.1 Governing law. This License is governed by the laws of the Republic of Türkiye,
+     without regard to conflict of law rules, and Turkish courts have jurisdiction. If
+     You are a consumer, You keep the protection of the mandatory laws of the country
+     where You live and may use the courts those laws give You.
+
+18.2 Severability. If a part of this License is invalid or cannot be enforced, that
+     part applies as far as the law allows and the rest stays in effect.
+
+18.3 Versions. The Owner may publish new versions of this License. Each release of the
+     Program is covered by the License included in it.
+
+18.4 No transfer. You may not transfer Your rights under this License. Everyone who
+     receives the Official Package gets the same rights directly from the Owner.
+
+18.5 Language. The English text of this License is the only binding one. Translations
+     and summaries, including those in the README and inside the Program, are provided
+     for information.
+
+18.6 Entire terms. This License contains all the terms between You and the Owner about
+     the Program, unless the Owner has agreed otherwise with You in writing.

@@ -1,0 +1,25 @@
+name: Sponsorship
+description: You want to sponsor Underpass or work with us.
+title: "[Sponsor] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in any language. **This page is public:** share only a contact you already show publicly, such as a website or a social media account. No phone numbers or payment details.
+  - type: input
+    id: who
+    attributes:
+      label: Who are you?
+      placeholder: Company, channel or community
+    validations: { required: true }
+  - type: input
+    id: contact
+    attributes:
+      label: Public contact
+      placeholder: Website or social media account
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you have in mind?
+    validations: { required: true }

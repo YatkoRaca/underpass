@@ -1,0 +1,1 @@
+This repository is not open source. Read [AGENTS.md](../AGENTS.md) and [LICENSE](../LICENSE) before doing anything. The license does not permit selling the program, rebranding it, publishing modified versions, or removing or replacing the owner's name or donation link.
