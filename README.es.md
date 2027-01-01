@@ -13,56 +13,62 @@
 <a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
 <img src="docs/lang-es-on.svg" height="32" alt="Español">
 
-### Como una VPN solo para las aplicaciones que elijas, pero sin VPN.
+### Acceso a aplicaciones bloqueadas sin VPN, solo para las aplicaciones que seleccione.
 
 <a href="../../releases/latest"><img src="docs/button-download-es.svg" height="48" alt="Descargar para Windows"></a>
 <a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-es.svg" height="48" alt="Informe de VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-es.svg" height="48" alt="Apoyar en Kreosus"></a>
 
-Totalmente gratis. Sin instalador, sin cuenta y sin anuncios. Por ahora, solo para Windows.
+Totalmente gratuito. Sin instalación, sin cuenta y sin publicidad. Disponible actualmente solo para Windows.
 
 </div>
 
 > [!WARNING]
-> **Tu antivirus puede bloquear la descarga.** Creemos que es una falsa alarma y solo apareció al descargar el zip. En nuestro PC elegimos **Permitir** en Seguridad de Windows, lo descargamos de nuevo y el programa se abrió y funcionó con normalidad. Microsoft Defender no encontró nada al analizar uno por uno los archivos que contiene. **No hace falta desactivar el antivirus.**
+> **Es posible que su antivirus bloquee la descarga.** Se considera que esta advertencia es un falso positivo. Solo se ha observado durante la descarga del archivo zip, y el programa funcionó con normalidad una vez concedido el permiso. **No es necesario desactivar el antivirus.**
 >
-> Si se bloqueó, abre **Seguridad de Windows > Protección contra virus y amenazas > Historial de protección**, selecciona la entrada de Underpass, elige **Permitir** y descárgalo de nuevo. Si está en cuarentena, elige **Restaurar** y después **Permitir en el dispositivo**. Hazlo solo con un archivo descargado desde esta página; si no estás seguro, déjalo bloqueado. **Permitir** vale para todos los archivos que reciban el mismo nombre de alerta; cuando hayas extraído el zip, retira el permiso en **Amenazas permitidas**.
+> **Si la descarga se bloquea:**
+>
+> 1. Abra **Seguridad de Windows > Protección contra virus y amenazas > Historial de protección**.
+> 2. Seleccione la entrada de Underpass y haga clic en **Permitir**. Si el archivo está en cuarentena, haga clic primero en **Restaurar** y después en **Permitir en el dispositivo**.
+> 3. Descargue de nuevo el archivo desde esta página.
+>
+> Siga estos pasos únicamente con un archivo descargado desde esta página. Si no está seguro de su procedencia, manténgalo bloqueado. El permiso también se aplica a otros archivos detectados con el mismo nombre de amenaza, por lo que se recomienda retirarlo en **Amenazas permitidas** después de extraer el zip.
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-es.svg">
-  <img src="docs/compare-light-es.svg" width="640" alt="Con una VPN, Discord, el navegador y el juego pasan por el servidor VPN. Con Underpass solo Discord pasa por la puerta; el navegador y el juego van directos a internet.">
+  <img src="docs/compare-light-es.svg" width="640" alt="Con una VPN, Discord, el navegador y el juego pasan por el servidor VPN. Con Underpass, solo Discord pasa por la puerta; el navegador y el juego se conectan directamente a internet.">
 </picture>
 
 </div>
 
-¿Tu proveedor de internet tiene **bloqueado Discord o Roblox**? Underpass supera el bloqueo solo para las aplicaciones que elijas. Si activas Discord, solo cambia Discord. Tus juegos, tu navegador y tus descargas se conectan igual que antes, con el mismo ping.
+Underpass restablece el acceso a aplicaciones como **Discord y Roblox cuando están bloqueadas** por el proveedor de internet, únicamente para las aplicaciones que usted seleccione. Al activar Discord, solo cambia la conexión de Discord. Los juegos, el navegador y las descargas siguen conectándose como antes, con el mismo ping.
 
 <div align="center">
-<img src="docs/underpass-es.gif" width="540" alt="Underpass en marcha: las aplicaciones cruzan una puerta hacia el lado protegido">
+<img src="docs/underpass-es.gif" width="540" alt="Underpass en funcionamiento: las aplicaciones cruzan una puerta hacia el lado protegido">
 </div>
 
-| 🎯 Solo lo que eliges | ⚡ El mismo ping | 🪶 Ligero |
+| 🎯 Control por aplicación | ⚡ El mismo ping | 🪶 Ligero |
 |:--|:--|:--|
-| Un interruptor para cada aplicación. Discord y Roblox ya vienen incluidos; el resto de tus aplicaciones y juegos se detecta automáticamente. | No hay ningún servidor de por medio. En [nuestra prueba](docs/DETAILS.md#how-it-works) el ping fue de 68 ms con Underpass apagado y de 68 ms encendido. | Menos de 50 MB de memoria en segundo plano. Es solo una carpeta, sin instalación. |
-| 🔒 **Privado** | 🌍 **Doce idiomas** | 💚 **Gratis** |
-| Los sitios que visitas no se guardan ni se envían a ninguna parte. | Se abre en el idioma de tu Windows, con aspecto claro u oscuro. | Sin anuncios, sin cuenta y sin límite de tiempo ni de velocidad. |
+| Cada aplicación tiene su propio interruptor. Discord y Roblox están incluidos; las demás aplicaciones y juegos se detectan automáticamente. | No hay ningún servidor intermedio. En las [pruebas realizadas](docs/DETAILS.md#how-it-works), el ping fue de 68 ms tanto con Underpass desactivado como activado. | Utiliza menos de 50 MB de memoria en segundo plano. Funciona desde una sola carpeta y no requiere instalación. |
+| 🔒 **Privacidad** | 🌍 **Doce idiomas** | 💚 **Gratuito** |
+| Los sitios visitados no se registran ni se envían a ninguna parte. | Se abre en el idioma de Windows, con apariencia clara u oscura. | Sin publicidad, sin cuenta y sin límite de tiempo ni de velocidad. |
 
 ## ¿VPN o Underpass?
 
-| | Underpass | GoodbyeDPI | Una VPN normal |
+| | Underpass | GoodbyeDPI | VPN convencional |
 |---|---|---|---|
-| Qué abarca | **Solo las aplicaciones que activas** | Todo el equipo o una lista de sitios | Todo el equipo, salvo que configures el túnel dividido |
-| Cómo se usa | Una ventana con interruptores | Línea de comandos | Una aplicación, a menudo con cuenta |
+| Alcance | **Solo las aplicaciones activadas** | Todo el equipo o una lista de sitios | Todo el equipo, salvo que se configure el túnel dividido |
+| Forma de uso | Ventana con interruptores | Línea de comandos | Aplicación, a menudo con cuenta |
 | Servidor intermedio | No | No | Sí |
-| Ping en los juegos | Igual que antes | Sin servidor, pero también abarca los juegos | Normalmente más alto |
-| Apagarlo para una sola aplicación | Un clic | No es posible | Solo con túnel dividido |
-| Oculta tu dirección IP | **No** | No | Sí |
-| Precio | Gratis | Gratis, código abierto | A menudo con suscripción o límite de datos |
+| Ping en los juegos | Sin cambios | Sin servidor, pero también abarca los juegos | Normalmente más alto |
+| Desactivación para una sola aplicación | Un clic | No es posible | Solo con túnel dividido |
+| Oculta la dirección IP | **No** | No | Sí |
+| Precio | Gratuito | Gratuito, código abierto | A menudo con suscripción o límite de datos |
 
-- **Elige Underpass** si quieres que funcione una aplicación bloqueada y que tus juegos, tu navegador y tus descargas sigan yendo rápido.
-- **Elige una VPN** si quieres ocultar tu dirección IP o necesitas privacidad en una red Wi-Fi pública.
+- **Underpass** es adecuado cuando se necesita una aplicación bloqueada y se desea mantener la velocidad de los juegos, el navegador y las descargas.
+- **Una VPN** es adecuada cuando se necesita ocultar la dirección IP o proteger la privacidad en una red Wi-Fi pública.
 
 [Comparación completa (en inglés)](docs/DETAILS.md#vpn-or-underpass)
 
@@ -73,99 +79,101 @@ Totalmente gratis. Sin instalador, sin cuenta y sin anuncios. Por ahora, solo pa
 | **Discord** | Turquía, Rusia, Irán, China, Camboya, Tanzania |
 | **Roblox** | Turquía, Egipto, Irak, Omán, Catar, Palestina |
 
-Comprobado el 1 de enero de 2027 con mediciones de [OONI](https://explorer.ooni.org/) y noticias; puede cambiar en cualquier momento. Hasta ahora solo hemos probado Underpass en Turquía. En otros países puede que no funcione. [Cuéntanos cómo va en el tuyo](../../issues/new/choose).
+Esta lista se elaboró el 1 de enero de 2027 a partir de mediciones de [OONI](https://explorer.ooni.org/) y de noticias, y puede cambiar. Hasta la fecha, Underpass solo se ha probado en Turquía, en una única conexión doméstica, por lo que podría no funcionar con otros proveedores o en otros países. Los resultados de otros países pueden comunicarse mediante el [formulario de comentarios](../../issues/new/choose).
 
-## Cómo empezar
+## Primeros pasos
 
-1. [Descarga el zip](../../releases/latest), haz clic derecho y elige **Extraer todo**.
-2. Abre `Underpass.exe` y acepta el permiso de administrador; el controlador de red lo necesita.
-3. Activa tus aplicaciones y después el interruptor grande de arriba. Eso es todo.
+1. [Descargue el archivo zip](../../releases/latest), haga clic derecho en él y seleccione **Extraer todo**.
+2. Abra `Underpass.exe` y acepte la solicitud de permisos de administrador. El controlador de red requiere este permiso.
+3. Active las aplicaciones que necesite y, a continuación, el interruptor principal situado en la parte superior.
 
 > [!TIP]
-> ¿La aplicación ya estaba abierta? Ciérrala y vuelve a abrirla. Apaga antes cualquier VPN. Si tu aplicación no está en la lista, usa **Elegir aplicación**, abajo.
+> Si la aplicación ya estaba abierta, ciérrela y vuelva a abrirla. Desactive antes cualquier VPN. Si la aplicación no aparece en la lista, utilice el botón **Elegir aplicación** de la parte inferior.
 
-| La aplicación dice | Qué significa |
+| Estado | Significado |
 |---|---|
-| **lista** | Espera a que abras la aplicación |
-| **activa** | La aplicación se conectó y no encontró ningún bloqueo |
-| **conectada** | Superó un bloqueo |
-| **no detectada** | La aplicación no está en este equipo |
+| **lista** | A la espera de que se abra la aplicación |
+| **activa** | La aplicación se ha conectado sin encontrar bloqueos |
+| **conectada** | Se ha superado un bloqueo |
+| **no detectada** | La aplicación no se ha encontrado en este equipo |
 
-Hecho para Windows 10 y 11 de 64 bits. Puede funcionar en Windows 7 y 8.1, pero sin garantía; si no funciona, [envíanos tu registro](#algo-no-funciona) y buscaremos una solución.
+Underpass está desarrollado para Windows 10 y 11 de 64 bits. Puede funcionar en Windows 7 y 8.1, pero sin garantía. Si se produce un problema, [envíe el archivo de registro](#notificar-un-problema).
 
 ## Ajustes
 
-- **Iniciar con Windows:** no abre ninguna ventana y espera junto al reloj.
-- **Pedir permiso de administrador solo una vez:** después se abre sin preguntar.
-- **Avisar de nuevas versiones:** consulta GitHub una vez al día y no descarga nada.
-- **Apariencia:** como Windows, claro u oscuro.
-- **Guardar un registro:** ayuda a encontrar un problema. Está apagado hasta que lo actives.
+- **Iniciar con Windows:** El programa se inicia sin abrir ninguna ventana y permanece en el área de notificación.
+- **Pedir permiso de administrador solo una vez:** La solicitud de administrador no vuelve a mostrarse en los siguientes inicios.
+- **Avisar de nuevas versiones:** Consulta GitHub una vez al día; no se descarga nada automáticamente.
+- **Apariencia:** Según la configuración de Windows, clara u oscura.
+- **Guardar un registro:** Ayuda a identificar la causa de un problema. Desactivado de forma predeterminada.
 
 ## Cómo funciona
 
-Tu proveedor lee el nombre del sitio en el primer paquete de la conexión y la corta. Esto se llama bloqueo DPI. En las aplicaciones que activas, Underpass divide en dos solo ese paquete para que no se pueda leer el nombre, y corrige las respuestas DNS falsas con DNS cifrado. El resto de la conexión, incluidos el tráfico de los juegos y la voz, nunca pasa por el programa.
+El proveedor de internet lee el nombre del sitio en el primer paquete de la conexión y la interrumpe. Este método se conoce como bloqueo DPI. En las aplicaciones activadas, Underpass divide en dos únicamente ese primer paquete para impedir la lectura del nombre, y corrige las respuestas DNS falsificadas mediante DNS cifrado. El resto de la conexión, incluido el tráfico de juegos y de voz, no pasa por el programa.
 
-Los bloqueos cambian de un proveedor a otro. Si no funciona con el tuyo, dinos cuál usas.
+Los métodos de bloqueo varían según el proveedor. Si el programa no funciona, indique su proveedor en el informe.
 
-## ¿Es seguro?
+## Seguridad
 
-- **El código está aquí.** Cualquiera puede leerlo y comprobarlo.
-- **VirusTotal, versión 1.0:** [64 de 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) antivirus no encontraron nada en el zip y [67 de 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) no encontraron nada en el exe; Microsoft no encontró nada en ninguno. Dos de los tres avisos del zip (Kaspersky y Elastic) señalan WinDivert, el controlador de red que también usa GoodbyeDPI. El propio Kaspersky lo etiqueta como "not-a-virus" (no es un virus). [Quién marcó el exe y por qué (en inglés)](docs/DETAILS.md#is-it-safe)
-- **Windows puede avisarte** de un editor desconocido, porque Underpass no tiene un certificado de pago. Descárgalo solo desde esta página.
+- **El código fuente está disponible para su revisión.** Cualquier persona puede leerlo y examinarlo en esta página.
+- **VirusTotal, versión 1.0:** [64 de 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) analizadores no encontraron amenazas en el archivo zip y [67 de 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) no encontraron amenazas en el archivo exe. Microsoft no encontró amenazas en ninguno de los dos. Dos de los tres avisos sobre el zip (Kaspersky y Elastic) se refieren a WinDivert, el controlador de red que también utiliza GoodbyeDPI. Kaspersky etiqueta este controlador como "not-a-virus" (no es un virus). [Detalles de los avisos sobre el archivo exe (en inglés)](docs/DETAILS.md#is-it-safe)
+- **Windows puede mostrar una advertencia de editor desconocido,** ya que el programa no dispone de un certificado de firma de pago. Descargue el programa únicamente desde esta página.
 
 > [!WARNING]
-> A algunos juegos con sistema antitrampas puede no gustarles el controlador de red. Antes de abrir uno, haz clic derecho en el icono junto al reloj y elige **Salir**. Nadie puede prometerte que no te sancionarán.
+> Algunos juegos con sistemas antitrampas pueden no ser compatibles con el controlador de red. Antes de iniciar uno de estos juegos, haga clic derecho en el icono situado junto al reloj y seleccione **Salir**. No es posible garantizar que no se apliquen sanciones a una cuenta de juego.
 
-Eres responsable de cumplir las normas del lugar donde vives.
+El usuario es responsable de cumplir las normas vigentes en su lugar de residencia.
 
 ## Preguntas frecuentes
 
 <details>
-<summary><b>¿Mis juegos irán con lag?</b></summary>
+<summary><b>¿Afecta Underpass al rendimiento de los juegos?</b></summary>
 
-No. Los juegos que no activas no se tocan. En las aplicaciones que sí activas, solo se modifica el primer paquete de cada conexión nueva.
-
-</details>
-<details>
-<summary><b>¿Sirve para otras aplicaciones bloqueadas o para mi navegador?</b></summary>
-
-Sí. Activa cualquier aplicación de la lista. Funciona cuando el bloqueo mira el nombre del sitio o da respuestas DNS falsas. No puede abrir servicios bloqueados por dirección IP ni cerrados para tu país.
+No. Los juegos que no están activados no se modifican. En las aplicaciones activadas solo se procesa el primer paquete de cada conexión nueva.
 
 </details>
 <details>
-<summary><b>¿Puedo usarlo junto con una VPN?</b></summary>
+<summary><b>¿Puede utilizarse con otras aplicaciones bloqueadas o con el navegador?</b></summary>
 
-No hace falta. Apaga antes la VPN, también la que algunos navegadores llevan integrada.
-
-</details>
-<details>
-<summary><b>¿Cómo recibo las actualizaciones?</b></summary>
-
-Underpass te avisa cuando hay una versión nueva. Tú decides si la descargas; nada se instala solo.
+Sí. Puede activarse cualquier aplicación de la lista. Underpass es eficaz cuando el bloqueo se basa en el nombre del sitio o en respuestas DNS falsificadas. No proporciona acceso a servicios bloqueados por dirección IP ni a servicios no disponibles en su país.
 
 </details>
 <details>
-<summary><b>¿Cómo lo elimino?</b></summary>
+<summary><b>¿Puede utilizarse junto con una VPN?</b></summary>
 
-En Ajustes, desactiva **Iniciar con Windows** y **Pedir permiso de administrador solo una vez**, elige **Salir** en el icono junto al reloj y borra la carpeta.
+No es necesario. Desactive antes cualquier VPN, incluida la que integran algunos navegadores.
 
 </details>
 <details>
-<summary><b>¿Puedo cerrar la ventana?</b></summary>
+<summary><b>¿Cómo se reciben las actualizaciones?</b></summary>
 
-Sí. Underpass sigue funcionando junto al reloj. Para detenerlo del todo, haz clic derecho en el icono y elige **Salir**; tu internet volverá a funcionar como antes.
+Underpass muestra un aviso cuando se publica una versión nueva. La decisión de descargarla corresponde al usuario; no se instala nada automáticamente.
+
+</details>
+<details>
+<summary><b>¿Cómo se elimina el programa?</b></summary>
+
+En Ajustes, desactive **Iniciar con Windows** y **Pedir permiso de administrador solo una vez**. Después, haga clic derecho en el icono situado junto al reloj, seleccione **Salir** y elimine la carpeta del programa.
+
+</details>
+<details>
+<summary><b>¿Sigue funcionando el programa al cerrar la ventana?</b></summary>
+
+Sí. Underpass continúa en el área de notificación. Para detenerlo por completo, haga clic derecho en el icono y seleccione **Salir**. La conexión a internet vuelve entonces a su estado anterior.
 
 </details>
 
-## ¿Algo no funciona?
+## Notificar un problema
 
-Abre **Ajustes**, activa **Guardar un registro**, repite el problema y pulsa **Mostrar archivo**. Después [abre un informe](../../issues/new/choose) con ese archivo y una captura de pantalla. El formulario está en inglés, pero puedes escribir en español. El registro no contiene los sitios que visitas.
+1. Abra **Ajustes** y active **Guardar un registro**.
+2. Reproduzca el problema y haga clic en **Mostrar archivo**.
+3. Envíe el archivo de registro con una captura de pantalla mediante el [formulario](../../issues/new/choose).
 
-¿Tienes una idea, necesitas una pequeña aplicación gratuita o has visto un error en esta traducción? [Cuéntanoslo también](../../issues/new/choose).
+El formulario está en inglés, pero puede rellenarse en español. El registro no contiene los sitios visitados. Las sugerencias, las solicitudes de nuevas aplicaciones gratuitas y los errores de traducción pueden comunicarse mediante el mismo [formulario](../../issues/new/choose).
 
-## Apoyar
+## Apoyo al proyecto
 
-Underpass lo hace una sola persona y seguirá siendo gratis. Si te ha servido, puedes invitar a un café a la próxima corrección. Una estrella en esta página o compartirla con un amigo ayuda igual.
+Underpass se desarrolla de forma independiente y seguirá siendo gratuito. Es posible contribuir a su desarrollo a través de Kreosus. Marcar esta página con una estrella o compartirla también ayuda al proyecto.
 
 <div align="center">
 
@@ -175,10 +183,10 @@ Underpass lo hace una sola persona y seguirá siendo gratis. Si te ha servido, p
 
 </div>
 
-**¿Quieres patrocinarlo?** Escribe un mensaje privado en [Kreosus](https://kreosus.com/yatkoraca) o abre una [solicitud de patrocinio](../../issues/new?template=sponsor.yml) pública.
+**Patrocinio:** Envíe un mensaje privado en [Kreosus](https://kreosus.com/yatkoraca) o abra una [solicitud de patrocinio](../../issues/new?template=sponsor.yml) pública.
 
 ## Licencia
 
-Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Puedes usarlo gratis y compartirlo sin modificar. No se permite venderlo, publicar versiones modificadas ni presentarlo como propio; se aplica el archivo [LICENSE](LICENSE). No está afiliado a Discord, Roblox ni Microsoft.
+Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Se permite el uso gratuito del programa y su distribución sin modificaciones. Queda prohibido venderlo, publicar versiones modificadas o presentarlo como obra de otra persona. Se aplica el archivo [LICENSE](LICENSE). Underpass no está afiliado a Discord, Roblox ni Microsoft.
 
-[Todos los detalles: pruebas, ajustes, eliminación y más preguntas (en inglés)](docs/DETAILS.md)
+[Información completa: pruebas, ajustes, eliminación y otras preguntas (en inglés)](docs/DETAILS.md)

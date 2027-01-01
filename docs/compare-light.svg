@@ -12,7 +12,7 @@
 <text x="28" y="44" font-size="27" font-weight="700" fill="#10222E">With a VPN</text>
 <rect x="1" y="307" width="758" height="292" rx="18" fill="#F1F5F7" stroke="#C3D0D8" stroke-width="2"/>
 <text x="28" y="350" font-size="27" font-weight="700" fill="#10222E">With Underpass</text>
-<text x="732" y="43" text-anchor="end" font-size="20" fill="#B0601A">everything takes the detour</text>
+<text x="732" y="43" text-anchor="end" font-size="20" fill="#B0601A">all traffic uses the server</text>
 <path class="yol" d="M160 100 C 250 100 250 170 330 170" stroke="#B0601A" opacity=".35"/><path class="ak yavas" d="M160 100 C 250 100 250 170 330 170" stroke="#B0601A"/>
 <path class="yol" d="M160 170 C 250 170 250 170 330 170" stroke="#B0601A" opacity=".35"/><path class="ak yavas" d="M160 170 C 250 170 250 170 330 170" stroke="#B0601A"/>
 <path class="yol" d="M160 240 C 250 240 250 170 330 170" stroke="#B0601A" opacity=".35"/><path class="ak yavas" d="M160 240 C 250 240 250 170 330 170" stroke="#B0601A"/>
@@ -22,7 +22,7 @@
 <rect x="28" y="218" width="132" height="44" rx="12" fill="#FFFFFF" stroke="#C3D0D8" stroke-width="2"/><text x="94.0" y="247" text-anchor="middle" font-size="20" fill="#10222E">Game</text>
 <rect x="330" y="130" width="132" height="80" rx="14" fill="#FFFFFF" stroke="#B0601A" stroke-width="2.5"/><text x="396" y="164" text-anchor="middle" font-size="20" fill="#10222E">VPN</text><text x="396" y="189" text-anchor="middle" font-size="20" fill="#10222E">server</text>
 <rect x="600" y="148" width="132" height="44" rx="12" fill="#FFFFFF" stroke="#C3D0D8" stroke-width="2"/><text x="666.0" y="177" text-anchor="middle" font-size="20" fill="#10222E">Internet</text>
-<text x="732" y="349" text-anchor="end" font-size="20" fill="#0E8A55">only what you pick</text>
+<text x="732" y="349" text-anchor="end" font-size="20" fill="#0E8A55">only the selected apps</text>
 <path class="yol" d="M160 406 L 540 406 C 590 406 570 476 600 476" stroke="#0E8A55" opacity=".35"/><path class="ak" d="M160 406 L 540 406 C 590 406 570 476 600 476" stroke="#0E8A55"/>
 <path class="yol" d="M160 476 L 600 476" stroke="#5C7F94" opacity=".35"/><path class="ak" d="M160 476 L 600 476" stroke="#5C7F94"/>
 <path class="yol" d="M160 546 L 540 546 C 590 546 570 476 600 476" stroke="#5C7F94" opacity=".35"/><path class="ak" d="M160 546 L 540 546 C 590 546 570 476 600 476" stroke="#5C7F94"/>

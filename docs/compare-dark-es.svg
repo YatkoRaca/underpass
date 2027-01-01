@@ -12,7 +12,7 @@
 <text x="28" y="44" font-size="27" font-weight="700" fill="#F2F7FA">Con una VPN</text>
 <rect x="1" y="307" width="758" height="292" rx="18" fill="#0F1E2B" stroke="#2C4454" stroke-width="2"/>
 <text x="28" y="350" font-size="27" font-weight="700" fill="#F2F7FA">Con Underpass</text>
-<text x="732" y="43" text-anchor="end" font-size="20" fill="#FFB52E">todo da un rodeo</text>
+<text x="732" y="43" text-anchor="end" font-size="20" fill="#FFB52E">todo pasa por el servidor</text>
 <path class="yol" d="M160 100 C 250 100 250 170 330 170" stroke="#FFB52E" opacity=".35"/><path class="ak yavas" d="M160 100 C 250 100 250 170 330 170" stroke="#FFB52E"/>
 <path class="yol" d="M160 170 C 250 170 250 170 330 170" stroke="#FFB52E" opacity=".35"/><path class="ak yavas" d="M160 170 C 250 170 250 170 330 170" stroke="#FFB52E"/>
 <path class="yol" d="M160 240 C 250 240 250 170 330 170" stroke="#FFB52E" opacity=".35"/><path class="ak yavas" d="M160 240 C 250 240 250 170 330 170" stroke="#FFB52E"/>
@@ -22,7 +22,7 @@
 <rect x="28" y="218" width="132" height="44" rx="12" fill="#1A2E3C" stroke="#2C4454" stroke-width="2"/><text x="94.0" y="247" text-anchor="middle" font-size="20" fill="#F2F7FA">Juego</text>
 <rect x="330" y="130" width="132" height="80" rx="14" fill="#1A2E3C" stroke="#FFB52E" stroke-width="2.5"/><text x="396" y="164" text-anchor="middle" font-size="20" fill="#F2F7FA">Servidor</text><text x="396" y="189" text-anchor="middle" font-size="20" fill="#F2F7FA">VPN</text>
 <rect x="600" y="148" width="132" height="44" rx="12" fill="#1A2E3C" stroke="#2C4454" stroke-width="2"/><text x="666.0" y="177" text-anchor="middle" font-size="20" fill="#F2F7FA">Internet</text>
-<text x="732" y="349" text-anchor="end" font-size="20" fill="#35D08C">solo lo que eliges</text>
+<text x="732" y="349" text-anchor="end" font-size="20" fill="#35D08C">solo las aplicaciones elegidas</text>
 <path class="yol" d="M160 406 L 540 406 C 590 406 570 476 600 476" stroke="#35D08C" opacity=".35"/><path class="ak" d="M160 406 L 540 406 C 590 406 570 476 600 476" stroke="#35D08C"/>
 <path class="yol" d="M160 476 L 600 476" stroke="#7FA3B8" opacity=".35"/><path class="ak" d="M160 476 L 600 476" stroke="#7FA3B8"/>
 <path class="yol" d="M160 546 L 540 546 C 590 546 570 476 600 476" stroke="#7FA3B8" opacity=".35"/><path class="ak" d="M160 546 L 540 546 C 590 546 570 476 600 476" stroke="#7FA3B8"/>

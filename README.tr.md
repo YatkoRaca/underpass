@@ -13,190 +13,198 @@
 <a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
 <a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
 
-### Sadece seçtiğin uygulamalara özel VPN gibi, ama VPN değil.
+### Engellenen uygulamalara VPN kullanmadan erişim, yalnızca seçtiğiniz uygulamalar için.
 
 <a href="../../releases/latest"><img src="docs/button-download-tr.svg" height="48" alt="Windows için indir"></a>
 <a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek ol"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
 
-Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows için.
+Tamamen ücretsizdir. Kurulum ve hesap gerektirmez, reklam içermez. Şu anda yalnızca Windows için sunulmaktadır.
 
 </div>
 
 > [!WARNING]
-> **Antivirüsün indirmeyi engelleyebilir.** Bunun yanlış alarm olduğunu düşünüyoruz ve sorun sadece zip'i indirirken çıktı. Kendi bilgisayarımızda Windows Güvenliği'nden **İzin ver** deyip yeniden indirdik, program normal açıldı ve çalıştı. Microsoft Defender, içindeki dosyaları tek tek tarattığımızda hiçbir şey bulmadı. **Antivirüsü kapatmana gerek yok.**
+> **Antivirüs yazılımınız indirme işlemini engelleyebilir.** Bu uyarının yanlış alarm olduğu değerlendirilmektedir. Sorun yalnızca zip dosyası indirilirken görülmüş, izin verildikten sonra program normal şekilde çalışmıştır. **Antivirüs yazılımınızı kapatmanız gerekmez.**
 >
-> Engellendiyse **Windows Güvenliği > Virüs ve tehdit koruması > Koruma geçmişi** bölümünü aç, Underpass kaydını seç, **İzin ver** de ve yeniden indir. Karantinadaysa önce **Geri yükle**, sonra **Cihazda izin ver** de. Bunu sadece bu sayfadan indirdiğin dosya için yap; emin değilsen engelli bırak. **İzin ver**, aynı alarm adını alan bütün dosyaları kapsar; zip'i çıkardıktan sonra **İzin verilen tehditler** bölümünden izni geri al.
+> **İndirme engellendiyse:**
+>
+> 1. **Windows Güvenliği > Virüs ve tehdit koruması > Koruma geçmişi** bölümünü açınız.
+> 2. Underpass kaydını seçerek **İzin ver** butonuna tıklayınız. Dosya karantinadaysa önce **Geri yükle**, ardından **Cihazda izin ver** butonuna tıklayınız.
+> 3. Dosyayı bu sayfadan yeniden indiriniz.
+>
+> Bu işlemi yalnızca bu sayfadan indirilen dosya için uygulayınız; dosyanın kaynağından emin değilseniz engeli kaldırmayınız. Verilen izin, aynı tehdit adıyla algılanan diğer dosyaları da kapsar. Bu nedenle zip dosyasını çıkardıktan sonra izni **İzin verilen tehditler** bölümünden kaldırmanız önerilir.
 
 <div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-tr.svg">
-  <img src="docs/compare-light-tr.svg" width="640" alt="VPN ile Discord, tarayıcı ve oyun hep birlikte VPN sunucusundan geçer. Underpass ile sadece Discord kapıdan geçer; tarayıcı ve oyun doğrudan internete gider.">
+  <img src="docs/compare-light-tr.svg" width="640" alt="VPN kullanıldığında Discord, tarayıcı ve oyun trafiğinin tamamı VPN sunucusundan geçer. Underpass kullanıldığında yalnızca Discord kapıdan geçer; tarayıcı ve oyun doğrudan internete bağlanır.">
 </picture>
 
 </div>
 
-**Discord ya da Roblox engelli** diye açılmıyor mu? Underpass engeli sadece seçtiğin uygulamalar için aşar. Discord'u açarsan sadece Discord değişir. Oyunların, tarayıcın ve indirmelerin eskisi gibi, aynı ping'le bağlanmaya devam eder.
+Underpass, internet servis sağlayıcısı tarafından engellenen **Discord ve Roblox** gibi uygulamalara erişim sağlar. Engel yalnızca seçtiğiniz uygulamalar için aşılır. Discord etkinleştirildiğinde yalnızca Discord'un bağlantısı değişir. Oyunlar, tarayıcı ve indirmeler önceki gibi, aynı ping değeriyle bağlanmaya devam eder.
 
 <div align="center">
-<img src="docs/underpass-tr.gif" width="540" alt="Underpass çalışırken: uygulamalar kapıdan geçip korunan tarafa yürüyor">
+<img src="docs/underpass-tr.gif" width="540" alt="Underpass çalışırken: uygulamalar kapıdan geçerek korunan tarafa ilerliyor">
 </div>
 
-| 🎯 Sadece seçtiğin | ⚡ Aynı ping | 🪶 Hafif |
+| 🎯 Uygulama bazlı | ⚡ Aynı ping | 🪶 Hafif |
 |:--|:--|:--|
-| Her uygulamanın kendi düğmesi var. Discord ve Roblox hazır gelir, diğer uygulama ve oyunların kendiliğinden bulunur. | Arada sunucu yok. [Denememizde](docs/DETAILS.md#how-it-works) ping Underpass kapalıyken de açıkken de 68 ms çıktı. | Arka planda 50 MB'ın altında bellek kullanır. Tek klasör, kurulum yok. |
-| 🔒 **Gizli** | 🌍 **On iki dil** | 💚 **Ücretsiz** |
-| Girdiğin siteler kaydedilmez, hiçbir yere gönderilmez. | Windows'unun dilinde açılır, aydınlık ve karanlık görünümü var. | Reklam yok, hesap yok, süre ya da hız sınırı yok. |
+| Her uygulamanın ayrı bir anahtarı vardır. Discord ve Roblox hazır olarak sunulur, diğer uygulama ve oyunlar otomatik olarak bulunur. | Arada sunucu bulunmaz. [Yapılan ölçümde](docs/DETAILS.md#how-it-works) ping değeri Underpass kapalıyken de açıkken de 68 ms olmuştur. | Arka planda 50 MB'ın altında bellek kullanır. Tek klasörden çalışır, kurulum gerektirmez. |
+| 🔒 **Gizlilik** | 🌍 **On iki dil** | 💚 **Ücretsiz** |
+| Ziyaret edilen siteler kaydedilmez ve hiçbir yere gönderilmez. | Windows'un dilinde açılır; aydınlık ve karanlık görünüm seçenekleri sunar. | Reklam, hesap zorunluluğu, süre veya hız sınırı yoktur. |
 
-## VPN mi, Underpass mi?
+## VPN ve Underpass karşılaştırması
 
-| | Underpass | GoodbyeDPI | Sıradan bir VPN |
+| | Underpass | GoodbyeDPI | Standart VPN |
 |---|---|---|---|
-| Neyi kapsar | **Sadece açtığın uygulamaları** | Bütün bilgisayarı ya da bir site listesini | Ayrıca uygulama seçmezsen bütün bilgisayarı |
-| Nasıl kullanılır | Düğmeli bir pencere | Komut satırı | Uygulama, çoğunda hesap gerekir |
-| Arada sunucu | Yok | Yok | Var |
-| Oyunlarda ping | Eskisiyle aynı | Sunucu yok ama oyunları da kapsar | Genelde yükselir |
-| Tek uygulama için kapatmak | Bir tık | Olmaz | Sadece uygulama seçme özelliği varsa |
-| IP adresini gizler mi | **Hayır** | Hayır | Evet |
-| Ücret | Ücretsiz | Ücretsiz, açık kaynak | Çoğunda abonelik ya da kota var |
+| Kapsam | **Yalnızca etkinleştirilen uygulamalar** | Bilgisayarın tamamı veya bir site listesi | Uygulama seçimi yapılmadıkça bilgisayarın tamamı |
+| Kullanım şekli | Anahtarlı pencere | Komut satırı | Uygulama; çoğunlukla hesap gerektirir |
+| Aradaki sunucu | Yok | Yok | Var |
+| Oyunlarda ping | Değişmez | Sunucu yoktur, ancak oyunlar da kapsama girer | Genellikle yükselir |
+| Tek bir uygulama için kapatma | Tek tıklama | Mümkün değildir | Yalnızca uygulama seçme özelliği varsa |
+| IP adresini gizleme | **Hayır** | Hayır | Evet |
+| Ücret | Ücretsiz | Ücretsiz, açık kaynak | Çoğunlukla abonelik veya kota |
 
-- **Underpass'i seç:** engelli uygulama açılsın, oyunların, tarayıcın ve indirmelerin hızlı kalsın istiyorsan.
-- **VPN'i seç:** IP adresini gizlemek ya da ortak bir Wi-Fi'da gizlilik istiyorsan.
+- **Underpass**, engellenen bir uygulamaya erişirken oyun, tarayıcı ve indirme hızının korunması istenen durumlar için uygundur.
+- **VPN**, IP adresinin gizlenmesi veya ortak bir Wi-Fi ağında gizlilik gereken durumlar için uygundur.
 
 [Ayrıntılı karşılaştırma (İngilizce)](docs/DETAILS.md#vpn-or-underpass)
 
-## Nerelerde engelli?
+## Engellemenin bulunduğu ülkeler
 
-| Uygulama | Engellediği bildirilen ülkeler |
+| Uygulama | Engelleme bildirilen ülkeler |
 |---|---|
 | **Discord** | Türkiye, Rusya, İran, Çin, Kamboçya, Tanzanya |
 | **Roblox** | Türkiye, Mısır, Irak, Umman, Katar, Filistin |
 
-Türkiye'de Roblox Ağustos 2024'ten, Discord Ekim 2024'ten beri kapalı. Liste 1 Ocak 2027'de [OONI](https://explorer.ooni.org/) ölçümlerine ve haberlere bakılarak hazırlandı, her an değişebilir. Underpass'i şimdiye kadar sadece Türkiye'de, tek bir ev internetinde denedik. Başka bir sağlayıcıda ya da ülkede çalışmayabilir; İran ve Çin'deki engeli aşmak daha zor. [Sende nasıl çalıştığını yaz](../../issues/new/choose), listeyi ve programı ona göre geliştirelim.
+Türkiye'de Roblox Ağustos 2024'ten, Discord ise Ekim 2024'ten bu yana erişime kapalıdır. Liste, 1 Ocak 2027 tarihinde [OONI](https://explorer.ooni.org/) ölçümleri ve haber kaynakları esas alınarak hazırlanmıştır ve değişebilir. Underpass bugüne kadar yalnızca Türkiye'de, tek bir ev internet bağlantısında test edilmiştir. Farklı bir servis sağlayıcıda veya ülkede çalışmayabilir; İran ve Çin'deki engellemelerin aşılması daha zordur. Kullanım sonuçlarınızı [geri bildirim formu](../../issues/new/choose) üzerinden iletebilirsiniz.
 
-## Nasıl kullanılır?
+## Kullanım
 
-1. [Zip dosyasını indir](../../releases/latest), sağ tıkla ve **Tümünü ayıkla**'yı seç.
-2. `Underpass.exe`'yi aç, yönetici iznine **Evet** de; ağ sürücüsü bu izin olmadan çalışmaz.
-3. İstediğin uygulamaları, sonra en üstteki büyük düğmeyi aç. Bu kadar.
+1. [Zip dosyasını indiriniz](../../releases/latest), dosyaya sağ tıklayarak **Tümünü ayıkla** seçeneğini seçiniz.
+2. `Underpass.exe` dosyasını açınız ve yönetici izni penceresinde **Evet** butonuna tıklayınız. Ağ sürücüsünün çalışması için bu izin gereklidir.
+3. Kullanmak istediğiniz uygulamaları, ardından pencerenin üst kısmındaki ana anahtarı etkinleştiriniz.
 
 > [!TIP]
-> Uygulama zaten açık mıydı? Kapatıp yeniden aç. Açık bir VPN varsa önce onu kapat. Uygulaman listede yoksa alttaki **Uygulama seç** düğmesini kullan.
+> Uygulama önceden açıksa kapatıp yeniden açınız. Etkin bir VPN varsa öncelikle kapatınız. Uygulama listede yer almıyorsa alt kısımdaki **Uygulama seç** butonunu kullanınız.
 
-| Uygulamada yazan | Anlamı |
+| Durum | Açıklama |
 |---|---|
-| **hazır** | Uygulamayı açmanı bekliyor |
-| **devrede** | Uygulama bağlandı, engele rastlamadı |
-| **bağlandı** | Bir engeli aştı |
-| **tespit edilemedi** | Uygulama bu bilgisayarda yok |
+| **hazır** | Uygulamanın açılması bekleniyor |
+| **devrede** | Uygulama bağlandı, engelle karşılaşılmadı |
+| **bağlandı** | Bir engel aşıldı |
+| **tespit edilemedi** | Uygulama bu bilgisayarda bulunamadı |
 
-64 bit Windows 10 ve 11 için yapıldı. Windows 7 ve 8.1'de çalışabilir ama garantisi yok; çalışmazsa [günlük dosyanı gönder](#bir-sorun-mu-var), çözüm arayalım.
+Underpass, 64 bit Windows 10 ve 11 için geliştirilmiştir. Windows 7 ve 8.1 üzerinde çalışabilir, ancak bu sürümler için garanti verilmemektedir. Sorun yaşanması durumunda [günlük dosyasını iletebilirsiniz](#sorun-bildirimi).
 
 ## Ayarlar
 
-- **Windows açılınca başlat:** pencere açılmaz, program saatin yanında hazır bekler.
-- **Yönetici iznini bir kez iste:** sonraki açılışlarda izin penceresi çıkmaz.
-- **Yeni sürümü haber ver:** günde bir kez GitHub'a bakar, kendiliğinden bir şey indirmez.
-- **Görünüm:** Windows gibi, aydınlık ya da karanlık.
-- **Günlük tut:** sorun çıkınca nedenini bulmaya yarar. Sen açmadıkça kapalıdır.
+- **Windows açılınca başlat:** Program pencere açmadan başlar ve saatin yanındaki bildirim alanında bekler.
+- **Yönetici iznini bir kez iste:** Sonraki açılışlarda yönetici izni penceresi gösterilmez.
+- **Yeni sürümü haber ver:** Günde bir kez GitHub üzerinden sürüm denetimi yapılır; otomatik indirme yapılmaz.
+- **Görünüm:** Windows ile uyumlu, aydınlık veya karanlık görünüm seçilebilir.
+- **Günlük tut:** Sorunların nedeninin belirlenmesine yardımcı olur. Varsayılan olarak kapalıdır.
 
-## Nasıl çalışıyor?
+## Çalışma yöntemi
 
-İnternet sağlayıcın, bağlantının ilk paketindeki site adını okuyup bağlantıyı kesiyor. Buna DPI engeli deniyor. Underpass, açtığın uygulamalarda sadece bu ilk paketi ikiye böler, böylece ad okunamaz; sahte DNS cevaplarını da şifreli DNS ile düzeltir. Oyun ve ses trafiği dahil bağlantının geri kalanı programdan hiç geçmez.
+İnternet servis sağlayıcısı, bağlantının ilk paketindeki site adını okuyarak bağlantıyı keser. Bu yöntem DPI engellemesi olarak adlandırılır. Underpass, etkinleştirilen uygulamalarda yalnızca bu ilk paketi ikiye bölerek site adının okunmasını önler ve sahte DNS yanıtlarını şifreli DNS ile düzeltir. Oyun ve ses trafiği dahil olmak üzere bağlantının geri kalanı programdan geçmez.
 
-Engel sağlayıcıya göre değişir. Sende çalışmazsa hangi interneti kullandığını yaz.
+Engelleme yöntemi servis sağlayıcıya göre değişebilir. Programın çalışmaması durumunda bildiriminizde servis sağlayıcınızı belirtmeniz rica olunur.
 
-## Güvenli mi?
+## Güvenlik
 
-- **Kodları burada.** İsteyen açıp okuyabilir, kontrol edebilir.
-- **VirusTotal, 1.0 sürümü:** zip dosyasında 67 tarayıcının [64'ü](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f), exe dosyasında 69 tarayıcının [67'si](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) hiçbir şey bulmadı; Microsoft ikisinde de bir şey bulmadı. Zip'teki üç uyarının ikisi (Kaspersky, Elastic) WinDivert ağ sürücüsünü gösteriyor; GoodbyeDPI da aynı sürücüyü kullanır. Kaspersky'nin kendi etiketi bile "not-a-virus" (virüs değil) diyor. [Exe'yi kim, neden işaretledi (İngilizce)](docs/DETAILS.md#is-it-safe)
-- **Windows "bilinmeyen yayımcı" uyarısı verebilir,** çünkü programın ücretli imza sertifikası yok. Sadece bu sayfadan indir.
+- **Kaynak kodu incelemeye açıktır.** Kodlar bu sayfada herkes tarafından okunabilir ve denetlenebilir.
+- **VirusTotal, 1.0 sürümü:** Zip dosyasında 67 tarayıcının [64'ü](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f), exe dosyasında 69 tarayıcının [67'si](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) herhangi bir tehdit bulmamıştır. Microsoft her iki dosyada da tehdit bulmamıştır. Zip dosyasındaki üç uyarının ikisi (Kaspersky, Elastic), GoodbyeDPI tarafından da kullanılan WinDivert ağ sürücüsüne işaret etmektedir. Kaspersky bu sürücüyü "not-a-virus" (virüs değil) olarak etiketlemektedir. [Exe dosyasına ilişkin uyarıların ayrıntıları (İngilizce)](docs/DETAILS.md#is-it-safe)
+- **Windows "bilinmeyen yayımcı" uyarısı gösterebilir.** Bunun nedeni, programın ücretli bir imza sertifikasının bulunmamasıdır. Programı yalnızca bu sayfadan indiriniz.
 
 > [!WARNING]
-> Hile korumalı bazı oyunlar ağ sürücüsünden hoşlanmayabilir. Böyle bir oyunu açmadan önce saatin yanındaki simgeye sağ tıklayıp **Çıkış** de. Ban yemeyeceğine kimse söz veremez.
+> Hile koruması kullanan bazı oyunlar ağ sürücüsüyle uyumlu olmayabilir. Bu tür bir oyunu başlatmadan önce saatin yanındaki simgeye sağ tıklayarak **Çıkış** seçeneğini seçiniz. Oyun hesabınıza yaptırım uygulanmayacağına dair garanti verilemez.
 
-Bulunduğun yerin kurallarına uymak senin sorumluluğunda.
+Bulunulan yerde geçerli kurallara uyulması kullanıcının sorumluluğundadır.
 
-## Sık sorulanlar
+## Sık sorulan sorular
 
 <details>
-<summary><b>Oyunlarım kasar mı?</b></summary>
+<summary><b>Underpass oyun performansını etkiler mi?</b></summary>
 
-Hayır. Açmadığın oyunlara hiç dokunmaz. Açtığın uygulamalarda da sadece yeni bağlantının ilk paketiyle ilgilenir.
+Hayır. Etkinleştirilmeyen oyunlara müdahale edilmez. Etkinleştirilen uygulamalarda ise yalnızca yeni bağlantıların ilk paketi işlenir.
 
 </details>
 <details>
-<summary><b>Engelli başka uygulamalarda ya da tarayıcıda olur mu?</b></summary>
+<summary><b>Engellenen diğer uygulamalarda veya tarayıcıda kullanılabilir mi?</b></summary>
 
-Olur. Listeden istediğin uygulamayı aç. Engel site adına bakıyorsa ya da sahte DNS cevabı veriyorsa çalışır. IP adresinden engellenen ya da ülkene kapalı olan hizmetleri açamaz.
-
-</details>
-<details>
-<summary><b>VPN ile birlikte kullanabilir miyim?</b></summary>
-
-Gerek yok. Önce VPN'i kapat; bazı tarayıcıların içindeki VPN de buna dahil.
+Evet. Listedeki herhangi bir uygulama etkinleştirilebilir. Engelleme site adına veya sahte DNS yanıtlarına dayanıyorsa Underpass etkilidir. IP adresi üzerinden engellenen veya bulunduğunuz ülkeye kapalı olan hizmetlere erişim sağlamaz.
 
 </details>
 <details>
-<summary><b>Güncellemeler nasıl geliyor?</b></summary>
+<summary><b>VPN ile birlikte kullanılabilir mi?</b></summary>
 
-Yeni sürüm çıkınca Underpass haber verir. İndirip indirmemek sana kalmış, kendi kendine bir şey kurulmaz.
-
-</details>
-<details>
-<summary><b>Nasıl kaldırırım?</b></summary>
-
-Ayarlar'dan **Windows açılınca başlat** ve **Yönetici iznini bir kez iste** seçeneklerini kapat, saatin yanındaki simgeden **Çıkış** de ve klasörü sil.
+Birlikte kullanılması gerekmez. Bazı tarayıcılarda yerleşik olarak bulunan VPN dahil olmak üzere, etkin VPN bağlantılarını öncelikle kapatınız.
 
 </details>
 <details>
-<summary><b>Pencereyi kapatabilir miyim?</b></summary>
+<summary><b>Güncellemeler nasıl sunulur?</b></summary>
 
-Evet. Underpass saatin yanında çalışmaya devam eder. Tamamen kapatmak için simgeye sağ tıklayıp **Çıkış** de; internetin eskisi gibi çalışır.
-
-</details>
-<details>
-<summary><b>GoodbyeDPI ya da zapret aynı anda açık kalabilir mi?</b></summary>
-
-Önce onları kapat. Aynı işi yaptıkları için birbirlerini bozabilirler.
+Yeni bir sürüm yayımlandığında Underpass bildirim gösterir. İndirme kararı kullanıcıya aittir; otomatik kurulum yapılmaz.
 
 </details>
 <details>
-<summary><b>Discord "hazır" yazısında kaldı, ne yapayım?</b></summary>
+<summary><b>Program nasıl kaldırılır?</b></summary>
 
-Discord büyük ihtimalle Underpass'ten önce açılmıştır. Discord'u saatin yanındaki simgesinden de tamamen kapat ve yeniden aç. Düzelmezse bilgisayarı yeniden başlatıp önce Underpass'i aç.
+Ayarlar bölümünden **Windows açılınca başlat** ve **Yönetici iznini bir kez iste** seçeneklerini kapatınız. Ardından saatin yanındaki simgeye sağ tıklayarak **Çıkış** seçeneğini seçiniz ve program klasörünü siliniz.
 
 </details>
 <details>
-<summary><b>Arkadaşıma nasıl göndereyim?</b></summary>
+<summary><b>Pencere kapatıldığında program çalışmaya devam eder mi?</b></summary>
 
-Bu sayfanın bağlantısını at. Böylece hep son sürümü indirir ve dosyanın değiştirilmediğinden emin olur.
+Evet. Underpass saatin yanındaki bildirim alanında çalışmayı sürdürür. Tamamen kapatmak için simgeye sağ tıklayarak **Çıkış** seçeneğini seçiniz. İnternet bağlantınız önceki durumuna döner.
+
+</details>
+<details>
+<summary><b>GoodbyeDPI veya zapret ile aynı anda kullanılabilir mi?</b></summary>
+
+Önerilmez. Aynı işlevi gördükleri için birbirlerinin çalışmasını etkileyebilirler. Underpass'i kullanmadan önce bu programları kapatınız.
+
+</details>
+<details>
+<summary><b>Discord "hazır" durumunda kalırsa ne yapılmalıdır?</b></summary>
+
+Bu durum çoğunlukla Discord'un Underpass'ten önce açılmış olmasından kaynaklanır. Discord'u saatin yanındaki simgesinden de tamamen kapatıp yeniden açınız. Sorun devam ederse bilgisayarı yeniden başlatınız ve önce Underpass'i açınız.
+
+</details>
+<details>
+<summary><b>Program başkalarıyla nasıl paylaşılır?</b></summary>
+
+Bu sayfanın bağlantısının paylaşılması önerilir. Böylece her zaman güncel ve değiştirilmemiş sürüm indirilir.
 
 </details>
 
-## Bir sorun mu var?
+## Sorun bildirimi
 
-**Ayarlar**'dan **Günlük tut**'u aç, sorunu tekrar yaşat ve **Dosyayı göster**'e bas. Sonra o dosya ve bir ekran görüntüsüyle [bize bildir](../../issues/new/choose). Form İngilizce ama Türkçe yazabilirsin. Günlükte girdiğin siteler yazmaz.
+1. **Ayarlar** bölümünden **Günlük tut** seçeneğini etkinleştiriniz.
+2. Sorunu yeniden oluşturunuz ve **Dosyayı göster** butonuna tıklayınız.
+3. Günlük dosyasını bir ekran görüntüsüyle birlikte [bildirim formu](../../issues/new/choose) üzerinden iletiniz.
 
-Bir fikrin ya da başka bir iş için küçük bir ücretsiz uygulamaya ihtiyacın mı var? [Onu da yaz](../../issues/new/choose).
+Form İngilizcedir, ancak Türkçe doldurulabilir. Günlük dosyası ziyaret edilen siteleri içermez. Öneriler ve yeni ücretsiz uygulama talepleri de aynı [form](../../issues/new/choose) üzerinden iletilebilir.
 
-## Destek ol
+## Destek
 
-Underpass'i tek kişi yapıyor ve hep ücretsiz kalacak. İşine yaradıysa bir sonraki hata düzeltmesine kahve ısmarlayabilirsin. Bu sayfaya yıldız vermen ya da bir arkadaşınla paylaşman da en az o kadar işe yarar.
+Underpass bağımsız olarak geliştirilmektedir ve ücretsiz kalacaktır. Projenin gelişimine Kreosus üzerinden katkıda bulunabilirsiniz. Bu sayfaya yıldız verilmesi ve sayfanın paylaşılması da projeye destek sağlar.
 
 <div align="center">
 
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek ol"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
 
 [$1](https://kreosus.com/yatkoraca?tier=1&monthly=0) &nbsp;|&nbsp; [$5](https://kreosus.com/yatkoraca?tier=5&monthly=0) &nbsp;|&nbsp; [$10](https://kreosus.com/yatkoraca?tier=10&monthly=0) &nbsp;|&nbsp; [$20](https://kreosus.com/yatkoraca?tier=20&monthly=0) &nbsp;|&nbsp; [$50](https://kreosus.com/yatkoraca?tier=50&monthly=0) &nbsp;|&nbsp; [$100](https://kreosus.com/yatkoraca?tier=100&monthly=0) &nbsp;|&nbsp; [$500](https://kreosus.com/yatkoraca?tier=500&monthly=0)
 
 </div>
 
-**Sponsor olmak ister misin?** [Kreosus](https://kreosus.com/yatkoraca)'tan özel mesaj at ya da herkese açık bir [sponsorluk isteği](../../issues/new?template=sponsor.yml) aç.
+**Sponsorluk:** [Kreosus](https://kreosus.com/yatkoraca) üzerinden özel mesaj gönderebilir veya herkese açık bir [sponsorluk talebi](../../issues/new?template=sponsor.yml) oluşturabilirsiniz.
 
 ## Lisans
 
-Telif hakkı © 2026 [YatkoRaca](https://github.com/YatkoRaca). Ücretsiz kullanabilir, değiştirmeden paylaşabilirsin. Satmak, değiştirilmiş halini yayınlamak ya da kendin yapmış gibi göstermek yasak; geçerli metin [LICENSE](LICENSE) dosyasıdır. Discord, Roblox ve Microsoft ile bağlantısı yoktur.
+Telif hakkı © 2026 [YatkoRaca](https://github.com/YatkoRaca). Programın ücretsiz kullanılmasına ve değiştirilmeden paylaşılmasına izin verilir. Satılması, değiştirilmiş sürümlerinin yayımlanması veya başka bir kişiye ait gibi sunulması yasaktır. Geçerli metin [LICENSE](LICENSE) dosyasıdır. Underpass'in Discord, Roblox veya Microsoft ile bağlantısı yoktur.
 
-[Bütün ayrıntılar: denemeler, ayarlar, kaldırma, diğer sorular (İngilizce)](docs/DETAILS.md)
+[Tüm ayrıntılar: testler, ayarlar, kaldırma ve diğer sorular (İngilizce)](docs/DETAILS.md)
