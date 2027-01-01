@@ -16,7 +16,7 @@
 ### Như VPN chỉ dành cho ứng dụng bạn chọn, nhưng không phải VPN.
 
 <a href="../../releases/latest"><img src="docs/button-download-vi.svg" height="48" alt="Tải cho Windows"></a>
-<a href="https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b"><img src="docs/button-virustotal-vi.svg" height="48" alt="Báo cáo VirusTotal"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-vi.svg" height="48" alt="Báo cáo VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-vi.svg" height="48" alt="Ủng hộ trên Kreosus"></a>
 
 Hoàn toàn miễn phí. Không cần cài đặt, không cần tài khoản, không quảng cáo. Hiện chỉ dành cho Windows.
@@ -24,9 +24,9 @@ Hoàn toàn miễn phí. Không cần cài đặt, không cần tài khoản, kh
 </div>
 
 > [!WARNING]
-> **Phần mềm diệt vi-rút có thể chặn lượt tải.** Chúng tôi cho rằng đây là cảnh báo nhầm: Microsoft Defender đánh dấu tệp zip của chúng tôi, nhưng không tìm thấy gì khi chúng tôi quét từng tệp bên trong. **Bạn không cần tắt phần mềm diệt vi-rút.** Trên các máy chúng tôi đã thử, Underpass vẫn chạy khi phần mềm đó đang bật.
+> **Phần mềm diệt vi-rút có thể chặn lượt tải.** Chúng tôi cho rằng đây là cảnh báo nhầm và nó chỉ xuất hiện khi tải tệp zip. Trên máy của chúng tôi, sau khi chọn **Cho phép** trong Bảo mật Windows và tải lại, chương trình mở và chạy bình thường. Microsoft Defender không tìm thấy gì khi chúng tôi quét từng tệp bên trong. **Bạn không cần tắt phần mềm diệt vi-rút.**
 >
-> Nếu bị chặn, hãy mở **Bảo mật Windows > Bảo vệ khỏi vi-rút và mối đe dọa > Lịch sử bảo vệ**, chọn mục Underpass, chọn **Cho phép** rồi tải lại. Nếu tệp đang bị cách ly, hãy chọn **Khôi phục**, sau đó chọn **Cho phép trên thiết bị**. Chỉ làm vậy với tệp bạn tải từ trang này; nếu không chắc, hãy để nguyên trạng thái chặn.
+> Nếu bị chặn, hãy mở **Bảo mật Windows > Bảo vệ khỏi vi-rút và mối đe dọa > Lịch sử bảo vệ**, chọn mục Underpass, chọn **Cho phép** rồi tải lại. Nếu tệp đang bị cách ly, hãy chọn **Khôi phục**, sau đó chọn **Cho phép trên thiết bị**. Chỉ làm vậy với tệp bạn tải từ trang này; nếu không chắc, hãy để nguyên trạng thái chặn. **Cho phép** áp dụng cho mọi tệp có cùng tên cảnh báo, vì vậy sau khi giải nén zip, hãy thu hồi quyền trong **Mối đe dọa được phép**.
 
 <div align="center">
 
@@ -40,14 +40,14 @@ Hoàn toàn miễn phí. Không cần cài đặt, không cần tài khoản, kh
 Nhà mạng của bạn **chặn Discord hoặc Roblox**? Underpass vượt chặn chỉ cho những ứng dụng bạn chọn. Bật Discord thì chỉ Discord thay đổi. Trò chơi, trình duyệt và các lượt tải của bạn vẫn kết nối như trước, với ping như cũ.
 
 <div align="center">
-<img src="docs/underpass.gif" width="540" alt="Underpass đang chạy: các ứng dụng đi qua cổng sang phía được bảo vệ">
+<img src="docs/underpass-vi.gif" width="540" alt="Underpass đang chạy: các ứng dụng đi qua cổng sang phía được bảo vệ">
 </div>
 
 | 🎯 Chỉ thứ bạn chọn | ⚡ Ping như cũ | 🪶 Nhẹ |
 |:--|:--|:--|
 | Mỗi ứng dụng có một công tắc riêng. Discord và Roblox có sẵn; các ứng dụng và trò chơi khác được tự động tìm thấy. | Không có máy chủ ở giữa. Trong [thử nghiệm của chúng tôi](docs/DETAILS.md#how-it-works), ping là 68 ms cả khi tắt và khi bật Underpass. | Dùng dưới 50 MB bộ nhớ khi chạy nền. Chỉ là một thư mục, không cần cài đặt. |
-| 🔒 **Riêng tư** | 🌍 **Mười ngôn ngữ** | 💚 **Miễn phí** |
-| Các trang bạn truy cập không bị lưu lại hay gửi đi đâu cả. | Cửa sổ chương trình chưa có tiếng Việt nên sẽ mở bằng tiếng Anh. Có giao diện sáng và tối. | Không quảng cáo, không tài khoản, không giới hạn thời gian hay tốc độ. |
+| 🔒 **Riêng tư** | 🌍 **Mười hai ngôn ngữ** | 💚 **Miễn phí** |
+| Các trang bạn truy cập không bị lưu lại hay gửi đi đâu cả. | Mở bằng ngôn ngữ của Windows, có cả tiếng Việt. Có giao diện sáng và tối. | Không quảng cáo, không tài khoản, không giới hạn thời gian hay tốc độ. |
 
 ## VPN hay Underpass?
 
@@ -85,24 +85,24 @@ Danh sách được lập ngày 1 tháng 1 năm 2027 dựa trên số liệu c�
 3. Bật các ứng dụng của bạn, rồi bật công tắc lớn ở trên cùng. Thế là xong.
 
 > [!TIP]
-> Ứng dụng đã mở từ trước? Hãy đóng rồi mở lại. Tắt mọi VPN trước. Nếu ứng dụng không có trong danh sách, hãy dùng nút **Choose app** ở phía dưới.
+> Ứng dụng đã mở từ trước? Hãy đóng rồi mở lại. Tắt mọi VPN trước. Nếu ứng dụng không có trong danh sách, hãy dùng nút **Chọn ứng dụng** ở phía dưới.
 
 | Chương trình hiện | Ý nghĩa |
 |---|---|
-| **ready** | Đang chờ bạn mở ứng dụng |
-| **active** | Ứng dụng đã kết nối và không gặp chặn |
-| **connected** | Đã vượt qua một lần chặn |
-| **not detected** | Ứng dụng không có trên máy này |
+| **sẵn sàng** | Đang chờ bạn mở ứng dụng |
+| **đang chạy** | Ứng dụng đã kết nối và không gặp chặn |
+| **đã kết nối** | Đã vượt qua một lần chặn |
+| **không tìm thấy** | Ứng dụng không có trên máy này |
 
 Dành cho Windows 10 và 11 bản 64 bit. Windows 7 và 8.1 có thể chạy được nhưng không bảo đảm; nếu không chạy, [hãy gửi nhật ký cho chúng tôi](#có-gì-không-ổn) để tìm cách sửa.
 
 ## Cài đặt
 
-- **Start with Windows:** không mở cửa sổ, chương trình chờ cạnh đồng hồ.
-- **Ask for admin permission only once:** những lần sau mở mà không hỏi lại.
-- **Tell me about new versions:** kiểm tra GitHub mỗi ngày một lần và không tự tải gì.
-- **Appearance:** theo Windows, sáng hoặc tối.
-- **Keep a log:** giúp tìm nguyên nhân khi có lỗi. Mặc định là tắt.
+- **Khởi động cùng Windows:** không mở cửa sổ, chương trình chờ cạnh đồng hồ.
+- **Chỉ hỏi quyền quản trị một lần:** những lần sau mở mà không hỏi lại.
+- **Báo khi có phiên bản mới:** kiểm tra GitHub mỗi ngày một lần và không tự tải gì.
+- **Giao diện:** theo Windows, sáng hoặc tối.
+- **Ghi nhật ký:** giúp tìm nguyên nhân khi có lỗi. Mặc định là tắt.
 
 ## Cách hoạt động
 
@@ -113,11 +113,11 @@ Mỗi nhà mạng chặn một kiểu. Nếu không hoạt động, hãy cho ch�
 ## Có an toàn không?
 
 - **Mã nguồn ở ngay đây.** Ai cũng có thể đọc và kiểm tra.
-- **VirusTotal, phiên bản 1.0:** [65 trên 67](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b) trình quét không tìm thấy gì trong tệp zip và [68 trên 70](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21) không tìm thấy gì trong tệp exe. Hai cảnh báo của tệp zip (Kaspersky, Elastic) chỉ vào WinDivert, trình điều khiển mạng mà GoodbyeDPI cũng dùng. Chính Kaspersky gắn nhãn "not-a-virus" (không phải vi-rút). [Ai cảnh báo tệp exe và vì sao (tiếng Anh)](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, phiên bản 1.0:** [64 trên 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) trình quét không tìm thấy gì trong tệp zip và [67 trên 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) không tìm thấy gì trong tệp exe; Microsoft không tìm thấy gì trong cả hai. Hai trong ba cảnh báo của tệp zip (Kaspersky, Elastic) chỉ vào WinDivert, trình điều khiển mạng mà GoodbyeDPI cũng dùng. Chính Kaspersky gắn nhãn "not-a-virus" (không phải vi-rút). [Ai cảnh báo tệp exe và vì sao (tiếng Anh)](docs/DETAILS.md#is-it-safe)
 - **Windows có thể cảnh báo** nhà phát hành không xác định, vì Underpass không có chứng chỉ trả phí. Chỉ tải từ trang này.
 
 > [!WARNING]
-> Một số trò chơi có chống gian lận có thể không chấp nhận trình điều khiển mạng. Trước khi mở trò chơi như vậy, hãy nhấp chuột phải vào biểu tượng cạnh đồng hồ và chọn **Exit**. Không ai có thể hứa rằng bạn sẽ không bị khóa tài khoản.
+> Một số trò chơi có chống gian lận có thể không chấp nhận trình điều khiển mạng. Trước khi mở trò chơi như vậy, hãy nhấp chuột phải vào biểu tượng cạnh đồng hồ và chọn **Thoát**. Không ai có thể hứa rằng bạn sẽ không bị khóa tài khoản.
 
 Bạn tự chịu trách nhiệm tuân thủ quy định ở nơi mình sống.
 
@@ -150,13 +150,13 @@ Underpass sẽ báo khi có phiên bản mới. Bạn quyết định có tải 
 <details>
 <summary><b>Gỡ bỏ thế nào?</b></summary>
 
-Trong **Settings**, tắt **Start with Windows** và **Ask for admin permission only once**, chọn **Exit** ở biểu tượng cạnh đồng hồ rồi xóa thư mục.
+Trong **Cài đặt**, tắt **Khởi động cùng Windows** và **Chỉ hỏi quyền quản trị một lần**, chọn **Thoát** ở biểu tượng cạnh đồng hồ rồi xóa thư mục.
 
 </details>
 
 ## Có gì không ổn?
 
-Mở **Settings**, bật **Keep a log**, làm cho lỗi xảy ra lại rồi bấm **Show file**. Sau đó [gửi báo cáo](../../issues/new/choose) kèm tệp đó và một ảnh chụp màn hình. Biểu mẫu bằng tiếng Anh nhưng bạn có thể viết tiếng Việt. Nhật ký không chứa các trang bạn truy cập.
+Mở **Cài đặt**, bật **Ghi nhật ký**, làm cho lỗi xảy ra lại rồi bấm **Hiện tệp**. Sau đó [gửi báo cáo](../../issues/new/choose) kèm tệp đó và một ảnh chụp màn hình. Biểu mẫu bằng tiếng Anh nhưng bạn có thể viết tiếng Việt. Nhật ký không chứa các trang bạn truy cập.
 
 Bạn có ý tưởng, cần một ứng dụng nhỏ miễn phí, hay thấy lỗi dịch? [Hãy cho chúng tôi biết](../../issues/new/choose).
 

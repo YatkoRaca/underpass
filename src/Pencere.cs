@@ -530,7 +530,7 @@ namespace Underpass
             {
                 var b = l.FirstOrDefault(x => s.Uygulama.Kapsar(x.Exe));
                 string yer = b != null ? b.Exe : Kesif.Yeri(s.Uygulama);
-                if (s.SimgeAdi == null) s.SimgeAdi = b != null ? b.Simge : Kesif.SimgeKaynagi(s.Yol) ?? (yer == "" ? null : yer);
+                if (s.Simge == null) s.SimgeAdi = b != null ? b.Simge : string.IsNullOrEmpty(yer) ? Kesif.SimgeKaynagi(s.Yol) : yer;
                 s.Bulunamadi = yer == null;
             }
             Suz();

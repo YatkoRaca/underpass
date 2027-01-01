@@ -16,7 +16,7 @@
 ### Like a VPN for only the apps you pick, without the VPN.
 
 <a href="../../releases/latest"><img src="docs/button-download.svg" height="48" alt="Download for Windows"></a>
-<a href="https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b"><img src="docs/button-virustotal.svg" height="48" alt="VirusTotal report"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal.svg" height="48" alt="VirusTotal report"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support.svg" height="48" alt="Support on Kreosus"></a>
 
 Completely free. No installer, no account, no ads. For Windows only, for now.
@@ -24,9 +24,9 @@ Completely free. No installer, no account, no ads. For Windows only, for now.
 </div>
 
 > [!WARNING]
-> **Your antivirus may block the download.** We believe this is a false alarm: Microsoft Defender flagged our zip file, but found nothing when we scanned the files inside one by one. **You don't need to turn your antivirus off.** On the computers we tried, Underpass ran with it on.
+> **Your antivirus may block the download.** We believe this is a false alarm, and it only came up while downloading the zip. On our PC we chose **Allow** in Windows Security and downloaded it again, and the program opened and worked normally. Microsoft Defender found nothing when we scanned the files inside one by one. **You don't need to turn your antivirus off.**
 >
-> If it was blocked, open **Windows Security > Virus & threat protection > Protection history**, select the Underpass entry, choose **Allow** and download it again. If it is in quarantine, choose **Restore**, then **Allow on device**. Do this only for a file you downloaded from this page; if you are not sure, leave it blocked.
+> If it was blocked, open **Windows Security > Virus & threat protection > Protection history**, select the Underpass entry, choose **Allow** and download it again. If it is in quarantine, choose **Restore**, then **Allow on device**. Do this only for a file you downloaded from this page; if you are not sure, leave it blocked. **Allow** covers every file that gets the same alarm name, so once you have extracted the zip, take it back under **Allowed threats**.
 
 <div align="center">
 
@@ -46,7 +46,7 @@ Is **Discord or Roblox blocked** by your internet provider? Underpass gets past 
 | 🎯 Only what you pick | ⚡ Same ping | 🪶 Light |
 |:--|:--|:--|
 | One switch for each app. Discord and Roblox are built in; your other apps and games are found automatically. | No server in between. In [our test](docs/DETAILS.md#how-it-works) the ping was 68 ms with Underpass off and 68 ms with it on. | Under 50 MB of memory in the background. Just a folder, nothing to install. |
-| 🔒 **Private** | 🌍 **Ten languages** | 💚 **Free** |
+| 🔒 **Private** | 🌍 **Twelve languages** | 💚 **Free** |
 | The sites you visit are never saved or sent anywhere. | It starts in the language of your Windows, in a light or a dark look. | No ads, no account, no time or speed limit. |
 
 ## VPN or Underpass?
@@ -110,7 +110,7 @@ Blocks differ between providers. If it doesn't work on yours, tell us which one 
 ## Is it safe?
 
 - **The code is here.** Anyone can read and check it.
-- **VirusTotal, version 1.0:** [65 of 67](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b) scanners found nothing in the zip and [68 of 70](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21) found nothing in the exe. The two warnings on the zip (Kaspersky, Elastic) name WinDivert, the network driver that GoodbyeDPI uses too. Kaspersky itself labels it "not-a-virus". [Who flagged the exe and why](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, version 1.0:** [64 of 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) scanners found nothing in the zip and [67 of 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) found nothing in the exe; Microsoft found nothing in either. Two of the three warnings on the zip (Kaspersky, Elastic) name WinDivert, the network driver that GoodbyeDPI uses too. Kaspersky itself labels it "not-a-virus". [Who flagged the exe and why](docs/DETAILS.md#is-it-safe)
 - **Windows may warn you** about an unknown publisher, because Underpass has no paid certificate. Download it only from this page.
 
 > [!WARNING]

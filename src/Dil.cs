@@ -30,7 +30,7 @@ namespace Underpass
         public static string[] Kodlar { get { return metinler["kod"]; } }
         public static string[] Adlar { get { return metinler["ad"]; } }
         public static string Kod { get { return Kodlar[sira]; } }
-        public static bool SagdanSola { get { return Kod == "ar"; } }
+        public static bool SagdanSola { get { return Kod == "ar" || Kod == "fa"; } }
 
         /// <summary>Boş ya da tanınmayan kodda Windows'un dili, o da yoksa İngilizce.</summary>
         public static void Sec(string kod) { sira = Sira(kod); }

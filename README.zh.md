@@ -16,7 +16,7 @@
 ### 只为你选中的应用服务，像 VPN，却不是 VPN。
 
 <a href="../../releases/latest"><img src="docs/button-download-zh.svg" height="48" alt="下载 Windows 版"></a>
-<a href="https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b"><img src="docs/button-virustotal-zh.svg" height="48" alt="VirusTotal 报告"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-zh.svg" height="48" alt="VirusTotal 报告"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-zh.svg" height="48" alt="在 Kreosus 上支持"></a>
 
 完全免费。无需安装，无需账号，没有广告。目前仅支持 Windows。
@@ -24,9 +24,9 @@
 </div>
 
 > [!WARNING]
-> **杀毒软件可能会拦截下载。** 我们认为这是误报：Microsoft Defender 标记了我们的 zip 文件，但在逐个扫描其中的文件时没有发现任何问题。**你不需要关闭杀毒软件。** 在我们试过的电脑上，Underpass 在杀毒软件开启时也能运行。
+> **杀毒软件可能会拦截下载。** 我们认为这是误报，而且只在下载 zip 时出现。在我们的电脑上，在“Windows 安全中心”里选择**允许**并重新下载后，程序正常打开并运行。我们逐个扫描其中的文件时，Microsoft Defender 没有发现任何问题。**不需要关闭杀毒软件。**
 >
-> 如果下载被拦截，请打开 **Windows 安全中心 > 病毒和威胁防护 > 保护历史记录**，选中 Underpass 的记录，选择**允许**，然后重新下载。如果文件已被隔离，请先选择**还原**，再选择**在设备上允许**。请只对从本页面下载的文件这样做；如果不确定，就让它保持拦截。
+> 如果下载被拦截，请打开 **Windows 安全中心 > 病毒和威胁防护 > 保护历史记录**，选中 Underpass 的记录，选择**允许**，然后重新下载。如果文件已被隔离，请先选择**还原**，再选择**在设备上允许**。请只对从本页面下载的文件这样做；如果不确定，就让它保持拦截。**允许**会对所有报同一威胁名称的文件生效，所以解压 zip 之后，请在**允许的威胁**中撤销该许可。
 
 <div align="center">
 
@@ -46,7 +46,7 @@
 | 🎯 只管你选的 | ⚡ 延迟不变 | 🪶 轻巧 |
 |:--|:--|:--|
 | 每个应用都有自己的开关。Discord 和 Roblox 已经内置，其他应用和游戏会自动找到。 | 中间没有服务器。在[我们的测试](docs/DETAILS.md#how-it-works)中，关闭和打开 Underpass 时的延迟都是 68 毫秒。 | 后台占用内存不到 50 MB。只有一个文件夹，无需安装。 |
-| 🔒 **保护隐私** | 🌍 **十种语言** | 💚 **免费** |
+| 🔒 **保护隐私** | 🌍 **十二种语言** | 💚 **免费** |
 | 你访问的网站不会被保存，也不会发送到任何地方。 | 自动使用你的 Windows 语言，支持中文，有浅色和深色外观。 | 没有广告，没有账号，不限时间，不限速度。 |
 
 ## 选 VPN 还是 Underpass？
@@ -113,7 +113,7 @@
 ## 安全吗？
 
 - **代码就在这里。** 任何人都可以阅读和检查。
-- **VirusTotal，1.0 版：** 对于 zip 文件，[67 个扫描引擎中有 65 个](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b)没有发现问题；对于 exe 文件，[70 个中有 68 个](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21)没有发现问题。zip 的两个警告（Kaspersky 和 Elastic）指向 WinDivert，也就是 GoodbyeDPI 同样在用的网络驱动。Kaspersky 自己给它的标签就是 "not-a-virus"（不是病毒）。[哪些引擎标记了 exe，原因是什么（英文）](docs/DETAILS.md#is-it-safe)
+- **VirusTotal，1.0 版：** 对于 zip 文件，[67 个扫描引擎中有 64 个](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f)没有发现问题；对于 exe 文件，[69 个中有 67 个](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea)没有发现问题；Microsoft 在两个文件中都没有发现问题。zip 的三个警告中有两个（Kaspersky 和 Elastic）指向 WinDivert，也就是 GoodbyeDPI 同样在用的网络驱动。Kaspersky 自己给它的标签就是 "not-a-virus"（不是病毒）。[哪些引擎标记了 exe，原因是什么（英文）](docs/DETAILS.md#is-it-safe)
 - **Windows 可能会提示**发布者未知，因为 Underpass 没有付费证书。请只从本页面下载。
 
 > [!WARNING]

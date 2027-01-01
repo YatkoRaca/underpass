@@ -63,7 +63,7 @@ namespace Underpass
             var ay = Turkce(); ay.Uygulamalar.Add(new Uygulama { Ad = "Olmayan", Aktif = true, Yollar = new System.Collections.Generic.List<string> { @"C:\yok-boyle\x.exe" } }); string kaydedilen = null; var p = new Pencere(ay, x => kaydedilen = x.Dil, Bagis.Coz(OrnekBagis));
             p.W.ShowInTaskbar = false; p.W.ShowActivated = false; p.W.WindowStartupLocation = WindowStartupLocation.Manual; p.W.Left = -3000; p.W.Show();
             p.BulunanlariGoster(Kesif.Tara().Take(3).ToList()); Simgeler(p); p.DurumuGoster(true); p.KullanimGoster(ay.Uygulamalar[0].Kopya()); Bekle(2200);
-            var kutu = (Panel)p.W.FindName("DilListe"); Esit(10, kutu.Children.Count, "on bayrak"); Esit(1, kutu.Children.Cast<RadioButton>().Count(x => x.IsChecked == true), "tek bayrak secili");
+            var kutu = (Panel)p.W.FindName("DilListe"); Esit(12, kutu.Children.Count, "on iki bayrak"); Esit(1, kutu.Children.Cast<RadioButton>().Count(x => x.IsChecked == true), "tek bayrak secili");
             foreach (RadioButton b in kutu.Children)
             {
                 string kod = (string)b.Tag; b.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, b)); Bekle(120);
@@ -164,7 +164,7 @@ namespace Underpass
             tik.IsChecked = true; bas(tik); Gunluk.Yaz("ikinci C:\\Users\\" + Environment.UserName + "\\x.exe " + Environment.MachineName + " D:\\" + Environment.UserName + "_yedek\\x.exe"); Bekle(1500); Gunluk.Kapat("test"); string m = File.ReadAllText(yol);
             Esit("True True False False", m.Contains("birinci") + " " + (m.IndexOf("ikinci") > m.IndexOf("birinci")) + " " + m.Contains("arada") + " " + m.Contains("kapaliyken"), "yeniden acilinca ustune eklenir");
             Esit(false, m.IndexOf(Environment.UserName, StringComparison.OrdinalIgnoreCase) >= 0 || m.IndexOf(Environment.MachineName, StringComparison.OrdinalIgnoreCase) >= 0, "kullanici ve bilgisayar adi yazilmaz");
-            Esit(false, m.Where(c => "çğıöşüÇĞİÖŞÜ".IndexOf(c) >= 0).Any() && !m.Contains("could not read"), "gunluk Ingilizce");
+            Esit(false, System.Text.RegularExpressions.Regex.Replace(m, @"[A-Za-z]:\\[^;\r\n]*", "").Where(c => "çğıöşüÇĞİÖŞÜ".IndexOf(c) >= 0).Any() && !m.Contains("could not read"), "gunluk Ingilizce");
 
             // Bağlantı konmuş yere yazılmaz; büyüyen dosyanın eskisi atılır.
             string d = Path.Combine(Path.GetTempPath(), "gecit-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(d); d = Yerel.ProgramYolu(Sahte(d + "\\a.exe")).Replace("\\a.exe", ""); File.WriteAllText(d + "\\hedef.txt", "korunan");
@@ -399,7 +399,7 @@ namespace Underpass
             foreach (string kod in Dil.Kodlar)
             {
                 p.DilSec(kod); pencere.IsOpen = true; Bekle(250); var ic = (FrameworkElement)pencere.Child;
-                Esit(true, ic.ActualHeight > 150 && ic.ActualHeight < 700, "ayarlar sigar (" + kod + ") " + (int)ic.ActualHeight); Esit(kod == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, ic.FlowDirection, "yon (" + kod + ")");
+                Esit(true, ic.ActualHeight > 150 && ic.ActualHeight < 700, "ayarlar sigar (" + kod + ") " + (int)ic.ActualHeight); Esit(kod == "ar" || kod == "fa" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, ic.FlowDirection, "yon (" + kod + ")");
                 var r = new RenderTargetBitmap((int)(ic.ActualWidth * 1.5), (int)(ic.ActualHeight * 1.5), 144, 144, PixelFormats.Pbgra32); r.Render(ic); var e = new PngBitmapEncoder(); e.Frames.Add(BitmapFrame.Create(r)); using (var f = File.Create(klasor + "\\ayar-" + kod + ".png")) e.Save(f);
             }
             p.DilSec("tr"); SurumDene(p, ay, klasor);

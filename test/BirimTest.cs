@@ -230,6 +230,10 @@ namespace Underpass
             Esit(null, Kesif.Kurulu("Oyun", kur, null), "yalnizca kaldiricisi olan klasor uygulama sayilmaz"); File.WriteAllText(kur + "\\Bin\\Win64\\oyun.exe", "");
             var kb = Kesif.Kurulu("Oyun 1.2.3 (x64)", "\"" + kur + "\"", "\"" + kur + "\\Bin\\Win64\\oyun.exe\",0"); Esit("Oyun " + kur + "\\ False True", kb.Uygulama.Ad + " " + kb.Uygulama.Yollar[0] + " " + kb.Uygulama.Aktif + " " + (kb.Simge != null), "Denetim Masasi kaydi klasoruyle gelir, kapali baslar");
             Esit(@"Left 4 Dead 2", Kesif.Kurulu("Left 4 Dead 2", kur, "").Uygulama.Ad, "addaki sayi silinmez");
+            File.WriteAllText(kur + "\\Bin\\Win64\\OyunInstaller.exe", "buyuk dosya"); Esit(kur + "\\Bin\\Win64\\oyun.exe", Kesif.Kurulu("Oyun", kur, "").Simge, "kaydinda simge olmayanin (Discord) logosu exe'sinden, kurucudan degil");
+            int sorus = 0, gelen = 0; var bitti = new System.Threading.ManualResetEvent(false); Kesif.Baslat(x => { }, (ad, g) => { gelen++; bitti.Set(); }, () => ++sorus == 1 ? new[] { kur + "\\yok.exe" } : new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe") });
+            bitti.WaitOne(20000); Esit("2 1", sorus + " " + gelen, "gelmeyen logo biraz sonra yeniden istenir");
+            string dfl = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"); Esit("True True", (Kesif.ExeSimgesi(dfl, 64) != null) + " " + (Kesif.ExeSimgesi(kur + "\\uninstall.exe", 64) == null), "logo dogrudan exe'den de okunur, bozuk exe'de program dusmez");
             Esit(true, Kesif.Ayni(kb, new Bulunan { Uygulama = Uygulama.ExedenYap(kur + "\\Bin\\Win64\\oyun.exe"), Exe = kur + "\\Bin\\Win64\\oyun.exe" }), "ayni program iki kez listelenmez");
             foreach (string yr in new[] { "\\\\sunucu\\pay", "C:\\", @"C:\Program Files", @"C:\Windows\System32", "", null, "bozuk:|", @"C:\yok-" + "boyle" }) Esit(null, Kesif.Kurulu("X", yr, yr), "uygunsuz kurulum yeri atilir: " + yr);
             foreach (string an in new[] { "Microsoft Visual C++ 2022 Redistributable (x64)", "NVIDIA Grafik Sürücüsü 610", "Python 3.12", " ", null }) Esit(null, Kesif.Kurulu(an, kur, null), "uygulama olmayan atilir: " + an);
@@ -251,7 +255,7 @@ namespace Underpass
             Esit("True False False", Dns.SertifikaUygun(null, System.Net.Security.SslPolicyErrors.None, "1.1.1.1") + " " + Dns.SertifikaUygun(null, System.Net.Security.SslPolicyErrors.RemoteCertificateNameMismatch, "1.1.1.1") + " " + Dns.SertifikaUygun(null, System.Net.Security.SslPolicyErrors.RemoteCertificateChainErrors, "1.1.1.1"), "baska sertifika hatasi bagislanmaz");
             // diller
             foreach (string k in Dil.Anahtarlar) for (int i = 0; i < Dil.Kodlar.Length; i++) { Dil.Sec(Dil.Kodlar[i]); if (string.IsNullOrWhiteSpace(Dil.M(k)) || Dil.M(k, "x") != Dil.M(k).Replace("{0}", "x")) { hata++; Console.WriteLine("KALDI  metin " + k + " " + Dil.Kod); } }
-            Esit("de en tr en", string.Join(" ", new[] { Dil.Sira(null, "de"), Dil.Sira(null, "ja"), Dil.Sira("tr", "de"), Dil.Sira("xx", "sv") }.Select(i => Dil.Kodlar[i])), "sistem dili gelir, bilinmeyende Ingilizce"); Dil.Sec("tr");
+            Esit("de en tr en fa vi", string.Join(" ", new[] { Dil.Sira(null, "de"), Dil.Sira(null, "ja"), Dil.Sira("tr", "de"), Dil.Sira("xx", "sv"), Dil.Sira(null, "fa"), Dil.Sira(null, "vi") }.Select(i => Dil.Kodlar[i])), "sistem dili gelir, bilinmeyende Ingilizce"); Dil.Sec("tr");
             // bagis adresleri
             var bg = Bagis.Coz("{\"Sayfa\":\"https://ornek.test/b\",\"Tutarlar\":{\"5\":\"https://ornek.test/pl_5\",\"10\":\"\",\"20\":\"http://ornek.test/x\"}}");
             Esit("https://ornek.test/pl_5 https://ornek.test/b https://ornek.test/b https://ornek.test/b", string.Join(" ", new[] { "5", "10", "20", "500" }.Select(bg.Adres)), "tutarin baglantisi, yoksa sayfa acilir");

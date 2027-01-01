@@ -32,11 +32,11 @@ namespace Underpass
     static class Kesif
     {
         // İnternete bağlanan ama uygulama olmayanlar. Yorumlayıcı eklemek onunla çalışan her şeyi eklemek olur.
-        static readonly Regex IstenmeyenExe = new Regex(@"^(unins.*|.*uninstall.*|.*setup|.*installer|update|.*_proxy|python.*|node|java.*|cmd|msiexec|wmplayer|iexplore)\.exe$", RegexOptions.IgnoreCase);
-        static readonly Regex IstenmeyenAd = new Regex(@"\b(uninstall|kaldır|readme|manual)\b", RegexOptions.IgnoreCase);
+        static readonly Regex IstenmeyenExe = new Regex(@"^(unins.*|.*uninstall.*|.*setup|.*installer|update|.*_proxy|python.*|node|java.*|cmd|msiexec|wmplayer|iexplore)\.exe$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex IstenmeyenAd = new Regex(@"\b(uninstall|kaldır|readme|manual)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         // Windows'la gelen Store uygulamalarından yalnızca iletişim ve oyun olanlar gösterilir.
-        static readonly Regex Microsoftun = new Regex(@"_(8wekyb3d8bbwe|cw5n1h2txyewy)!", RegexOptions.IgnoreCase);
-        static readonly Regex MicrosofttanGoster = new Regex(@"^(MSTeams|Microsoft\.(GamingApp|OutlookForWindows|MicrosoftOfficeHub|SkypeApp))_", RegexOptions.IgnoreCase);
+        static readonly Regex Microsoftun = new Regex(@"_(8wekyb3d8bbwe|cw5n1h2txyewy)!", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex MicrosofttanGoster = new Regex(@"^(MSTeams|Microsoft\.(GamingApp|OutlookForWindows|MicrosoftOfficeHub|SkypeApp))_", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>Taramayı arka planda yapar. Önce liste, sonra her simge hazır oldukça tek tek bildirilir.</summary>
         public static void Baslat(Action<List<Bulunan>> liste, Action<string, ImageSource> simge, Func<IEnumerable<string>> simgesizler)
@@ -48,7 +48,14 @@ namespace Underpass
                 try
                 {
                     liste(l);
-                    foreach (string s in simgesizler()) { var g = SimgeAl(s, 64) ?? YedekSimge(l, s); if (g != null) simge(s, g); }
+                    // Windows yeni açılan programa simgeyi bazen hemen vermez; gelmeyenler biraz sonra yeniden istenir.
+                    foreach (int bekle in new[] { 0, 1500, 5000 })
+                    {
+                        Thread.Sleep(bekle);
+                        var kalan = simgesizler().ToList();
+                        if (kalan.Count == 0) break;
+                        foreach (string s in kalan) { var g = SimgeAl(s, 64) ?? YedekSimge(l, s); if (g != null) simge(s, g); }
+                    }
                 }
                 catch (OperationCanceledException) { } // tarama sürerken programdan çıkıldı
             }) { IsBackground = true, Priority = ThreadPriority.BelowNormal };
@@ -60,7 +67,28 @@ namespace Underpass
         static ImageSource YedekSimge(List<Bulunan> l, string ad)
         {
             var b = l.FirstOrDefault(x => x.Simge == ad);
-            return b == null || string.IsNullOrEmpty(b.Exe) ? null : SimgeAl(b.Exe, 64);
+            string exe = b == null ? ad : File.Exists(b.Exe) ? b.Exe : Yeri(b.Uygulama);
+            return string.IsNullOrEmpty(exe) ? null : SimgeAl(exe, 64) ?? ExeSimgesi(exe, 64);
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        static extern uint PrivateExtractIcons(string dosya, int sira, int en, int boy, out IntPtr simge, out int kimlik, uint adet, uint bayrak);
+        [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr simge);
+
+        /// <summary>Simgeyi Gezgin'e sormadan doğrudan exe'nin içinden okur; yoksa null.</summary>
+        internal static ImageSource ExeSimgesi(string exe, int boy)
+        {
+            IntPtr h = IntPtr.Zero; int kimlik;
+            try
+            {
+                uint n = PrivateExtractIcons(exe, 0, boy, boy, out h, out kimlik, 1, 0);
+                if (n == 0 || n == uint.MaxValue || h == IntPtr.Zero) return null;
+                var r = System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(h, System.Windows.Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                r.Freeze();
+                return r;
+            }
+            catch (Exception) { return null; }
+            finally { if (h != IntPtr.Zero) DestroyIcon(h); }
         }
 
         /// <summary>Elle eklenenin logosu: exe ise kendisi, klasör ise içindeki en büyük exe.</summary>
@@ -136,7 +164,7 @@ namespace Underpass
         }
 
         // Denetim Masası'nda görünen ama uygulama olmayanlar: sürücüler, çalışma ortamları, geliştirici araçları.
-        static readonly Regex IstenmeyenKurulu = new Regex(@"redistributable|runtime|\b(driver|sürücü\w*|framework|sdk|service|hizmeti|update|python|node\.js|java|jdk|jre)\b", RegexOptions.IgnoreCase);
+        static readonly Regex IstenmeyenKurulu = new Regex(@"redistributable|runtime|\b(driver|sürücü\w*|framework|sdk|service|hizmeti|update|python|node\.js|java|jdk|jre)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         static void DenetimMasasi(List<Bulunan> l)
         {
@@ -210,7 +238,7 @@ namespace Underpass
             }
             else b = simge == null || simge.IndexOf("\\Package Cache\\", StringComparison.OrdinalIgnoreCase) >= 0 || simge.IndexOf("\\InstallShield", StringComparison.OrdinalIgnoreCase) >= 0 ? null : Masaustu(ad, simge);
             if (b == null) return null;
-            b.Uygulama.Ad = ad; b.Uygulama.Aktif = false; b.Simge = simge;
+            b.Uygulama.Ad = ad; b.Uygulama.Aktif = false; b.Simge = simge ?? ExeBul(yer, 3, ad); // Discord kaydına simge yazmaz
             return b;
         }
 

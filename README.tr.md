@@ -16,7 +16,7 @@
 ### Sadece seçtiğin uygulamalara özel VPN gibi, ama VPN değil.
 
 <a href="../../releases/latest"><img src="docs/button-download-tr.svg" height="48" alt="Windows için indir"></a>
-<a href="https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b"><img src="docs/button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek ol"></a>
 
 Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows için.
@@ -24,9 +24,9 @@ Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows 
 </div>
 
 > [!WARNING]
-> **Antivirüsün indirmeyi engelleyebilir.** Bunun yanlış alarm olduğunu düşünüyoruz: Microsoft Defender zip dosyamıza uyarı verdi ama içindeki dosyaları tek tek tarattığımızda hiçbir şey bulmadı. **Antivirüsü kapatmana gerek yok.** Denediğimiz bilgisayarlarda Underpass, antivirüs açıkken çalıştı.
+> **Antivirüsün indirmeyi engelleyebilir.** Bunun yanlış alarm olduğunu düşünüyoruz ve sorun sadece zip'i indirirken çıktı. Kendi bilgisayarımızda Windows Güvenliği'nden **İzin ver** deyip yeniden indirdik, program normal açıldı ve çalıştı. Microsoft Defender, içindeki dosyaları tek tek tarattığımızda hiçbir şey bulmadı. **Antivirüsü kapatmana gerek yok.**
 >
-> Engellendiyse **Windows Güvenliği > Virüs ve tehdit koruması > Koruma geçmişi** bölümünü aç, Underpass kaydını seç, **İzin ver** de ve yeniden indir. Karantinadaysa önce **Geri yükle**, sonra **Cihazda izin ver** de. Bunu sadece bu sayfadan indirdiğin dosya için yap; emin değilsen engelli bırak.
+> Engellendiyse **Windows Güvenliği > Virüs ve tehdit koruması > Koruma geçmişi** bölümünü aç, Underpass kaydını seç, **İzin ver** de ve yeniden indir. Karantinadaysa önce **Geri yükle**, sonra **Cihazda izin ver** de. Bunu sadece bu sayfadan indirdiğin dosya için yap; emin değilsen engelli bırak. **İzin ver**, aynı alarm adını alan bütün dosyaları kapsar; zip'i çıkardıktan sonra **İzin verilen tehditler** bölümünden izni geri al.
 
 <div align="center">
 
@@ -46,7 +46,7 @@ Tamamen ücretsiz. Kurulum yok, hesap yok, reklam yok. Şimdilik sadece Windows 
 | 🎯 Sadece seçtiğin | ⚡ Aynı ping | 🪶 Hafif |
 |:--|:--|:--|
 | Her uygulamanın kendi düğmesi var. Discord ve Roblox hazır gelir, diğer uygulama ve oyunların kendiliğinden bulunur. | Arada sunucu yok. [Denememizde](docs/DETAILS.md#how-it-works) ping Underpass kapalıyken de açıkken de 68 ms çıktı. | Arka planda 50 MB'ın altında bellek kullanır. Tek klasör, kurulum yok. |
-| 🔒 **Gizli** | 🌍 **On dil** | 💚 **Ücretsiz** |
+| 🔒 **Gizli** | 🌍 **On iki dil** | 💚 **Ücretsiz** |
 | Girdiğin siteler kaydedilmez, hiçbir yere gönderilmez. | Windows'unun dilinde açılır, aydınlık ve karanlık görünümü var. | Reklam yok, hesap yok, süre ya da hız sınırı yok. |
 
 ## VPN mi, Underpass mi?
@@ -110,7 +110,7 @@ Engel sağlayıcıya göre değişir. Sende çalışmazsa hangi interneti kullan
 ## Güvenli mi?
 
 - **Kodları burada.** İsteyen açıp okuyabilir, kontrol edebilir.
-- **VirusTotal, 1.0 sürümü:** zip dosyasında 67 tarayıcının [65'i](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b), exe dosyasında 70 tarayıcının [68'i](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21) hiçbir şey bulmadı. Zip'teki iki uyarı (Kaspersky, Elastic) WinDivert ağ sürücüsünü gösteriyor; GoodbyeDPI da aynı sürücüyü kullanır. Kaspersky'nin kendi etiketi bile "not-a-virus" (virüs değil) diyor. [Exe'yi kim, neden işaretledi (İngilizce)](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, 1.0 sürümü:** zip dosyasında 67 tarayıcının [64'ü](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f), exe dosyasında 69 tarayıcının [67'si](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) hiçbir şey bulmadı; Microsoft ikisinde de bir şey bulmadı. Zip'teki üç uyarının ikisi (Kaspersky, Elastic) WinDivert ağ sürücüsünü gösteriyor; GoodbyeDPI da aynı sürücüyü kullanır. Kaspersky'nin kendi etiketi bile "not-a-virus" (virüs değil) diyor. [Exe'yi kim, neden işaretledi (İngilizce)](docs/DETAILS.md#is-it-safe)
 - **Windows "bilinmeyen yayımcı" uyarısı verebilir,** çünkü programın ücretli imza sertifikası yok. Sadece bu sayfadan indir.
 
 > [!WARNING]

@@ -77,13 +77,14 @@ Blocks differ between providers, so it may not work on yours. If it doesn't, [te
 
 ## Is it safe?
 
-You don't have to take our word for it. Open the [VirusTotal report of the zip](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b) or upload your own download there.
+You don't have to take our word for it. Open the [VirusTotal report of the zip](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) or upload your own download there.
 
 - **The code is here.** Anyone can read it, check it and [build it](#build-it-yourself).
-- **Antivirus results.** VirusTotal, 31 December 2026, version 1.0. You can open the reports and check them yourself:
-  - [The zip you download](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b): 65 of 67 scanners found nothing. The other two (Kaspersky, Elastic) name the WinDivert driver; Kaspersky's own label starts with "not-a-virus".
-  - [Underpass.exe alone](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21): 68 of 70 found nothing. Microsoft and Trapmine marked it with a machine-learning guess (the `!ml` and `ml.score` in the names), not with the signature of a known virus. This happens to new programs without a paid certificate. Windows Defender on our own PC found no threat in the same file.
+- **Antivirus results.** VirusTotal, 1 January 2027, version 1.0. You can open the reports and check them yourself:
+  - [The zip you download](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f): 64 of 67 scanners found nothing. Two of the other three (Kaspersky, Elastic) name the WinDivert driver; Kaspersky's own label starts with "not-a-virus". The third (DeepInstinct) gives no name or reason.
+  - [Underpass.exe alone](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea): 67 of 69 found nothing, Microsoft included. DeepInstinct and SecureAge marked it "malicious" without naming a virus. New programs without a paid certificate often get warnings like this.
 - **Why a warning is possible.** Underpass uses [WinDivert](https://reqrypt.org/windivert.html), a signed network driver that many tools share. Because it can change network packets, some antivirus programs call it a "risk tool". The two files are the unmodified official 2.2.2 release, and Underpass checks them on every start and refuses to load them if they were changed. If your antivirus removes one, Underpass tells you which file is missing and what to do. If it removes `Underpass.exe` itself, open Protection history in Windows Security and choose whether to restore it.
+- **If Microsoft Defender blocks the download.** On 1 January 2027 it blocked the first package of version 1.0 on our PC while the browser was downloading it, as `Trojan:Script/Wacatac.C!ml`. The `!ml` means a machine-learning guess. We chose *Allow* in Protection history, downloaded it again, and the program opened and worked normally. That package was replaced the same day; VirusTotal shows no Microsoft warning for the new one, but Defender on a PC can still decide differently. *Allow* covers every file that gets the same alarm name, so take it back under *Allowed threats* once you have extracted the zip.
 - **The blue Windows screen.** Underpass has no paid signing certificate, so Windows may say "unknown publisher" the first time. Download it only from this page; you can compare the SHA-256 value shown with each release.
 
 ## Good to know
