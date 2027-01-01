@@ -74,7 +74,7 @@ Underpass turns it around: **you choose what it covers.** Switch on Discord and 
 | Forged DNS answers | Corrected automatically with encrypted DNS | Needs a DNS option or separate DNS settings |
 | App opened too early and stuck | Restarted, or a **Restart** button | Restart it yourself |
 | Turning it off for one app | One click | Not possible per app |
-| Windows versions | 10 and 11 (64-bit) | 7 to 11 |
+| Windows versions | 10 and 11 (64-bit); [7 and 8.1 may work](#windows-7-and-81) | 7 to 11 |
 | License | Free to use, code open to read | Open source |
 
 Underpass was written from scratch in C# and contains no GoodbyeDPI or zapret code. Do not run them at the same time: they share the same driver and can get in each other's way.
@@ -91,7 +91,13 @@ If your app is not in the list, use **Choose app** at the bottom and pick its sh
 
 **If something was already open:** an app that was opened before Underpass can be stuck on the block. Underpass restarts it, or shows a **Restart** button if the app may be in the middle of something. Close and reopen browsers, Microsoft Store apps, apps running as administrator and games started by a launcher such as Steam or Epic yourself. If a blocked site fails the first time in a browser, refresh the page. Turn off the browser's own VPN.
 
-**Requirements:** 64-bit Windows 10 or 11. Versions of Windows 10 older than 1903 need [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48). Windows 7 and 8.1 are not supported for now.
+**Requirements:** 64-bit Windows 10 or 11. Versions of Windows 10 older than 1903 need [.NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48).
+
+### Windows 7 and 8.1
+
+Underpass may work on 64-bit Windows 7 and 8.1, but there is no guarantee. The program is written with them in mind; we haven't tried it on a real PC yet, and the makers of the network driver list only Windows 10, 11 and Server.
+
+Want to help? Install every Windows update and .NET Framework 4.8, try it and [tell us how it went](../../issues/new/choose), even if it just worked. If it didn't, add the [log file and a screenshot](#something-not-working). Every log shows us where it stops, and we fix what we can in the next version.
 
 ## How it works
 
@@ -155,7 +161,7 @@ You don't need to. If a VPN is on, turn it off first, including the one built in
 <details>
 <summary><b>Is there a version for phones, Mac or Linux?</b></summary>
 
-No, only 64-bit Windows 10 and 11.
+No, only 64-bit Windows. Windows 10 and 11 are supported; [7 and 8.1 may work](#windows-7-and-81).
 
 </details>
 <details>
@@ -199,7 +205,7 @@ Donations go into keeping Underpass working when blocks change, making it better
 
 ### Sponsors
 
-Do you have a company, a channel or a community and want to sponsor Underpass? [Send a sponsorship request](../../issues/new?template=sponsor.yml) and say how we can reach you. The program itself stays free of ads.
+Do you have a company, a channel or a community and want to sponsor Underpass? Write a private message on [Kreosus](https://kreosus.com/yatkoraca), or [open a sponsorship request](../../issues/new?template=sponsor.yml) here if you don't mind that it is public. The program itself stays free of ads.
 
 ## Build it yourself
 
