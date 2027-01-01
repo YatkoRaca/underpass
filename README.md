@@ -11,7 +11,7 @@ Your games, your browser and everything else you don't select keep their normal 
 <a href="https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b"><img src="docs/button-virustotal.svg" height="48" alt="VirusTotal report"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support.svg" height="48" alt="Support on Kreosus"></a>
 
-Free, for 64-bit Windows 10 and 11. No installer, no account, no ads.
+Completely free. No installer, no account, no ads. For Windows only, for now.
 
 <img src="docs/underpass.gif" width="540" alt="Underpass at work: apps walk through a gate into the protected side">
 
@@ -161,7 +161,7 @@ You don't need to. If a VPN is on, turn it off first, including the one built in
 <details>
 <summary><b>Is there a version for phones, Mac or Linux?</b></summary>
 
-No, only 64-bit Windows. Windows 10 and 11 are supported; [7 and 8.1 may work](#windows-7-and-81).
+Not for now. Underpass uses a network driver and a window made for Windows, so a Mac or Linux version would be a separate program. On Windows, 10 and 11 are supported and [7 and 8.1 may work](#windows-7-and-81).
 
 </details>
 <details>
