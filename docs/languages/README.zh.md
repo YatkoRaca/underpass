@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="Underpass">
+<img src="../logo.png" width="88" alt="Underpass">
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
-<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
-<img src="docs/lang-zh-on.svg" height="32" alt="中文">
-<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
+<a href="../../README.md"><img src="../lang-en.svg" height="32" alt="English"></a>
+<a href="README.tr.md"><img src="../lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="README.ru.md"><img src="../lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="../lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="../lang-fa.svg" height="32" alt="فارسی"></a>
+<img src="../lang-zh-on.svg" height="32" alt="中文">
+<a href="README.vi.md"><img src="../lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="../lang-es.svg" height="32" alt="Español"></a>
 
 ### 无需 VPN，仅为您选择的应用恢复访问。
 
-<a href="../../releases/latest"><img src="docs/button-download-zh.svg" height="48" alt="下载 Windows 版"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-zh.svg" height="48" alt="VirusTotal 报告"></a>
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-zh.svg" height="48" alt="在 Kreosus 上支持"></a>
+<a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-zh.svg" height="48" alt="下载 Windows 版"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-zh.svg" height="48" alt="VirusTotal 报告"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-zh.svg" height="48" alt="在 Kreosus 上支持"></a>
 
 完全免费。无需安装，无需账号，没有广告。目前仅支持 Windows。
 
@@ -37,8 +37,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-zh.svg">
-  <img src="docs/compare-light-zh.svg" width="640" alt="使用 VPN 时，Discord、浏览器和游戏都要经过 VPN 服务器。使用 Underpass 时，只有 Discord 通过这道门，浏览器和游戏直接连接互联网。">
+  <source media="(prefers-color-scheme: dark)" srcset="../compare-dark-zh.svg">
+  <img src="../compare-light-zh.svg" width="640" alt="使用 VPN 时，Discord、浏览器和游戏都要经过 VPN 服务器。使用 Underpass 时，只有 Discord 通过这道门，浏览器和游戏直接连接互联网。">
 </picture>
 
 </div>
@@ -46,12 +46,12 @@
 当 **Discord 和 Roblox 等应用被网络运营商屏蔽**时，Underpass 可恢复访问，并且仅对您选择的应用生效。启用 Discord 后，只有 Discord 的连接会发生变化。游戏、浏览器和下载照常连接，延迟不变。
 
 <div align="center">
-<img src="docs/underpass-zh.gif" width="540" alt="Underpass 运行中：应用穿过一道门，走到受保护的一侧">
+<img src="../underpass-zh.gif" width="540" alt="Underpass 运行中：应用穿过一道门，走到受保护的一侧">
 </div>
 
 | 🎯 按应用控制 | ⚡ 延迟不变 | 🪶 轻量 |
 |:--|:--|:--|
-| 每个应用都有自己的开关。Discord 和 Roblox 已经内置，其他应用和游戏会自动检测。 | 没有中间服务器。在[实测](docs/DETAILS.md#how-it-works)中，关闭和启用 Underpass 时的延迟均为 68 毫秒。 | 后台占用内存低于 50 MB。在单个文件夹中运行，无需安装。 |
+| 每个应用都有自己的开关。Discord 和 Roblox 已经内置，其他应用和游戏会自动检测。 | 没有中间服务器。在[实测](../DETAILS.md#how-it-works)中，关闭和启用 Underpass 时的延迟均为 68 毫秒。 | 后台占用内存低于 50 MB。在单个文件夹中运行，无需安装。 |
 | 🔒 **保护隐私** | 🌍 **十二种语言** | 💚 **免费** |
 | 您访问的网站不会被保存，也不会发送到任何地方。 | 以 Windows 的语言启动，支持中文，提供浅色和深色外观。 | 没有广告，无需账号，不限时间和速度。 |
 
@@ -70,7 +70,7 @@
 - **Underpass** 适用于需要访问被屏蔽的应用，同时保持游戏、浏览器和下载速度的情况。
 - **VPN** 适用于需要隐藏 IP 地址或在公共 Wi-Fi 上保护隐私的情况。
 
-[完整对比（英文）](docs/DETAILS.md#vpn-or-underpass)
+[完整对比（英文）](../DETAILS.md#vpn-or-underpass)
 
 ## 存在屏蔽的国家
 
@@ -82,11 +82,11 @@
 此列表于 2027 年 1 月 1 日根据 [OONI](https://explorer.ooni.org/) 的测量数据和新闻整理，随时可能变化。
 
 > [!IMPORTANT]
-> 截至目前，Underpass 仅在土耳其的一条家庭网络上进行过测试，尚未在中国测试。中国的屏蔽方式更为严格，本程序很可能不足以应对。使用结果可通过[反馈表单](../../issues/new/choose)提交。
+> 截至目前，Underpass 仅在土耳其的一条家庭网络上进行过测试，尚未在中国测试。中国的屏蔽方式更为严格，本程序很可能不足以应对。使用结果可通过[反馈表单](https://github.com/YatkoRaca/UnderPass/issues/new/choose)提交。
 
 ## 开始使用
 
-1. [下载 zip 文件](../../releases/latest)，右键点击该文件，选择**全部解压缩**。
+1. [下载 zip 文件](https://github.com/YatkoRaca/UnderPass/releases/latest)，右键点击该文件，选择**全部解压缩**。
 2. 打开 `Underpass.exe`，并同意管理员权限提示。网络驱动需要此权限。
 3. 启用所需的应用，然后启用窗口顶部的主开关。
 
@@ -119,7 +119,7 @@
 ## 安全性
 
 - **源代码可供审查。** 任何人都可以在本页面阅读和检查。
-- **VirusTotal，1.0 版：** 对于 zip 文件，[67 个扫描引擎中有 64 个](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f)没有发现问题；对于 exe 文件，[69 个中有 67 个](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea)没有发现问题；Microsoft 在两个文件中都没有发现问题。zip 的三个警告中有两个（Kaspersky 和 Elastic）指向 WinDivert，也就是 GoodbyeDPI 同样使用的网络驱动。Kaspersky 将该驱动标记为 "not-a-virus"（不是病毒）。[exe 文件警告的详细说明（英文）](docs/DETAILS.md#is-it-safe)
+- **VirusTotal，1.0 版：** 对于 zip 文件，[67 个扫描引擎中有 64 个](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f)没有发现问题；对于 exe 文件，[69 个中有 67 个](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea)没有发现问题；Microsoft 在两个文件中都没有发现问题。zip 的三个警告中有两个（Kaspersky 和 Elastic）指向 WinDivert，也就是 GoodbyeDPI 同样使用的网络驱动。Kaspersky 将该驱动标记为 "not-a-virus"（不是病毒）。[exe 文件警告的详细说明（英文）](../DETAILS.md#is-it-safe)
 - **Windows 可能会提示**发布者未知，因为本程序没有付费签名证书。请仅从本页面下载。
 
 > [!WARNING]
@@ -176,9 +176,9 @@
 
 1. 打开**设置**，启用**记录日志**。
 2. 重现问题，然后点击**显示文件**。
-3. 通过[反馈表单](../../issues/new/choose)提交日志文件和屏幕截图。
+3. 通过[反馈表单](https://github.com/YatkoRaca/UnderPass/issues/new/choose)提交日志文件和屏幕截图。
 
-表单为英文，但可以用中文填写。日志不包含您访问过的网站。建议、新的免费应用需求以及翻译错误也可通过同一[表单](../../issues/new/choose)提交。
+表单为英文，但可以用中文填写。日志不包含您访问过的网站。建议、新的免费应用需求以及翻译错误也可通过同一[表单](https://github.com/YatkoRaca/UnderPass/issues/new/choose)提交。
 
 ## 支持项目
 
@@ -186,16 +186,16 @@ Underpass 由独立开发者开发，并将保持免费。您可以通过 Kreosu
 
 <div align="center">
 
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-zh.svg" height="48" alt="在 Kreosus 上支持"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-zh.svg" height="48" alt="在 Kreosus 上支持"></a>
 
 [$1](https://kreosus.com/yatkoraca?tier=1&monthly=0) &nbsp;|&nbsp; [$5](https://kreosus.com/yatkoraca?tier=5&monthly=0) &nbsp;|&nbsp; [$10](https://kreosus.com/yatkoraca?tier=10&monthly=0) &nbsp;|&nbsp; [$20](https://kreosus.com/yatkoraca?tier=20&monthly=0) &nbsp;|&nbsp; [$50](https://kreosus.com/yatkoraca?tier=50&monthly=0) &nbsp;|&nbsp; [$100](https://kreosus.com/yatkoraca?tier=100&monthly=0) &nbsp;|&nbsp; [$500](https://kreosus.com/yatkoraca?tier=500&monthly=0)
 
 </div>
 
-**赞助：** 请在 [Kreosus](https://kreosus.com/yatkoraca) 上发送私信，或公开提交[赞助申请](../../issues/new?template=sponsor.yml)。
+**赞助：** 请在 [Kreosus](https://kreosus.com/yatkoraca) 上发送私信，或公开提交[赞助申请](https://github.com/YatkoRaca/UnderPass/issues/new?template=sponsor.yml)。
 
 ## 许可
 
-版权所有 © 2026 [YatkoRaca](https://github.com/YatkoRaca)。允许免费使用本程序，并允许在不修改的情况下分享。禁止出售、发布修改版本或将其冒充为他人作品。以 [LICENSE](LICENSE) 文件为准。Underpass 与 Discord、Roblox 和 Microsoft 没有关联。
+版权所有 © 2026 [YatkoRaca](https://github.com/YatkoRaca)。允许免费使用本程序，并允许在不修改的情况下分享。禁止出售、发布修改版本或将其冒充为他人作品。以 [LICENSE](../../LICENSE) 文件为准。Underpass 与 Discord、Roblox 和 Microsoft 没有关联。
 
-[全部详细信息：测试、设置、删除和更多问题（英文）](docs/DETAILS.md)
+[全部详细信息：测试、设置、删除和更多问题（英文）](../DETAILS.md)

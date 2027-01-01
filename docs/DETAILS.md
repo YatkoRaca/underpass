@@ -146,10 +146,10 @@ The log is off by default, stays on your PC and is never sent by itself. It is a
 Visual Studio is not required; the compiler included with Windows is sufficient:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File derle.ps1
+powershell -ExecutionPolicy Bypass -File src\derle.ps1
 ```
 
-The result goes to `cikti\`. For the tests run `derle.ps1 -Ne test -Cikti cikti\test`, then `BirimTest.exe`, `KapsamaTest.exe`, `EkranTest.exe <picture folder>`, and the last one again with `dil`, `takili`, `yok`, `teshis` or `ayar` at the end. `CanliTest.exe` uses the real driver and needs administrator rights.
+The result goes to `cikti\`. For the tests run `src\derle.ps1 -Ne test -Cikti cikti\test`, then `BirimTest.exe`, `KapsamaTest.exe`, `EkranTest.exe <picture folder>`, and the last one again with `dil`, `takili`, `yok`, `teshis` or `ayar` at the end. `CanliTest.exe` uses the real driver and needs administrator rights.
 
 </details>
 

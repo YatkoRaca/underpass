@@ -2,24 +2,24 @@
 
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="Underpass">
+<img src="../logo.png" width="88" alt="Underpass">
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
-<img src="docs/lang-fa-on.svg" height="32" alt="فارسی">
-<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
-<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
+<a href="../../README.md"><img src="../lang-en.svg" height="32" alt="English"></a>
+<a href="README.tr.md"><img src="../lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="README.ru.md"><img src="../lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="../lang-ar.svg" height="32" alt="العربية"></a>
+<img src="../lang-fa-on.svg" height="32" alt="فارسی">
+<a href="README.zh.md"><img src="../lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="../lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="../lang-es.svg" height="32" alt="Español"></a>
 
 ### دسترسی به برنامه‌های مسدودشده بدون VPN، فقط برای برنامه‌هایی که انتخاب می‌کنید.
 
-<a href="../../releases/latest"><img src="docs/button-download-fa.svg" height="48" alt="دانلود برای Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-fa.svg" height="48" alt="گزارش VirusTotal"></a>
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-fa.svg" height="48" alt="حمایت در Kreosus"></a>
+<a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-fa.svg" height="48" alt="دانلود برای Windows"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-fa.svg" height="48" alt="گزارش VirusTotal"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-fa.svg" height="48" alt="حمایت در Kreosus"></a>
 
 کاملاً رایگان، بدون نصب، حساب کاربری و تبلیغات. در حال حاضر فقط برای Windows ارائه می‌شود.
 
@@ -38,8 +38,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-fa.svg">
-  <img src="docs/compare-light-fa.svg" width="640" alt="با VPN، دیسکورد و مرورگر و بازی همگی از سرور VPN می‌گذرند. با Underpass فقط دیسکورد از دروازه می‌گذرد و مرورگر و بازی مستقیم به اینترنت وصل می‌شوند.">
+  <source media="(prefers-color-scheme: dark)" srcset="../compare-dark-fa.svg">
+  <img src="../compare-light-fa.svg" width="640" alt="با VPN، دیسکورد و مرورگر و بازی همگی از سرور VPN می‌گذرند. با Underpass فقط دیسکورد از دروازه می‌گذرد و مرورگر و بازی مستقیم به اینترنت وصل می‌شوند.">
 </picture>
 
 </div>
@@ -47,12 +47,12 @@
 برنامهٔ Underpass دسترسی به برنامه‌هایی مانند **Discord و Roblox را در صورت مسدود بودن** از سوی ارائه‌دهندهٔ اینترنت، فقط برای برنامه‌هایی که انتخاب می‌کنید فراهم می‌کند. با فعال کردن Discord فقط اتصال Discord تغییر می‌کند. بازی‌ها، مرورگر و دانلودها مانند قبل و با همان پینگ متصل می‌شوند.
 
 <div align="center">
-<img src="docs/underpass-fa.gif" width="540" alt="برنامهٔ Underpass در حال کار: برنامه‌ها از دروازه‌ای به سمت محافظت‌شده می‌روند">
+<img src="../underpass-fa.gif" width="540" alt="برنامهٔ Underpass در حال کار: برنامه‌ها از دروازه‌ای به سمت محافظت‌شده می‌روند">
 </div>
 
 | 🎯 فقط انتخاب شما | ⚡ همان پینگ | 🪶 سبک |
 |:--|:--|:--|
-| هر برنامه کلید جداگانه‌ای دارد. Discord و Roblox از پیش در فهرست قرار دارند و سایر برنامه‌ها و بازی‌ها به‌طور خودکار شناسایی می‌شوند. | سرور واسطه وجود ندارد. در [آزمایش انجام‌شده](docs/DETAILS.md#how-it-works) پینگ در هر دو حالت خاموش و روشن ۶۸ میلی‌ثانیه بوده است. | در پس‌زمینه کمتر از ۵۰ مگابایت حافظه مصرف می‌کند. از یک پوشه اجرا می‌شود و نیازی به نصب ندارد. |
+| هر برنامه کلید جداگانه‌ای دارد. Discord و Roblox از پیش در فهرست قرار دارند و سایر برنامه‌ها و بازی‌ها به‌طور خودکار شناسایی می‌شوند. | سرور واسطه وجود ندارد. در [آزمایش انجام‌شده](../DETAILS.md#how-it-works) پینگ در هر دو حالت خاموش و روشن ۶۸ میلی‌ثانیه بوده است. | در پس‌زمینه کمتر از ۵۰ مگابایت حافظه مصرف می‌کند. از یک پوشه اجرا می‌شود و نیازی به نصب ندارد. |
 | 🔒 **خصوصی** | 🌍 **دوازده زبان** | 💚 **رایگان** |
 | سایت‌های بازدیدشده ذخیره یا به جایی ارسال نمی‌شوند. | به زبان Windows اجرا می‌شود و از فارسی نیز پشتیبانی می‌کند. ظاهر روشن و تیره در دسترس است. | بدون تبلیغات، بدون حساب، بدون محدودیت زمان یا سرعت. |
 
@@ -71,7 +71,7 @@
 - &rlm;**Underpass** برای مواردی مناسب است که دسترسی به یک برنامهٔ مسدودشده همراه با حفظ سرعت بازی‌ها، مرورگر و دانلودها لازم باشد.
 - &rlm;**VPN** برای مواردی مناسب است که پنهان کردن نشانی IP یا حفظ حریم خصوصی در Wi-Fi عمومی لازم باشد.
 
-[مقایسهٔ کامل (به انگلیسی)](docs/DETAILS.md#vpn-or-underpass)
+[مقایسهٔ کامل (به انگلیسی)](../DETAILS.md#vpn-or-underpass)
 
 ## کشورهای دارای مسدودی
 
@@ -82,11 +82,11 @@
 
 این فهرست در ۱ ژانویهٔ ۲۰۲۷ بر پایهٔ اندازه‌گیری‌های [OONI](https://explorer.ooni.org/) و گزارش‌های خبری تهیه شده است و ممکن است تغییر کند.
 
-> ❗ **مهم:** برنامهٔ Underpass تاکنون فقط در ترکیه و روی یک اتصال خانگی آزمایش شده و در ایران آزمایش نشده است. مسدودسازی در ایران پیچیده‌تر است و ممکن است این برنامه کافی نباشد. نتایج استفاده را می‌توانید از طریق [فرم بازخورد](../../issues/new/choose) ارسال کنید.
+> ❗ **مهم:** برنامهٔ Underpass تاکنون فقط در ترکیه و روی یک اتصال خانگی آزمایش شده و در ایران آزمایش نشده است. مسدودسازی در ایران پیچیده‌تر است و ممکن است این برنامه کافی نباشد. نتایج استفاده را می‌توانید از طریق [فرم بازخورد](https://github.com/YatkoRaca/UnderPass/issues/new/choose) ارسال کنید.
 
 ## شروع کار
 
-1. [فایل zip را دانلود کنید](../../releases/latest)، روی آن راست‌کلیک و گزینهٔ **Extract All** را انتخاب کنید.
+1. [فایل zip را دانلود کنید](https://github.com/YatkoRaca/UnderPass/releases/latest)، روی آن راست‌کلیک و گزینهٔ **Extract All** را انتخاب کنید.
 2. فایل `Underpass.exe` را باز کنید و درخواست مجوز مدیر سیستم را تأیید کنید. درایور شبکه به این مجوز نیاز دارد.
 3. برنامه‌های موردنظر و سپس کلید اصلی بالای پنجره را فعال کنید.
 
@@ -118,7 +118,7 @@
 ## امنیت
 
 - **کد منبع برای بررسی در دسترس است.** همه می‌توانند آن را در این صفحه بخوانند و بررسی کنند.
-- **VirusTotal، نسخهٔ 1.0:** در فایل zip تعداد [۶۴ از ۶۷](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) اسکنر و در فایل exe تعداد [۶۷ از ۶۹](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) اسکنر تهدیدی شناسایی نکردند. Microsoft در هیچ‌یک از دو فایل تهدیدی شناسایی نکرد. دو مورد از سه هشدار فایل zip (از Kaspersky و Elastic) به WinDivert اشاره دارند، همان درایور شبکه‌ای که GoodbyeDPI هم استفاده می‌کند. شرکت Kaspersky این درایور را با برچسب "not-a-virus" یعنی «ویروس نیست» مشخص کرده است. [جزئیات هشدارهای فایل exe (به انگلیسی)](docs/DETAILS.md#is-it-safe)
+- **VirusTotal، نسخهٔ 1.0:** در فایل zip تعداد [۶۴ از ۶۷](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) اسکنر و در فایل exe تعداد [۶۷ از ۶۹](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) اسکنر تهدیدی شناسایی نکردند. Microsoft در هیچ‌یک از دو فایل تهدیدی شناسایی نکرد. دو مورد از سه هشدار فایل zip (از Kaspersky و Elastic) به WinDivert اشاره دارند، همان درایور شبکه‌ای که GoodbyeDPI هم استفاده می‌کند. شرکت Kaspersky این درایور را با برچسب "not-a-virus" یعنی «ویروس نیست» مشخص کرده است. [جزئیات هشدارهای فایل exe (به انگلیسی)](../DETAILS.md#is-it-safe)
 - **ممکن است Windows هشدار «ناشر ناشناس» نمایش دهد،** زیرا برنامه گواهی امضای پولی ندارد. برنامه را فقط از همین صفحه دانلود کنید.
 
 > ⚠️ **هشدار:** برخی بازی‌های دارای سیستم ضدتقلب ممکن است با درایور شبکه سازگار نباشند. پیش از اجرای چنین بازی‌هایی روی نماد کنار ساعت راست‌کلیک و **خروج** را انتخاب کنید. عدم اعمال محدودیت بر حساب بازی قابل تضمین نیست.
@@ -168,9 +168,9 @@
 
 1. بخش **تنظیمات** را باز و **ثبت گزارش** را فعال کنید.
 2. مشکل را دوباره ایجاد کنید و روی **نمایش فایل** کلیک کنید.
-3. فایل گزارش را همراه با تصویر صفحه از طریق [فرم گزارش](../../issues/new/choose) ارسال کنید.
+3. فایل گزارش را همراه با تصویر صفحه از طریق [فرم گزارش](https://github.com/YatkoRaca/UnderPass/issues/new/choose) ارسال کنید.
 
-فرم به زبان انگلیسی است، اما می‌توان آن را به فارسی پر کرد. سایت‌های بازدیدشده در گزارش ثبت نمی‌شوند. پیشنهادها، درخواست برنامه‌های رایگان جدید و خطاهای ترجمه را نیز می‌توان از طریق همین [فرم](../../issues/new/choose) ارسال کرد.
+فرم به زبان انگلیسی است، اما می‌توان آن را به فارسی پر کرد. سایت‌های بازدیدشده در گزارش ثبت نمی‌شوند. پیشنهادها، درخواست برنامه‌های رایگان جدید و خطاهای ترجمه را نیز می‌توان از طریق همین [فرم](https://github.com/YatkoRaca/UnderPass/issues/new/choose) ارسال کرد.
 
 ## حمایت از پروژه
 
@@ -178,18 +178,18 @@
 
 <div align="center">
 
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-fa.svg" height="48" alt="حمایت در Kreosus"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-fa.svg" height="48" alt="حمایت در Kreosus"></a>
 
 [$1](https://kreosus.com/yatkoraca?tier=1&monthly=0) &nbsp;|&nbsp; [$5](https://kreosus.com/yatkoraca?tier=5&monthly=0) &nbsp;|&nbsp; [$10](https://kreosus.com/yatkoraca?tier=10&monthly=0) &nbsp;|&nbsp; [$20](https://kreosus.com/yatkoraca?tier=20&monthly=0) &nbsp;|&nbsp; [$50](https://kreosus.com/yatkoraca?tier=50&monthly=0) &nbsp;|&nbsp; [$100](https://kreosus.com/yatkoraca?tier=100&monthly=0) &nbsp;|&nbsp; [$500](https://kreosus.com/yatkoraca?tier=500&monthly=0)
 
 </div>
 
-**حمایت مالی:** لطفاً در [Kreosus](https://kreosus.com/yatkoraca) پیام خصوصی ارسال کنید یا یک [درخواست حمایت](../../issues/new?template=sponsor.yml) عمومی ثبت کنید.
+**حمایت مالی:** لطفاً در [Kreosus](https://kreosus.com/yatkoraca) پیام خصوصی ارسال کنید یا یک [درخواست حمایت](https://github.com/YatkoRaca/UnderPass/issues/new?template=sponsor.yml) عمومی ثبت کنید.
 
 ## مجوز
 
-حق نشر © 2026 [YatkoRaca](https://github.com/YatkoRaca). استفادهٔ رایگان و هم‌رسانی بدون تغییر مجاز است. فروش، انتشار نسخه‌های تغییریافته یا معرفی آن به‌عنوان اثر شخص دیگر ممنوع است. متن معتبر فایل [LICENSE](LICENSE) است. Underpass هیچ ارتباطی با Discord، Roblox یا Microsoft ندارد.
+حق نشر © 2026 [YatkoRaca](https://github.com/YatkoRaca). استفادهٔ رایگان و هم‌رسانی بدون تغییر مجاز است. فروش، انتشار نسخه‌های تغییریافته یا معرفی آن به‌عنوان اثر شخص دیگر ممنوع است. متن معتبر فایل [LICENSE](../../LICENSE) است. Underpass هیچ ارتباطی با Discord، Roblox یا Microsoft ندارد.
 
-[همهٔ جزئیات: آزمایش‌ها، تنظیمات، حذف و پرسش‌های بیشتر (به انگلیسی)](docs/DETAILS.md)
+[همهٔ جزئیات: آزمایش‌ها، تنظیمات، حذف و پرسش‌های بیشتر (به انگلیسی)](../DETAILS.md)
 
 </div>

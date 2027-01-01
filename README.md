@@ -5,13 +5,13 @@
 # Underpass
 
 <img src="docs/lang-en-on.svg" height="32" alt="English">
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
-<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
-<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
-<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
+<a href="docs/languages/README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="docs/languages/README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
+<a href="docs/languages/README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
+<a href="docs/languages/README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="docs/languages/README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
+<a href="docs/languages/README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="docs/languages/README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
 
 ### Access blocked apps without a VPN, only for the apps you select.
 

@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="Underpass">
+<img src="../logo.png" width="88" alt="Underpass">
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
-<img src="docs/lang-tr-on.svg" height="32" alt="Türkçe">
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
-<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
-<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
-<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
+<a href="../../README.md"><img src="../lang-en.svg" height="32" alt="English"></a>
+<img src="../lang-tr-on.svg" height="32" alt="Türkçe">
+<a href="README.ru.md"><img src="../lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="../lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="../lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="../lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="../lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="../lang-es.svg" height="32" alt="Español"></a>
 
 ### Engellenen uygulamalara VPN kullanmadan erişim, yalnızca seçtiğiniz uygulamalar için.
 
-<a href="../../releases/latest"><img src="docs/button-download-tr.svg" height="48" alt="Windows için indir"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
+<a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-tr.svg" height="48" alt="Windows için indir"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
 
 Tamamen ücretsizdir. Kurulum ve hesap gerektirmez, reklam içermez. Şu anda yalnızca Windows için sunulmaktadır.
 
@@ -37,8 +37,8 @@ Tamamen ücretsizdir. Kurulum ve hesap gerektirmez, reklam içermez. Şu anda ya
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-tr.svg">
-  <img src="docs/compare-light-tr.svg" width="640" alt="VPN kullanıldığında Discord, tarayıcı ve oyun trafiğinin tamamı VPN sunucusundan geçer. Underpass kullanıldığında yalnızca Discord kapıdan geçer; tarayıcı ve oyun doğrudan internete bağlanır.">
+  <source media="(prefers-color-scheme: dark)" srcset="../compare-dark-tr.svg">
+  <img src="../compare-light-tr.svg" width="640" alt="VPN kullanıldığında Discord, tarayıcı ve oyun trafiğinin tamamı VPN sunucusundan geçer. Underpass kullanıldığında yalnızca Discord kapıdan geçer; tarayıcı ve oyun doğrudan internete bağlanır.">
 </picture>
 
 </div>
@@ -46,12 +46,12 @@ Tamamen ücretsizdir. Kurulum ve hesap gerektirmez, reklam içermez. Şu anda ya
 Underpass, internet servis sağlayıcısı tarafından engellenen **Discord ve Roblox** gibi uygulamalara erişim sağlar. Engel yalnızca seçtiğiniz uygulamalar için aşılır. Discord etkinleştirildiğinde yalnızca Discord'un bağlantısı değişir. Oyunlar, tarayıcı ve indirmeler önceki gibi, aynı ping değeriyle bağlanmaya devam eder.
 
 <div align="center">
-<img src="docs/underpass-tr.gif" width="540" alt="Underpass çalışırken: uygulamalar kapıdan geçerek korunan tarafa ilerliyor">
+<img src="../underpass-tr.gif" width="540" alt="Underpass çalışırken: uygulamalar kapıdan geçerek korunan tarafa ilerliyor">
 </div>
 
 | 🎯 Uygulama bazlı | ⚡ Aynı ping | 🪶 Hafif |
 |:--|:--|:--|
-| Her uygulamanın ayrı bir anahtarı vardır. Discord ve Roblox hazır olarak sunulur, diğer uygulama ve oyunlar otomatik olarak bulunur. | Arada sunucu bulunmaz. [Yapılan ölçümde](docs/DETAILS.md#how-it-works) ping değeri Underpass kapalıyken de açıkken de 68 ms olmuştur. | Arka planda 50 MB'ın altında bellek kullanır. Tek klasörden çalışır, kurulum gerektirmez. |
+| Her uygulamanın ayrı bir anahtarı vardır. Discord ve Roblox hazır olarak sunulur, diğer uygulama ve oyunlar otomatik olarak bulunur. | Arada sunucu bulunmaz. [Yapılan ölçümde](../DETAILS.md#how-it-works) ping değeri Underpass kapalıyken de açıkken de 68 ms olmuştur. | Arka planda 50 MB'ın altında bellek kullanır. Tek klasörden çalışır, kurulum gerektirmez. |
 | 🔒 **Gizlilik** | 🌍 **On iki dil** | 💚 **Ücretsiz** |
 | Ziyaret edilen siteler kaydedilmez ve hiçbir yere gönderilmez. | Windows'un dilinde açılır; aydınlık ve karanlık görünüm seçenekleri sunar. | Reklam, hesap zorunluluğu, süre veya hız sınırı yoktur. |
 
@@ -70,7 +70,7 @@ Underpass, internet servis sağlayıcısı tarafından engellenen **Discord ve R
 - **Underpass**, engellenen bir uygulamaya erişirken oyun, tarayıcı ve indirme hızının korunması istenen durumlar için uygundur.
 - **VPN**, IP adresinin gizlenmesi veya ortak bir Wi-Fi ağında gizlilik gereken durumlar için uygundur.
 
-[Ayrıntılı karşılaştırma (İngilizce)](docs/DETAILS.md#vpn-or-underpass)
+[Ayrıntılı karşılaştırma (İngilizce)](../DETAILS.md#vpn-or-underpass)
 
 ## Engellemenin bulunduğu ülkeler
 
@@ -79,11 +79,11 @@ Underpass, internet servis sağlayıcısı tarafından engellenen **Discord ve R
 | **Discord** | Türkiye, Rusya, İran, Çin, Kamboçya, Tanzanya |
 | **Roblox** | Türkiye, Mısır, Irak, Umman, Katar, Filistin |
 
-Türkiye'de Roblox Ağustos 2024'ten, Discord ise Ekim 2024'ten bu yana erişime kapalıdır. Liste, 1 Ocak 2027 tarihinde [OONI](https://explorer.ooni.org/) ölçümleri ve haber kaynakları esas alınarak hazırlanmıştır ve değişebilir. Underpass bugüne kadar yalnızca Türkiye'de, tek bir ev internet bağlantısında test edilmiştir. Farklı bir servis sağlayıcıda veya ülkede çalışmayabilir; İran ve Çin'deki engellemelerin aşılması daha zordur. Kullanım sonuçlarınızı [geri bildirim formu](../../issues/new/choose) üzerinden iletebilirsiniz.
+Türkiye'de Roblox Ağustos 2024'ten, Discord ise Ekim 2024'ten bu yana erişime kapalıdır. Liste, 1 Ocak 2027 tarihinde [OONI](https://explorer.ooni.org/) ölçümleri ve haber kaynakları esas alınarak hazırlanmıştır ve değişebilir. Underpass bugüne kadar yalnızca Türkiye'de, tek bir ev internet bağlantısında test edilmiştir. Farklı bir servis sağlayıcıda veya ülkede çalışmayabilir; İran ve Çin'deki engellemelerin aşılması daha zordur. Kullanım sonuçlarınızı [geri bildirim formu](https://github.com/YatkoRaca/UnderPass/issues/new/choose) üzerinden iletebilirsiniz.
 
 ## Kullanım
 
-1. [Zip dosyasını indiriniz](../../releases/latest), dosyaya sağ tıklayarak **Tümünü ayıkla** seçeneğini seçiniz.
+1. [Zip dosyasını indiriniz](https://github.com/YatkoRaca/UnderPass/releases/latest), dosyaya sağ tıklayarak **Tümünü ayıkla** seçeneğini seçiniz.
 2. `Underpass.exe` dosyasını açınız ve yönetici izni penceresinde **Evet** butonuna tıklayınız. Ağ sürücüsünün çalışması için bu izin gereklidir.
 3. Kullanmak istediğiniz uygulamaları, ardından pencerenin üst kısmındaki ana anahtarı etkinleştiriniz.
 
@@ -116,7 +116,7 @@ Engelleme yöntemi servis sağlayıcıya göre değişebilir. Programın çalı�
 ## Güvenlik
 
 - **Kaynak kodu incelemeye açıktır.** Kodlar bu sayfada herkes tarafından okunabilir ve denetlenebilir.
-- **VirusTotal, 1.0 sürümü:** Zip dosyasında 67 tarayıcının [64'ü](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f), exe dosyasında 69 tarayıcının [67'si](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) herhangi bir tehdit bulmamıştır. Microsoft her iki dosyada da tehdit bulmamıştır. Zip dosyasındaki üç uyarının ikisi (Kaspersky, Elastic), GoodbyeDPI tarafından da kullanılan WinDivert ağ sürücüsüne işaret etmektedir. Kaspersky bu sürücüyü "not-a-virus" (virüs değil) olarak etiketlemektedir. [Exe dosyasına ilişkin uyarıların ayrıntıları (İngilizce)](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, 1.0 sürümü:** Zip dosyasında 67 tarayıcının [64'ü](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f), exe dosyasında 69 tarayıcının [67'si](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) herhangi bir tehdit bulmamıştır. Microsoft her iki dosyada da tehdit bulmamıştır. Zip dosyasındaki üç uyarının ikisi (Kaspersky, Elastic), GoodbyeDPI tarafından da kullanılan WinDivert ağ sürücüsüne işaret etmektedir. Kaspersky bu sürücüyü "not-a-virus" (virüs değil) olarak etiketlemektedir. [Exe dosyasına ilişkin uyarıların ayrıntıları (İngilizce)](../DETAILS.md#is-it-safe)
 - **Windows "bilinmeyen yayımcı" uyarısı gösterebilir.** Bunun nedeni, programın ücretli bir imza sertifikasının bulunmamasıdır. Programı yalnızca bu sayfadan indiriniz.
 
 > [!WARNING]
@@ -185,9 +185,9 @@ Bu sayfanın bağlantısının paylaşılması önerilir. Böylece her zaman gü
 
 1. **Ayarlar** bölümünden **Günlük tut** seçeneğini etkinleştiriniz.
 2. Sorunu yeniden oluşturunuz ve **Dosyayı göster** butonuna tıklayınız.
-3. Günlük dosyasını bir ekran görüntüsüyle birlikte [bildirim formu](../../issues/new/choose) üzerinden iletiniz.
+3. Günlük dosyasını bir ekran görüntüsüyle birlikte [bildirim formu](https://github.com/YatkoRaca/UnderPass/issues/new/choose) üzerinden iletiniz.
 
-Form İngilizcedir, ancak Türkçe doldurulabilir. Günlük dosyası ziyaret edilen siteleri içermez. Öneriler ve yeni ücretsiz uygulama talepleri de aynı [form](../../issues/new/choose) üzerinden iletilebilir.
+Form İngilizcedir, ancak Türkçe doldurulabilir. Günlük dosyası ziyaret edilen siteleri içermez. Öneriler ve yeni ücretsiz uygulama talepleri de aynı [form](https://github.com/YatkoRaca/UnderPass/issues/new/choose) üzerinden iletilebilir.
 
 ## Destek
 
@@ -195,16 +195,16 @@ Underpass bağımsız olarak geliştirilmektedir ve ücretsiz kalacaktır. Proje
 
 <div align="center">
 
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
 
 [$1](https://kreosus.com/yatkoraca?tier=1&monthly=0) &nbsp;|&nbsp; [$5](https://kreosus.com/yatkoraca?tier=5&monthly=0) &nbsp;|&nbsp; [$10](https://kreosus.com/yatkoraca?tier=10&monthly=0) &nbsp;|&nbsp; [$20](https://kreosus.com/yatkoraca?tier=20&monthly=0) &nbsp;|&nbsp; [$50](https://kreosus.com/yatkoraca?tier=50&monthly=0) &nbsp;|&nbsp; [$100](https://kreosus.com/yatkoraca?tier=100&monthly=0) &nbsp;|&nbsp; [$500](https://kreosus.com/yatkoraca?tier=500&monthly=0)
 
 </div>
 
-**Sponsorluk:** [Kreosus](https://kreosus.com/yatkoraca) üzerinden özel mesaj gönderebilir veya herkese açık bir [sponsorluk talebi](../../issues/new?template=sponsor.yml) oluşturabilirsiniz.
+**Sponsorluk:** [Kreosus](https://kreosus.com/yatkoraca) üzerinden özel mesaj gönderebilir veya herkese açık bir [sponsorluk talebi](https://github.com/YatkoRaca/UnderPass/issues/new?template=sponsor.yml) oluşturabilirsiniz.
 
 ## Lisans
 
-Telif hakkı © 2026 [YatkoRaca](https://github.com/YatkoRaca). Programın ücretsiz kullanılmasına ve değiştirilmeden paylaşılmasına izin verilir. Satılması, değiştirilmiş sürümlerinin yayımlanması veya başka bir kişiye ait gibi sunulması yasaktır. Geçerli metin [LICENSE](LICENSE) dosyasıdır. Underpass'in Discord, Roblox veya Microsoft ile bağlantısı yoktur.
+Telif hakkı © 2026 [YatkoRaca](https://github.com/YatkoRaca). Programın ücretsiz kullanılmasına ve değiştirilmeden paylaşılmasına izin verilir. Satılması, değiştirilmiş sürümlerinin yayımlanması veya başka bir kişiye ait gibi sunulması yasaktır. Geçerli metin [LICENSE](../../LICENSE) dosyasıdır. Underpass'in Discord, Roblox veya Microsoft ile bağlantısı yoktur.
 
-[Tüm ayrıntılar: testler, ayarlar, kaldırma ve diğer sorular (İngilizce)](docs/DETAILS.md)
+[Tüm ayrıntılar: testler, ayarlar, kaldırma ve diğer sorular (İngilizce)](../DETAILS.md)

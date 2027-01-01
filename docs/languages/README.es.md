@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="Underpass">
+<img src="../logo.png" width="88" alt="Underpass">
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
-<a href="README.ru.md"><img src="docs/lang-ru.svg" height="32" alt="Русский"></a>
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
-<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
-<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
-<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
-<img src="docs/lang-es-on.svg" height="32" alt="Español">
+<a href="../../README.md"><img src="../lang-en.svg" height="32" alt="English"></a>
+<a href="README.tr.md"><img src="../lang-tr.svg" height="32" alt="Türkçe"></a>
+<a href="README.ru.md"><img src="../lang-ru.svg" height="32" alt="Русский"></a>
+<a href="README.ar.md"><img src="../lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="../lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="../lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="../lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<img src="../lang-es-on.svg" height="32" alt="Español">
 
 ### Acceso a aplicaciones bloqueadas sin VPN, solo para las aplicaciones que seleccione.
 
-<a href="../../releases/latest"><img src="docs/button-download-es.svg" height="48" alt="Descargar para Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-es.svg" height="48" alt="Informe de VirusTotal"></a>
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-es.svg" height="48" alt="Apoyar en Kreosus"></a>
+<a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-es.svg" height="48" alt="Descargar para Windows"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-es.svg" height="48" alt="Informe de VirusTotal"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-es.svg" height="48" alt="Apoyar en Kreosus"></a>
 
 Totalmente gratuito. Sin instalación, sin cuenta y sin publicidad. Disponible actualmente solo para Windows.
 
@@ -37,8 +37,8 @@ Totalmente gratuito. Sin instalación, sin cuenta y sin publicidad. Disponible a
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-es.svg">
-  <img src="docs/compare-light-es.svg" width="640" alt="Con una VPN, Discord, el navegador y el juego pasan por el servidor VPN. Con Underpass, solo Discord pasa por la puerta; el navegador y el juego se conectan directamente a internet.">
+  <source media="(prefers-color-scheme: dark)" srcset="../compare-dark-es.svg">
+  <img src="../compare-light-es.svg" width="640" alt="Con una VPN, Discord, el navegador y el juego pasan por el servidor VPN. Con Underpass, solo Discord pasa por la puerta; el navegador y el juego se conectan directamente a internet.">
 </picture>
 
 </div>
@@ -46,12 +46,12 @@ Totalmente gratuito. Sin instalación, sin cuenta y sin publicidad. Disponible a
 Underpass restablece el acceso a aplicaciones como **Discord y Roblox cuando están bloqueadas** por el proveedor de internet, únicamente para las aplicaciones que usted seleccione. Al activar Discord, solo cambia la conexión de Discord. Los juegos, el navegador y las descargas siguen conectándose como antes, con el mismo ping.
 
 <div align="center">
-<img src="docs/underpass-es.gif" width="540" alt="Underpass en funcionamiento: las aplicaciones cruzan una puerta hacia el lado protegido">
+<img src="../underpass-es.gif" width="540" alt="Underpass en funcionamiento: las aplicaciones cruzan una puerta hacia el lado protegido">
 </div>
 
 | 🎯 Control por aplicación | ⚡ El mismo ping | 🪶 Ligero |
 |:--|:--|:--|
-| Cada aplicación tiene su propio interruptor. Discord y Roblox están incluidos; las demás aplicaciones y juegos se detectan automáticamente. | No hay ningún servidor intermedio. En las [pruebas realizadas](docs/DETAILS.md#how-it-works), el ping fue de 68 ms tanto con Underpass desactivado como activado. | Utiliza menos de 50 MB de memoria en segundo plano. Funciona desde una sola carpeta y no requiere instalación. |
+| Cada aplicación tiene su propio interruptor. Discord y Roblox están incluidos; las demás aplicaciones y juegos se detectan automáticamente. | No hay ningún servidor intermedio. En las [pruebas realizadas](../DETAILS.md#how-it-works), el ping fue de 68 ms tanto con Underpass desactivado como activado. | Utiliza menos de 50 MB de memoria en segundo plano. Funciona desde una sola carpeta y no requiere instalación. |
 | 🔒 **Privacidad** | 🌍 **Doce idiomas** | 💚 **Gratuito** |
 | Los sitios visitados no se registran ni se envían a ninguna parte. | Se abre en el idioma de Windows, con apariencia clara u oscura. | Sin publicidad, sin cuenta y sin límite de tiempo ni de velocidad. |
 
@@ -70,7 +70,7 @@ Underpass restablece el acceso a aplicaciones como **Discord y Roblox cuando est
 - **Underpass** es adecuado cuando se necesita una aplicación bloqueada y se desea mantener la velocidad de los juegos, el navegador y las descargas.
 - **Una VPN** es adecuada cuando se necesita ocultar la dirección IP o proteger la privacidad en una red Wi-Fi pública.
 
-[Comparación completa (en inglés)](docs/DETAILS.md#vpn-or-underpass)
+[Comparación completa (en inglés)](../DETAILS.md#vpn-or-underpass)
 
 ## ¿Dónde están bloqueados?
 
@@ -79,11 +79,11 @@ Underpass restablece el acceso a aplicaciones como **Discord y Roblox cuando est
 | **Discord** | Turquía, Rusia, Irán, China, Camboya, Tanzania |
 | **Roblox** | Turquía, Egipto, Irak, Omán, Catar, Palestina |
 
-Esta lista se elaboró el 1 de enero de 2027 a partir de mediciones de [OONI](https://explorer.ooni.org/) y de noticias, y puede cambiar. Hasta la fecha, Underpass solo se ha probado en Turquía, en una única conexión doméstica, por lo que podría no funcionar con otros proveedores o en otros países. Los resultados de otros países pueden comunicarse mediante el [formulario de comentarios](../../issues/new/choose).
+Esta lista se elaboró el 1 de enero de 2027 a partir de mediciones de [OONI](https://explorer.ooni.org/) y de noticias, y puede cambiar. Hasta la fecha, Underpass solo se ha probado en Turquía, en una única conexión doméstica, por lo que podría no funcionar con otros proveedores o en otros países. Los resultados de otros países pueden comunicarse mediante el [formulario de comentarios](https://github.com/YatkoRaca/UnderPass/issues/new/choose).
 
 ## Primeros pasos
 
-1. [Descargue el archivo zip](../../releases/latest), haga clic derecho en él y seleccione **Extraer todo**.
+1. [Descargue el archivo zip](https://github.com/YatkoRaca/UnderPass/releases/latest), haga clic derecho en él y seleccione **Extraer todo**.
 2. Abra `Underpass.exe` y acepte la solicitud de permisos de administrador. El controlador de red requiere este permiso.
 3. Active las aplicaciones que necesite y, a continuación, el interruptor principal situado en la parte superior.
 
@@ -116,7 +116,7 @@ Los métodos de bloqueo varían según el proveedor. Si el programa no funciona,
 ## Seguridad
 
 - **El código fuente está disponible para su revisión.** Cualquier persona puede leerlo y examinarlo en esta página.
-- **VirusTotal, versión 1.0:** [64 de 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) analizadores no encontraron amenazas en el archivo zip y [67 de 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) no encontraron amenazas en el archivo exe. Microsoft no encontró amenazas en ninguno de los dos. Dos de los tres avisos sobre el zip (Kaspersky y Elastic) se refieren a WinDivert, el controlador de red que también utiliza GoodbyeDPI. Kaspersky etiqueta este controlador como "not-a-virus" (no es un virus). [Detalles de los avisos sobre el archivo exe (en inglés)](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, versión 1.0:** [64 de 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) analizadores no encontraron amenazas en el archivo zip y [67 de 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) no encontraron amenazas en el archivo exe. Microsoft no encontró amenazas en ninguno de los dos. Dos de los tres avisos sobre el zip (Kaspersky y Elastic) se refieren a WinDivert, el controlador de red que también utiliza GoodbyeDPI. Kaspersky etiqueta este controlador como "not-a-virus" (no es un virus). [Detalles de los avisos sobre el archivo exe (en inglés)](../DETAILS.md#is-it-safe)
 - **Windows puede mostrar una advertencia de editor desconocido,** ya que el programa no dispone de un certificado de firma de pago. Descargue el programa únicamente desde esta página.
 
 > [!WARNING]
@@ -167,9 +167,9 @@ Sí. Underpass continúa en el área de notificación. Para detenerlo por comple
 
 1. Abra **Ajustes** y active **Guardar un registro**.
 2. Reproduzca el problema y haga clic en **Mostrar archivo**.
-3. Envíe el archivo de registro con una captura de pantalla mediante el [formulario](../../issues/new/choose).
+3. Envíe el archivo de registro con una captura de pantalla mediante el [formulario](https://github.com/YatkoRaca/UnderPass/issues/new/choose).
 
-El formulario está en inglés, pero puede rellenarse en español. El registro no contiene los sitios visitados. Las sugerencias, las solicitudes de nuevas aplicaciones gratuitas y los errores de traducción pueden comunicarse mediante el mismo [formulario](../../issues/new/choose).
+El formulario está en inglés, pero puede rellenarse en español. El registro no contiene los sitios visitados. Las sugerencias, las solicitudes de nuevas aplicaciones gratuitas y los errores de traducción pueden comunicarse mediante el mismo [formulario](https://github.com/YatkoRaca/UnderPass/issues/new/choose).
 
 ## Apoyo al proyecto
 
@@ -177,16 +177,16 @@ Underpass se desarrolla de forma independiente y seguirá siendo gratuito. Es po
 
 <div align="center">
 
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-es.svg" height="48" alt="Apoyar en Kreosus"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-es.svg" height="48" alt="Apoyar en Kreosus"></a>
 
 [$1](https://kreosus.com/yatkoraca?tier=1&monthly=0) &nbsp;|&nbsp; [$5](https://kreosus.com/yatkoraca?tier=5&monthly=0) &nbsp;|&nbsp; [$10](https://kreosus.com/yatkoraca?tier=10&monthly=0) &nbsp;|&nbsp; [$20](https://kreosus.com/yatkoraca?tier=20&monthly=0) &nbsp;|&nbsp; [$50](https://kreosus.com/yatkoraca?tier=50&monthly=0) &nbsp;|&nbsp; [$100](https://kreosus.com/yatkoraca?tier=100&monthly=0) &nbsp;|&nbsp; [$500](https://kreosus.com/yatkoraca?tier=500&monthly=0)
 
 </div>
 
-**Patrocinio:** Envíe un mensaje privado en [Kreosus](https://kreosus.com/yatkoraca) o abra una [solicitud de patrocinio](../../issues/new?template=sponsor.yml) pública.
+**Patrocinio:** Envíe un mensaje privado en [Kreosus](https://kreosus.com/yatkoraca) o abra una [solicitud de patrocinio](https://github.com/YatkoRaca/UnderPass/issues/new?template=sponsor.yml) pública.
 
 ## Licencia
 
-Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Se permite el uso gratuito del programa y su distribución sin modificaciones. Queda prohibido venderlo, publicar versiones modificadas o presentarlo como obra de otra persona. Se aplica el archivo [LICENSE](LICENSE). Underpass no está afiliado a Discord, Roblox ni Microsoft.
+Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Se permite el uso gratuito del programa y su distribución sin modificaciones. Queda prohibido venderlo, publicar versiones modificadas o presentarlo como obra de otra persona. Se aplica el archivo [LICENSE](../../LICENSE). Underpass no está afiliado a Discord, Roblox ni Microsoft.
 
-[Información completa: pruebas, ajustes, eliminación y otras preguntas (en inglés)](docs/DETAILS.md)
+[Información completa: pruebas, ajustes, eliminación y otras preguntas (en inglés)](../DETAILS.md)

@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="Underpass">
+<img src="../logo.png" width="88" alt="Underpass">
 
 # Underpass
 
-<a href="README.md"><img src="docs/lang-en.svg" height="32" alt="English"></a>
-<a href="README.tr.md"><img src="docs/lang-tr.svg" height="32" alt="Türkçe"></a>
-<img src="docs/lang-ru-on.svg" height="32" alt="Русский">
-<a href="README.ar.md"><img src="docs/lang-ar.svg" height="32" alt="العربية"></a>
-<a href="README.fa.md"><img src="docs/lang-fa.svg" height="32" alt="فارسی"></a>
-<a href="README.zh.md"><img src="docs/lang-zh.svg" height="32" alt="中文"></a>
-<a href="README.vi.md"><img src="docs/lang-vi.svg" height="32" alt="Tiếng Việt"></a>
-<a href="README.es.md"><img src="docs/lang-es.svg" height="32" alt="Español"></a>
+<a href="../../README.md"><img src="../lang-en.svg" height="32" alt="English"></a>
+<a href="README.tr.md"><img src="../lang-tr.svg" height="32" alt="Türkçe"></a>
+<img src="../lang-ru-on.svg" height="32" alt="Русский">
+<a href="README.ar.md"><img src="../lang-ar.svg" height="32" alt="العربية"></a>
+<a href="README.fa.md"><img src="../lang-fa.svg" height="32" alt="فارسی"></a>
+<a href="README.zh.md"><img src="../lang-zh.svg" height="32" alt="中文"></a>
+<a href="README.vi.md"><img src="../lang-vi.svg" height="32" alt="Tiếng Việt"></a>
+<a href="README.es.md"><img src="../lang-es.svg" height="32" alt="Español"></a>
 
 ### Доступ к заблокированным приложениям без VPN, только для выбранных вами приложений.
 
-<a href="../../releases/latest"><img src="docs/button-download-ru.svg" height="48" alt="Скачать для Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal-ru.svg" height="48" alt="Отчёт VirusTotal"></a>
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-ru.svg" height="48" alt="Поддержать на Kreosus"></a>
+<a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-ru.svg" height="48" alt="Скачать для Windows"></a>
+<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-ru.svg" height="48" alt="Отчёт VirusTotal"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-ru.svg" height="48" alt="Поддержать на Kreosus"></a>
 
 Полностью бесплатно. Без установки, учётной записи и рекламы. В настоящее время доступно только для Windows.
 
@@ -37,8 +37,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/compare-dark-ru.svg">
-  <img src="docs/compare-light-ru.svg" width="640" alt="С VPN через сервер идут и Discord, и браузер, и игра. С Underpass через ворота проходит только Discord, а браузер и игра подключаются к интернету напрямую.">
+  <source media="(prefers-color-scheme: dark)" srcset="../compare-dark-ru.svg">
+  <img src="../compare-light-ru.svg" width="640" alt="С VPN через сервер идут и Discord, и браузер, и игра. С Underpass через ворота проходит только Discord, а браузер и игра подключаются к интернету напрямую.">
 </picture>
 
 </div>
@@ -46,12 +46,12 @@
 Underpass восстанавливает доступ к таким приложениям, как **Discord и Roblox, если они заблокированы** интернет-провайдером, и только для выбранных вами приложений. При включении Discord изменяется только соединение Discord. Игры, браузер и загрузки продолжают подключаться как прежде, с тем же пингом.
 
 <div align="center">
-<img src="docs/underpass-ru.gif" width="540" alt="Underpass в работе: приложения проходят через ворота на защищённую сторону">
+<img src="../underpass-ru.gif" width="540" alt="Underpass в работе: приложения проходят через ворота на защищённую сторону">
 </div>
 
 | 🎯 Только выбранное | ⚡ Тот же пинг | 🪶 Лёгкий |
 |:--|:--|:--|
-| Для каждого приложения предусмотрен отдельный переключатель. Discord и Roblox уже включены в список, остальные приложения и игры определяются автоматически. | Промежуточный сервер отсутствует. По результатам [измерений](docs/DETAILS.md#how-it-works) пинг составил 68 мс как с выключенным, так и с включённым Underpass. | Использует менее 50 МБ памяти в фоновом режиме. Работает из одной папки, установка не требуется. |
+| Для каждого приложения предусмотрен отдельный переключатель. Discord и Roblox уже включены в список, остальные приложения и игры определяются автоматически. | Промежуточный сервер отсутствует. По результатам [измерений](../DETAILS.md#how-it-works) пинг составил 68 мс как с выключенным, так и с включённым Underpass. | Использует менее 50 МБ памяти в фоновом режиме. Работает из одной папки, установка не требуется. |
 | 🔒 **Приватный** | 🌍 **Двенадцать языков** | 💚 **Бесплатный** |
 | Сайты, которые вы посещаете, не сохраняются и никуда не отправляются. | Открывается на языке Windows, доступны светлое и тёмное оформление. | Без рекламы, учётной записи и ограничений по времени или скорости. |
 
@@ -70,7 +70,7 @@ Underpass восстанавливает доступ к таким прилож
 - **Underpass** подходит, если требуется доступ к заблокированному приложению при сохранении скорости игр, браузера и загрузок.
 - **VPN** подходит, если требуется скрыть IP-адрес или обеспечить конфиденциальность в общественной сети Wi-Fi.
 
-[Полное сравнение (на английском)](docs/DETAILS.md#vpn-or-underpass)
+[Полное сравнение (на английском)](../DETAILS.md#vpn-or-underpass)
 
 ## Где они заблокированы?
 
@@ -79,11 +79,11 @@ Underpass восстанавливает доступ к таким прилож
 | **Discord** | Турция, Россия, Иран, Китай, Камбоджа, Танзания |
 | **Roblox** | Турция, Египет, Ирак, Оман, Катар, Палестина |
 
-В России Discord заблокирован с октября 2024 года, а Roblox снова открыт с июня 2026 года. Список составлен 1 января 2027 года по измерениям [OONI](https://explorer.ooni.org/) и новостям и может измениться в любой момент. На данный момент Underpass проверен только в Турции, на одном домашнем подключении. В России способы блокировки различаются у разных провайдеров, поэтому работа программы не гарантируется. Результаты использования можно сообщить через [форму обратной связи](../../issues/new/choose).
+В России Discord заблокирован с октября 2024 года, а Roblox снова открыт с июня 2026 года. Список составлен 1 января 2027 года по измерениям [OONI](https://explorer.ooni.org/) и новостям и может измениться в любой момент. На данный момент Underpass проверен только в Турции, на одном домашнем подключении. В России способы блокировки различаются у разных провайдеров, поэтому работа программы не гарантируется. Результаты использования можно сообщить через [форму обратной связи](https://github.com/YatkoRaca/UnderPass/issues/new/choose).
 
 ## Начало работы
 
-1. [Скачайте zip-файл](../../releases/latest), нажмите на него правой кнопкой и выберите **Извлечь все**.
+1. [Скачайте zip-файл](https://github.com/YatkoRaca/UnderPass/releases/latest), нажмите на него правой кнопкой и выберите **Извлечь все**.
 2. Откройте `Underpass.exe` и подтвердите запрос прав администратора. Они необходимы для работы сетевого драйвера.
 3. Включите необходимые приложения, а затем главный переключатель в верхней части окна.
 
@@ -116,7 +116,7 @@ Underpass восстанавливает доступ к таким прилож
 ## Безопасность
 
 - **Исходный код доступен для изучения.** Любой желающий может ознакомиться с ним и проверить его на этой странице.
-- **VirusTotal, версия 1.0:** [64 из 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) антивирусов не обнаружили угроз в zip-файле, [67 из 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) не обнаружили угроз в exe-файле. Microsoft не обнаружил угроз ни в одном из файлов. Два из трёх предупреждений для zip (Kaspersky и Elastic) указывают на WinDivert, сетевой драйвер, который использует и GoodbyeDPI. Kaspersky помечает этот драйвер как "not-a-virus" (не вирус). [Подробности о предупреждениях для exe-файла (на английском)](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, версия 1.0:** [64 из 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) антивирусов не обнаружили угроз в zip-файле, [67 из 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) не обнаружили угроз в exe-файле. Microsoft не обнаружил угроз ни в одном из файлов. Два из трёх предупреждений для zip (Kaspersky и Elastic) указывают на WinDivert, сетевой драйвер, который использует и GoodbyeDPI. Kaspersky помечает этот драйвер как "not-a-virus" (не вирус). [Подробности о предупреждениях для exe-файла (на английском)](../DETAILS.md#is-it-safe)
 - **Windows может отобразить предупреждение** о неизвестном издателе, поскольку у программы нет платного сертификата подписи. Скачивайте программу только с этой страницы.
 
 > [!WARNING]
@@ -173,9 +173,9 @@ Underpass восстанавливает доступ к таким прилож
 
 1. Откройте **Настройки** и включите **Вести журнал**.
 2. Воспроизведите проблему и нажмите **Показать файл**.
-3. Отправьте файл журнала вместе со снимком экрана через [форму](../../issues/new/choose).
+3. Отправьте файл журнала вместе со снимком экрана через [форму](https://github.com/YatkoRaca/UnderPass/issues/new/choose).
 
-Форма составлена на английском языке, но её можно заполнить на русском. Журнал не содержит посещаемых сайтов. Предложения, запросы на новые бесплатные приложения и замечания к переводу можно отправить через ту же [форму](../../issues/new/choose).
+Форма составлена на английском языке, но её можно заполнить на русском. Журнал не содержит посещаемых сайтов. Предложения, запросы на новые бесплатные приложения и замечания к переводу можно отправить через ту же [форму](https://github.com/YatkoRaca/UnderPass/issues/new/choose).
 
 ## Поддержка проекта
 
@@ -183,16 +183,16 @@ Underpass разрабатывается независимо и останет�
 
 <div align="center">
 
-<a href="https://kreosus.com/yatkoraca"><img src="docs/button-support-ru.svg" height="48" alt="Поддержать на Kreosus"></a>
+<a href="https://kreosus.com/yatkoraca"><img src="../button-support-ru.svg" height="48" alt="Поддержать на Kreosus"></a>
 
 [$1](https://kreosus.com/yatkoraca?tier=1&monthly=0) &nbsp;|&nbsp; [$5](https://kreosus.com/yatkoraca?tier=5&monthly=0) &nbsp;|&nbsp; [$10](https://kreosus.com/yatkoraca?tier=10&monthly=0) &nbsp;|&nbsp; [$20](https://kreosus.com/yatkoraca?tier=20&monthly=0) &nbsp;|&nbsp; [$50](https://kreosus.com/yatkoraca?tier=50&monthly=0) &nbsp;|&nbsp; [$100](https://kreosus.com/yatkoraca?tier=100&monthly=0) &nbsp;|&nbsp; [$500](https://kreosus.com/yatkoraca?tier=500&monthly=0)
 
 </div>
 
-**Спонсорство:** отправьте личное сообщение на [Kreosus](https://kreosus.com/yatkoraca) или создайте публичную [заявку на спонсорство](../../issues/new?template=sponsor.yml).
+**Спонсорство:** отправьте личное сообщение на [Kreosus](https://kreosus.com/yatkoraca) или создайте публичную [заявку на спонсорство](https://github.com/YatkoRaca/UnderPass/issues/new?template=sponsor.yml).
 
 ## Лицензия
 
-Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Программой можно бесплатно пользоваться и делиться в неизменённом виде. Нельзя продавать её, публиковать изменённые версии или выдавать за свою; действует файл [LICENSE](LICENSE). Не связано с Discord, Roblox или Microsoft.
+Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Программой можно бесплатно пользоваться и делиться в неизменённом виде. Нельзя продавать её, публиковать изменённые версии или выдавать за свою; действует файл [LICENSE](../../LICENSE). Не связано с Discord, Roblox или Microsoft.
 
-[Все подробности: тесты, настройки, удаление и другие вопросы (на английском)](docs/DETAILS.md)
+[Все подробности: тесты, настройки, удаление и другие вопросы (на английском)](../DETAILS.md)
