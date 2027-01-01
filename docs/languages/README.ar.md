@@ -18,7 +18,7 @@
 ### الوصول إلى التطبيقات المحجوبة من دون VPN، للتطبيقات التي تختارها فقط.
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-ar.svg" height="48" alt="تنزيل لنظام Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-ar.svg" height="48" alt="تقرير VirusTotal"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-ar.svg" height="48" alt="تقرير VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-ar.svg" height="48" alt="ادعم على Kreosus"></a>
 
 مجاني بالكامل، من دون تثبيت أو حساب أو إعلانات. متوفر حاليًا لنظام Windows فقط.
@@ -116,7 +116,7 @@
 ## الأمان
 
 - **الشيفرة المصدرية متاحة للمراجعة.** يمكن لأي شخص قراءتها وفحصها في هذه الصفحة.
-- **VirusTotal، الإصدار 1.0:** لم يجد [64 من 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) برنامج فحص أي تهديد في ملف zip، ولم يجد [67 من 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) أي تهديد في ملف exe، ولم تجد Microsoft أي تهديد في أي منهما. تحذيران من التحذيرات الثلاثة على ملف zip (من Kaspersky وElastic) يشيران إلى WinDivert، وهو برنامج تشغيل الشبكة الذي يستخدمه GoodbyeDPI أيضًا. وتصنّفه Kaspersky على أنه "not-a-virus" أي ليس فيروسًا. [تفاصيل التحذيرات المتعلقة بملف exe (بالإنجليزية)](../DETAILS.md#is-it-safe)
+- **VirusTotal، الإصدار 1.0:** لم يجد [65 من 68](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) برنامج فحص، ومنها Microsoft، أي تهديد في ملف zip. تحذيران من التحذيرات الثلاثة على ملف zip (من Kaspersky وElastic) يشيران إلى WinDivert، وهو برنامج تشغيل الشبكة الذي يستخدمه GoodbyeDPI أيضًا. وتصنّفه Kaspersky على أنه "not-a-virus" أي ليس فيروسًا. [مزيد من التفاصيل وتقرير ملف exe (بالإنجليزية)](../DETAILS.md#is-it-safe)
 - **قد يعرض Windows تحذيرًا** بشأن ناشر غير معروف، لأن البرنامج لا يملك شهادة توقيع مدفوعة. يُرجى تنزيل البرنامج من هذه الصفحة فقط.
 
 > ⚠️ **تنبيه:** قد لا تتوافق بعض الألعاب المزودة بنظام مكافحة الغش مع برنامج تشغيل الشبكة. قبل تشغيل لعبة من هذا النوع يُرجى النقر بالزر الأيمن على الأيقونة بجانب الساعة واختيار **خروج**. ولا يمكن ضمان عدم اتخاذ إجراء بحق حساب اللعبة.

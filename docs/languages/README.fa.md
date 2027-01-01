@@ -18,7 +18,7 @@
 ### دسترسی به برنامه‌های مسدودشده بدون VPN، فقط برای برنامه‌هایی که انتخاب می‌کنید.
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-fa.svg" height="48" alt="دانلود برای Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-fa.svg" height="48" alt="گزارش VirusTotal"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-fa.svg" height="48" alt="گزارش VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-fa.svg" height="48" alt="حمایت در Kreosus"></a>
 
 کاملاً رایگان، بدون نصب، حساب کاربری و تبلیغات. در حال حاضر فقط برای Windows ارائه می‌شود.
@@ -118,7 +118,7 @@
 ## امنیت
 
 - **کد منبع برای بررسی در دسترس است.** همه می‌توانند آن را در این صفحه بخوانند و بررسی کنند.
-- **VirusTotal، نسخهٔ 1.0:** در فایل zip تعداد [۶۴ از ۶۷](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) اسکنر و در فایل exe تعداد [۶۷ از ۶۹](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) اسکنر تهدیدی شناسایی نکردند. Microsoft در هیچ‌یک از دو فایل تهدیدی شناسایی نکرد. دو مورد از سه هشدار فایل zip (از Kaspersky و Elastic) به WinDivert اشاره دارند، همان درایور شبکه‌ای که GoodbyeDPI هم استفاده می‌کند. شرکت Kaspersky این درایور را با برچسب "not-a-virus" یعنی «ویروس نیست» مشخص کرده است. [جزئیات هشدارهای فایل exe (به انگلیسی)](../DETAILS.md#is-it-safe)
+- **VirusTotal، نسخهٔ 1.0:** در فایل zip تعداد [۶۵ از ۶۸](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) اسکنر، از جمله Microsoft، تهدیدی شناسایی نکردند. دو مورد از سه هشدار فایل zip (از Kaspersky و Elastic) به WinDivert اشاره دارند، همان درایور شبکه‌ای که GoodbyeDPI هم استفاده می‌کند. شرکت Kaspersky این درایور را با برچسب "not-a-virus" یعنی «ویروس نیست» مشخص کرده است. [جزئیات بیشتر و گزارش فایل exe (به انگلیسی)](../DETAILS.md#is-it-safe)
 - **ممکن است Windows هشدار «ناشر ناشناس» نمایش دهد،** زیرا برنامه گواهی امضای پولی ندارد. برنامه را فقط از همین صفحه دانلود کنید.
 
 > ⚠️ **هشدار:** برخی بازی‌های دارای سیستم ضدتقلب ممکن است با درایور شبکه سازگار نباشند. پیش از اجرای چنین بازی‌هایی روی نماد کنار ساعت راست‌کلیک و **خروج** را انتخاب کنید. عدم اعمال محدودیت بر حساب بازی قابل تضمین نیست.

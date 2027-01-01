@@ -16,7 +16,7 @@
 ### Truy cập ứng dụng bị chặn mà không cần VPN, chỉ cho những ứng dụng được chọn.
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-vi.svg" height="48" alt="Tải cho Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-vi.svg" height="48" alt="Báo cáo VirusTotal"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-vi.svg" height="48" alt="Báo cáo VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-vi.svg" height="48" alt="Ủng hộ trên Kreosus"></a>
 
 Hoàn toàn miễn phí. Không cần cài đặt, không cần tài khoản, không có quảng cáo. Hiện chỉ hỗ trợ Windows.
@@ -119,7 +119,7 @@ Phương thức chặn khác nhau tùy theo nhà mạng. Nếu chương trình k
 ## Mức độ an toàn
 
 - **Mã nguồn được công khai để xem xét.** Mọi người đều có thể đọc và kiểm tra trên trang này.
-- **VirusTotal, phiên bản 1.0:** [64 trên 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) trình quét không phát hiện mối đe dọa trong tệp zip và [67 trên 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) không phát hiện mối đe dọa trong tệp exe. Microsoft không phát hiện mối đe dọa trong cả hai tệp. Hai trong ba cảnh báo của tệp zip (Kaspersky, Elastic) liên quan đến WinDivert, trình điều khiển mạng mà GoodbyeDPI cũng dùng. Kaspersky gắn nhãn trình điều khiển này là "not-a-virus" (không phải vi-rút). [Chi tiết về các cảnh báo đối với tệp exe (tiếng Anh)](../DETAILS.md#is-it-safe)
+- **VirusTotal, phiên bản 1.0:** [65 trên 68](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) trình quét, bao gồm Microsoft, không phát hiện mối đe dọa trong tệp zip. Hai trong ba cảnh báo của tệp zip (Kaspersky, Elastic) liên quan đến WinDivert, trình điều khiển mạng mà GoodbyeDPI cũng dùng. Kaspersky gắn nhãn trình điều khiển này là "not-a-virus" (không phải vi-rút). [Chi tiết và báo cáo của tệp exe (tiếng Anh)](../DETAILS.md#is-it-safe)
 - **Windows có thể cảnh báo** nhà phát hành không xác định, vì chương trình không có chứng chỉ ký trả phí. Vui lòng chỉ tải chương trình từ trang này.
 
 > [!WARNING]

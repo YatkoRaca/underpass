@@ -16,7 +16,7 @@
 ### 无需 VPN，仅为您选择的应用恢复访问。
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-zh.svg" height="48" alt="下载 Windows 版"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-zh.svg" height="48" alt="VirusTotal 报告"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-zh.svg" height="48" alt="VirusTotal 报告"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-zh.svg" height="48" alt="在 Kreosus 上支持"></a>
 
 完全免费。无需安装，无需账号，没有广告。目前仅支持 Windows。
@@ -119,7 +119,7 @@
 ## 安全性
 
 - **源代码可供审查。** 任何人都可以在本页面阅读和检查。
-- **VirusTotal，1.0 版：** 对于 zip 文件，[67 个扫描引擎中有 64 个](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f)没有发现问题；对于 exe 文件，[69 个中有 67 个](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea)没有发现问题；Microsoft 在两个文件中都没有发现问题。zip 的三个警告中有两个（Kaspersky 和 Elastic）指向 WinDivert，也就是 GoodbyeDPI 同样使用的网络驱动。Kaspersky 将该驱动标记为 "not-a-virus"（不是病毒）。[exe 文件警告的详细说明（英文）](../DETAILS.md#is-it-safe)
+- **VirusTotal，1.0 版：** 对于 zip 文件，[68 个扫描引擎中有 65 个](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d)没有发现问题，其中包括 Microsoft。zip 的三个警告中有两个（Kaspersky 和 Elastic）指向 WinDivert，也就是 GoodbyeDPI 同样使用的网络驱动。Kaspersky 将该驱动标记为 "not-a-virus"（不是病毒）。[详细说明和 exe 文件的报告（英文）](../DETAILS.md#is-it-safe)
 - **Windows 可能会提示**发布者未知，因为本程序没有付费签名证书。请仅从本页面下载。
 
 > [!WARNING]

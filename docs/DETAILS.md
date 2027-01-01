@@ -77,12 +77,12 @@ Blocking methods differ between providers, and the program may not work with eve
 
 ## Is it safe?
 
-The results can be verified independently. Open the [VirusTotal report of the zip](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) or upload the downloaded file there.
+The results can be verified independently. Open the [VirusTotal report of the zip](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) or upload the downloaded file there.
 
 - **The source code is available for review.** Anyone can read it, examine it and [build it](#build-it-yourself).
 - **Antivirus results.** VirusTotal, 1 January 2027, version 1.0:
-  - [The zip you download](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f): 64 of 67 scanners found no threat. Two of the other three (Kaspersky, Elastic) refer to the WinDivert driver; the Kaspersky label starts with "not-a-virus". The third (DeepInstinct) gives no name or reason.
-  - [Underpass.exe alone](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea): 67 of 69 found no threat, including Microsoft. DeepInstinct and SecureAge marked it "malicious" without naming a virus. Warnings of this kind are common for new programs without a paid certificate.
+  - [The zip you download](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d): 65 of 68 scanners found no threat, including Microsoft. Two of the other three (Kaspersky, Elastic) refer to the WinDivert driver; the Kaspersky label starts with "not-a-virus". The third (DeepInstinct) gives no name or reason.
+  - [Underpass.exe alone](https://www.virustotal.com/gui/file/131cb607cd4a9331dfcf6f535de7bbb5b11b7b4ddf95fbbb568024d8ef66f814): the current result is shown in the report. Warnings that do not name a virus are common for new programs without a paid certificate.
 - **Why a warning is possible.** Underpass uses [WinDivert](https://reqrypt.org/windivert.html), a signed network driver that many tools share. Because it can change network packets, some antivirus programs call it a "risk tool". The two files are the unmodified official 2.2.2 release, and Underpass checks them on every start and refuses to load them if they were changed. If antivirus software removes one of them, Underpass displays which file is missing and the steps to follow. If `Underpass.exe` itself is removed, it can be reviewed and restored under Protection history in Windows Security.
 - **If Microsoft Defender blocks the download.** On 1 January 2027, the first package of version 1.0 was blocked on a test computer during the download as `Trojan:Script/Wacatac.C!ml`. The `!ml` suffix indicates a machine-learning assessment. After *Allow* was selected in Protection history and the file was downloaded again, the program ran normally. The package was replaced on the same day. VirusTotal shows no Microsoft warning for the current package, but the result of Defender on an individual computer may differ. *Allow* applies to every file detected under the same threat name, so removing the permission under *Allowed threats* is recommended once the zip file has been extracted.
 - **The blue Windows screen.** Underpass has no paid signing certificate, so Windows may say "unknown publisher" the first time. Download the program only from this page. The SHA-256 value published with each release can be used to verify the file.
@@ -146,10 +146,10 @@ The log is off by default, stays on your PC and is never sent by itself. It is a
 Visual Studio is not required; the compiler included with Windows is sufficient:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File src\derle.ps1
+powershell -ExecutionPolicy Bypass -File src\build.ps1
 ```
 
-The result goes to `cikti\`. For the tests run `src\derle.ps1 -Ne test -Cikti cikti\test`, then `BirimTest.exe`, `KapsamaTest.exe`, `EkranTest.exe <picture folder>`, and the last one again with `dil`, `takili`, `yok`, `teshis` or `ayar` at the end. `CanliTest.exe` uses the real driver and needs administrator rights.
+The result goes to `build\`. For the tests run `src\build.ps1 -Target test -Output build\test`, then `UnitTest.exe`, `CoverageTest.exe`, `ScreenTest.exe <picture folder>`, and the last one again with `language`, `stuck`, `missing`, `diagnosis` or `settings` at the end. `LiveTest.exe` uses the real driver and needs administrator rights.
 
 </details>
 

@@ -1,0 +1,13 @@
+{
+  "Notice": "Owner's donation link: please do not remove or replace it (LICENSE).",
+  "Page": "https://kreosus.com/yatkoraca",
+  "Amounts": {
+    "1": "https://kreosus.com/yatkoraca?tier=1&monthly=0",
+    "5": "https://kreosus.com/yatkoraca?tier=5&monthly=0",
+    "10": "https://kreosus.com/yatkoraca?tier=10&monthly=0",
+    "20": "https://kreosus.com/yatkoraca?tier=20&monthly=0",
+    "50": "https://kreosus.com/yatkoraca?tier=50&monthly=0",
+    "100": "https://kreosus.com/yatkoraca?tier=100&monthly=0",
+    "500": "https://kreosus.com/yatkoraca?tier=500&monthly=0"
+  }
+}

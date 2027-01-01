@@ -1,6 +1,4 @@
 // Underpass - Copyright (c) 2026-2027 YatkoRaca - https://github.com/YatkoRaca/UnderPass
-// Ücretsizdir. Dilediğiniz gibi kullanabilir, resmi paketi paylaşabilir ve kodu inceleyebilirsiniz.
-// Satılması, başkasının eseri gibi gösterilmesi, sahibinin adının ya da destek bağlantısının kaldırılması veya değiştirilmesi yasaktır. Koşullar: LICENSE
 // Free to use. You are welcome to share the official package and to read the code.
 // Please do not sell it, present it as your own work, or remove or replace the owner's name or donation link. Terms: LICENSE
 
@@ -15,16 +13,16 @@ namespace Underpass
 {
     static class Dns
     {
-        static volatile HashSet<IPAddress> engelAdresleri = new HashSet<IPAddress>
+        static volatile HashSet<IPAddress> blockAddresses = new HashSet<IPAddress>
         {
             IPAddress.Parse("195.175.254.2"),
             IPAddress.Parse("2a01:358:4014:a00::3"),
         };
-        static readonly string[] sunucular = { "https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query", "https://1.0.0.1/dns-query" };
+        static readonly string[] servers = { "https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query", "https://1.0.0.1/dns-query" };
 
-        static int SoruSonu(byte[] m)
+        static int QuestionEnd(byte[] m)
         {
-            if (m.Length < 17 || (m[2] & 0x80) == 0 || Paket.Oku16(m, 4) != 1) return -1;
+            if (m.Length < 17 || (m[2] & 0x80) == 0 || Packet.Read16(m, 4) != 1) return -1;
             int o = 12;
             while (o < m.Length && m[o] != 0)
             {
@@ -34,29 +32,29 @@ namespace Underpass
             return o + 5 <= m.Length ? o + 5 : -1;
         }
 
-        public static bool EngelAdresi(byte[] a) { return engelAdresleri.Contains(new IPAddress(a)); }
+        public static bool IsBlockAddress(byte[] a) { return blockAddresses.Contains(new IPAddress(a)); }
 
-        public static bool? EngelAdresleriniOgren(Func<string, IPAddress[]> sor)
+        public static bool? LearnBlockAddresses(Func<string, IPAddress[]> ask)
         {
-            var engelsiz = sor("example.com");
-            if (engelsiz.Length == 0) return null;
-            var ortak = OrtakAdresler(sor("discord.com"), sor("www.roblox.com"), engelsiz);
-            var yeni = new HashSet<IPAddress>(engelAdresleri);
-            yeni.UnionWith(ortak);
-            if (yeni.Count == engelAdresleri.Count) return false;
-            engelAdresleri = yeni;
+            var unblocked = ask("example.com");
+            if (unblocked.Length == 0) return null;
+            var common = CommonAddresses(ask("discord.com"), ask("www.roblox.com"), unblocked);
+            var added = new HashSet<IPAddress>(blockAddresses);
+            added.UnionWith(common);
+            if (added.Count == blockAddresses.Count) return false;
+            blockAddresses = added;
             return true;
         }
 
-        internal static List<IPAddress> OrtakAdresler(IPAddress[] engelli1, IPAddress[] engelli2, IPAddress[] engelsiz)
+        internal static List<IPAddress> CommonAddresses(IPAddress[] blocked1, IPAddress[] blocked2, IPAddress[] unblocked)
         {
             var l = new List<IPAddress>();
-            foreach (var a in engelli1)
-                if (Array.IndexOf(engelli2, a) >= 0 && Array.IndexOf(engelsiz, a) < 0 && GenelAdres(a) && !l.Contains(a)) l.Add(a);
+            foreach (var a in blocked1)
+                if (Array.IndexOf(blocked2, a) >= 0 && Array.IndexOf(unblocked, a) < 0 && IsPublic(a) && !l.Contains(a)) l.Add(a);
             return l;
         }
 
-        static bool GenelAdres(IPAddress a)
+        static bool IsPublic(IPAddress a)
         {
             byte[] b = a.GetAddressBytes();
             if (b.Length == 16) return (b[0] & 0xE0) == 0x20;
@@ -64,32 +62,32 @@ namespace Underpass
                 && !(b[0] == 169 && b[1] == 254) && !(b[0] == 100 && (b[1] & 0xC0) == 64);
         }
 
-        public static IPAddress[] WindowsaSor(string ad)
+        public static IPAddress[] AskWindows(string name)
         {
-            try { return System.Net.Dns.GetHostAddresses(ad); }
+            try { return System.Net.Dns.GetHostAddresses(name); }
             catch (System.Net.Sockets.SocketException) { return new IPAddress[0]; }
         }
 
-        public static bool SahteMi(byte[] m)
+        public static bool IsFake(byte[] m)
         {
-            foreach (byte[] a in Adresler(m)) if (EngelAdresi(a)) return true;
+            foreach (byte[] a in Addresses(m)) if (IsBlockAddress(a)) return true;
             return false;
         }
 
-        public static IEnumerable<byte[]> Adresler(byte[] m)
+        public static IEnumerable<byte[]> Addresses(byte[] m)
         {
-            int o = SoruSonu(m);
+            int o = QuestionEnd(m);
             if (o < 0) yield break;
-            for (int i = Paket.Oku16(m, 6); i > 0; i--)
+            for (int i = Packet.Read16(m, 6); i > 0; i--)
             {
                 while (o < m.Length && m[o] != 0 && m[o] < 192) o += 1 + m[o];
                 if (o >= m.Length) yield break;
                 o += m[o] == 0 ? 1 : 2;
                 if (o + 10 > m.Length) yield break;
-                int tur = Paket.Oku16(m, o), n = Paket.Oku16(m, o + 8);
+                int recordType = Packet.Read16(m, o), n = Packet.Read16(m, o + 8);
                 o += 10;
                 if (o + n > m.Length) yield break;
-                if ((tur == 1 && n == 4) || (tur == 28 && n == 16))
+                if ((recordType == 1 && n == 4) || (recordType == 28 && n == 16))
                 {
                     var a = new byte[n];
                     Buffer.BlockCopy(m, o, a, 0, n);
@@ -99,74 +97,74 @@ namespace Underpass
             }
         }
 
-        public static string SoruAdi(byte[] m)
+        public static string QuestionName(byte[] m)
         {
-            int son = SoruSonu(m);
-            if (son < 0) return null;
-            var ad = new System.Text.StringBuilder();
+            int end = QuestionEnd(m);
+            if (end < 0) return null;
+            var name = new System.Text.StringBuilder();
             for (int o = 12; m[o] != 0; o += 1 + m[o])
             {
-                if (ad.Length > 0) ad.Append('.');
-                ad.Append(System.Text.Encoding.ASCII.GetString(m, o + 1, m[o]));
+                if (name.Length > 0) name.Append('.');
+                name.Append(System.Text.Encoding.ASCII.GetString(m, o + 1, m[o]));
             }
-            return ad.ToString().ToLowerInvariant();
+            return name.ToString().ToLowerInvariant();
         }
 
-        public static byte[] DogrusunuSor(byte[] sahte)
+        public static byte[] AskTrusted(byte[] fake)
         {
-            int son = SoruSonu(sahte);
-            if (son < 0) return null;
-            var soru = new byte[son];
-            Buffer.BlockCopy(sahte, 0, soru, 0, son);
-            soru[0] = soru[1] = 0; soru[2] = 1; soru[3] = 0;
-            for (int i = 6; i < 12; i++) soru[i] = 0;
-            if (Paket.Oku16(sahte, son - 4) == 28)
+            int end = QuestionEnd(fake);
+            if (end < 0) return null;
+            var question = new byte[end];
+            Buffer.BlockCopy(fake, 0, question, 0, end);
+            question[0] = question[1] = 0; question[2] = 1; question[3] = 0;
+            for (int i = 6; i < 12; i++) question[i] = 0;
+            if (Packet.Read16(fake, end - 4) == 28)
             {
-                soru[0] = sahte[0]; soru[1] = sahte[1]; soru[2] = 0x81; soru[3] = 0x80;
-                return soru;
+                question[0] = fake[0]; question[1] = fake[1]; question[2] = 0x81; question[3] = 0x80;
+                return question;
             }
-            var sure = System.Diagnostics.Stopwatch.StartNew();
-            foreach (string s in sunucular)
+            var elapsed = System.Diagnostics.Stopwatch.StartNew();
+            foreach (string s in servers)
             {
-                int kalan = 3000 - (int)sure.ElapsedMilliseconds;
-                if (kalan < 100) break;
+                int remaining = 3000 - (int)elapsed.ElapsedMilliseconds;
+                if (remaining < 100) break;
                 try
                 {
-                    byte[] c = Gonder(s, soru, Math.Min(1500, kalan));
-                    if (SoruSonu(c) != son || c.Length > 1232 || SahteMi(c) || !AyniSoru(c, soru, son)) continue;
-                    c[0] = sahte[0]; c[1] = sahte[1];
+                    byte[] c = Send(s, question, Math.Min(1500, remaining));
+                    if (QuestionEnd(c) != end || c.Length > 1232 || IsFake(c) || !SameQuestion(c, question, end)) continue;
+                    c[0] = fake[0]; c[1] = fake[1];
                     return c;
                 }
-                catch (WebException e) { Gunluk.Hata("encrypted DNS " + s, e); }
-                catch (IOException e) { Gunluk.Hata("encrypted DNS " + s, e); }
+                catch (WebException e) { Log.Error("encrypted DNS " + s, e); }
+                catch (IOException e) { Log.Error("encrypted DNS " + s, e); }
             }
             return null;
         }
 
-        static bool AyniSoru(byte[] a, byte[] b, int son)
+        static bool SameQuestion(byte[] a, byte[] b, int end)
         {
-            for (int i = 12; i < son; i++) if (a[i] != b[i]) return false;
+            for (int i = 12; i < end; i++) if (a[i] != b[i]) return false;
             return true;
         }
 
-        internal static bool SertifikaUygun(X509Certificate sertifika, SslPolicyErrors hata, string adres)
+        internal static bool IsCertificateValid(X509Certificate certificate, SslPolicyErrors error, string address)
         {
-            if (hata == SslPolicyErrors.None) return true;
-            if (hata != SslPolicyErrors.RemoteCertificateNameMismatch || sertifika == null) return false;
-            foreach (X509Extension u in new X509Certificate2(sertifika).Extensions)
-                if (u.Oid.Value == "2.5.29.17") return AdresYazili(u.RawData, IPAddress.Parse(adres).GetAddressBytes());
+            if (error == SslPolicyErrors.None) return true;
+            if (error != SslPolicyErrors.RemoteCertificateNameMismatch || certificate == null) return false;
+            foreach (X509Extension u in new X509Certificate2(certificate).Extensions)
+                if (u.Oid.Value == "2.5.29.17") return ListsAddress(u.RawData, IPAddress.Parse(address).GetAddressBytes());
             return false;
         }
 
-        internal static bool AdresYazili(byte[] b, byte[] ip)
+        internal static bool ListsAddress(byte[] b, byte[] ip)
         {
             int o = 1;
-            if (b.Length < 2 || b[0] != 0x30 || DerBoyu(b, ref o) != b.Length - o) return false;
+            if (b.Length < 2 || b[0] != 0x30 || DerLength(b, ref o) != b.Length - o) return false;
             while (o < b.Length)
             {
-                int tur = b[o++], n = DerBoyu(b, ref o);
+                int recordType = b[o++], n = DerLength(b, ref o);
                 if (n < 0 || n > b.Length - o) return false;
-                if (tur == 0x87 && n == ip.Length)
+                if (recordType == 0x87 && n == ip.Length)
                 {
                     int i = 0;
                     while (i < n && b[o + i] == ip[i]) i++;
@@ -177,7 +175,7 @@ namespace Underpass
             return false;
         }
 
-        static int DerBoyu(byte[] b, ref int o)
+        static int DerLength(byte[] b, ref int o)
         {
             if (o >= b.Length) return -1;
             int n = b[o++], k = n & 0x7F;
@@ -187,14 +185,14 @@ namespace Underpass
             return n;
         }
 
-        static byte[] Gonder(string adres, byte[] soru, int sinir)
+        static byte[] Send(string address, byte[] question, int timeout)
         {
-            var r = (HttpWebRequest)WebRequest.Create(adres);
+            var r = (HttpWebRequest)WebRequest.Create(address);
             r.Method = "POST"; r.Proxy = null; r.AllowAutoRedirect = false;
             r.ContentType = r.Accept = "application/dns-message";
-            r.Timeout = r.ReadWriteTimeout = sinir;
-            r.ServerCertificateValidationCallback = (g, s, z, h) => SertifikaUygun(s, h, r.RequestUri.Host);
-            using (var g = r.GetRequestStream()) g.Write(soru, 0, soru.Length);
+            r.Timeout = r.ReadWriteTimeout = timeout;
+            r.ServerCertificateValidationCallback = (g, s, z, h) => IsCertificateValid(s, h, r.RequestUri.Host);
+            using (var g = r.GetRequestStream()) g.Write(question, 0, question.Length);
             using (var c = r.GetResponse())
             using (var a = c.GetResponseStream())
             using (var m = new MemoryStream())

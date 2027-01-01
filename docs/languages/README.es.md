@@ -16,7 +16,7 @@
 ### Acceso a aplicaciones bloqueadas sin VPN, solo para las aplicaciones que seleccione.
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-es.svg" height="48" alt="Descargar para Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-es.svg" height="48" alt="Informe de VirusTotal"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-es.svg" height="48" alt="Informe de VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-es.svg" height="48" alt="Apoyar en Kreosus"></a>
 
 Totalmente gratuito. Sin instalación, sin cuenta y sin publicidad. Disponible actualmente solo para Windows.
@@ -116,7 +116,7 @@ Los métodos de bloqueo varían según el proveedor. Si el programa no funciona,
 ## Seguridad
 
 - **El código fuente está disponible para su revisión.** Cualquier persona puede leerlo y examinarlo en esta página.
-- **VirusTotal, versión 1.0:** [64 de 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) analizadores no encontraron amenazas en el archivo zip y [67 de 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) no encontraron amenazas en el archivo exe. Microsoft no encontró amenazas en ninguno de los dos. Dos de los tres avisos sobre el zip (Kaspersky y Elastic) se refieren a WinDivert, el controlador de red que también utiliza GoodbyeDPI. Kaspersky etiqueta este controlador como "not-a-virus" (no es un virus). [Detalles de los avisos sobre el archivo exe (en inglés)](../DETAILS.md#is-it-safe)
+- **VirusTotal, versión 1.0:** [65 de 68](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) analizadores, incluido Microsoft, no encontraron amenazas en el archivo zip. Dos de los tres avisos sobre el zip (Kaspersky y Elastic) se refieren a WinDivert, el controlador de red que también utiliza GoodbyeDPI. Kaspersky etiqueta este controlador como "not-a-virus" (no es un virus). [Más detalles e informe del archivo exe (en inglés)](../DETAILS.md#is-it-safe)
 - **Windows puede mostrar una advertencia de editor desconocido,** ya que el programa no dispone de un certificado de firma de pago. Descargue el programa únicamente desde esta página.
 
 > [!WARNING]

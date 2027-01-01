@@ -16,7 +16,7 @@
 ### Access blocked apps without a VPN, only for the apps you select.
 
 <a href="../../releases/latest"><img src="docs/button-download.svg" height="48" alt="Download for Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="docs/button-virustotal.svg" height="48" alt="VirusTotal report"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="docs/button-virustotal.svg" height="48" alt="VirusTotal report"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="docs/button-support.svg" height="48" alt="Support on Kreosus"></a>
 
 Completely free. No installer, no account and no advertising. Currently available for Windows only.
@@ -116,7 +116,7 @@ Blocking methods differ between providers. If the program does not work, please 
 ## Is it safe?
 
 - **The source code is available for review.** Anyone can read and examine it on this page.
-- **VirusTotal, version 1.0:** [64 of 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) scanners found no threat in the zip file and [67 of 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) found no threat in the exe file. Microsoft found no threat in either file. Two of the three warnings on the zip file (Kaspersky, Elastic) refer to WinDivert, the network driver that is also used by GoodbyeDPI. Kaspersky labels this driver "not-a-virus". [Details of the warnings on the exe file](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, version 1.0:** [65 of 68](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) scanners found no threat in the zip file, including Microsoft. Two of the three warnings on the zip file (Kaspersky, Elastic) refer to WinDivert, the network driver that is also used by GoodbyeDPI. Kaspersky labels this driver "not-a-virus". [Further details and the report of the exe file](docs/DETAILS.md#is-it-safe)
 - **Windows may display an "unknown publisher" warning,** because the program does not have a paid signing certificate. Download the program only from this page.
 
 > [!WARNING]

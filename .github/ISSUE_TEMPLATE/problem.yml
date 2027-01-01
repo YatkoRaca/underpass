@@ -1,0 +1,45 @@
+name: Something is not working
+description: An app does not connect, or Underpass shows an error.
+title: "[Problem] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in any language. **This page is public:** leave out your name, IP address and the sites you visit, and cover them in screenshots.
+  - type: input
+    id: app
+    attributes:
+      label: Which app?
+      placeholder: Discord
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did the screen say? You can drag a screenshot here.
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: In Underpass open Settings, turn on "Keep a log", make the problem happen again, wait a minute and click "Show file". Drag Underpass-log.txt here. It has no site names or passwords, but have a look before you post it.
+  - type: input
+    id: provider
+    attributes:
+      label: Country and internet provider
+      description: Blocks can differ between providers.
+      placeholder: Turkey, Turk Telekom
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Underpass and Windows version
+      placeholder: Underpass 1.0.0, Windows 11
+    validations: { required: true }
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: Have you tried these?
+      options:
+        - label: I fully closed and reopened the app.
+        - label: No GoodbyeDPI, zapret or VPN is running.

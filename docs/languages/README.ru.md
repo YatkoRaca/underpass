@@ -16,7 +16,7 @@
 ### Доступ к заблокированным приложениям без VPN, только для выбранных вами приложений.
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-ru.svg" height="48" alt="Скачать для Windows"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-ru.svg" height="48" alt="Отчёт VirusTotal"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-ru.svg" height="48" alt="Отчёт VirusTotal"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-ru.svg" height="48" alt="Поддержать на Kreosus"></a>
 
 Полностью бесплатно. Без установки, учётной записи и рекламы. В настоящее время доступно только для Windows.
@@ -116,7 +116,7 @@ Underpass восстанавливает доступ к таким прилож
 ## Безопасность
 
 - **Исходный код доступен для изучения.** Любой желающий может ознакомиться с ним и проверить его на этой странице.
-- **VirusTotal, версия 1.0:** [64 из 67](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f) антивирусов не обнаружили угроз в zip-файле, [67 из 69](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) не обнаружили угроз в exe-файле. Microsoft не обнаружил угроз ни в одном из файлов. Два из трёх предупреждений для zip (Kaspersky и Elastic) указывают на WinDivert, сетевой драйвер, который использует и GoodbyeDPI. Kaspersky помечает этот драйвер как "not-a-virus" (не вирус). [Подробности о предупреждениях для exe-файла (на английском)](../DETAILS.md#is-it-safe)
+- **VirusTotal, версия 1.0:** [65 из 68](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) антивирусов, включая Microsoft, не обнаружили угроз в zip-файле. Два из трёх предупреждений для zip (Kaspersky и Elastic) указывают на WinDivert, сетевой драйвер, который использует и GoodbyeDPI. Kaspersky помечает этот драйвер как "not-a-virus" (не вирус). [Подробности и отчёт по exe-файлу (на английском)](../DETAILS.md#is-it-safe)
 - **Windows может отобразить предупреждение** о неизвестном издателе, поскольку у программы нет платного сертификата подписи. Скачивайте программу только с этой страницы.
 
 > [!WARNING]

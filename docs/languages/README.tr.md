@@ -16,7 +16,7 @@
 ### Engellenen uygulamalara VPN kullanmadan erişim, yalnızca seçtiğiniz uygulamalar için.
 
 <a href="https://github.com/YatkoRaca/UnderPass/releases/latest"><img src="../button-download-tr.svg" height="48" alt="Windows için indir"></a>
-<a href="https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f"><img src="../button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
+<a href="https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d"><img src="../button-virustotal-tr.svg" height="48" alt="VirusTotal raporu"></a>
 <a href="https://kreosus.com/yatkoraca"><img src="../button-support-tr.svg" height="48" alt="Kreosus'ta destek olun"></a>
 
 Tamamen ücretsizdir. Kurulum ve hesap gerektirmez, reklam içermez. Şu anda yalnızca Windows için sunulmaktadır.
@@ -116,7 +116,7 @@ Engelleme yöntemi servis sağlayıcıya göre değişebilir. Programın çalı�
 ## Güvenlik
 
 - **Kaynak kodu incelemeye açıktır.** Kodlar bu sayfada herkes tarafından okunabilir ve denetlenebilir.
-- **VirusTotal, 1.0 sürümü:** Zip dosyasında 67 tarayıcının [64'ü](https://www.virustotal.com/gui/file/e8e1892e3dbf647cf52aa7f3f906634e131e374a958bcaa01d2da852b692ef9f), exe dosyasında 69 tarayıcının [67'si](https://www.virustotal.com/gui/file/449d5b51eedc9f3ab8ff2b2ef3843854f15ee81e0c5251920db5bfb7c39756ea) herhangi bir tehdit bulmamıştır. Microsoft her iki dosyada da tehdit bulmamıştır. Zip dosyasındaki üç uyarının ikisi (Kaspersky, Elastic), GoodbyeDPI tarafından da kullanılan WinDivert ağ sürücüsüne işaret etmektedir. Kaspersky bu sürücüyü "not-a-virus" (virüs değil) olarak etiketlemektedir. [Exe dosyasına ilişkin uyarıların ayrıntıları (İngilizce)](../DETAILS.md#is-it-safe)
+- **VirusTotal, 1.0 sürümü:** Zip dosyasında, Microsoft dahil 68 tarayıcının [65'i](https://www.virustotal.com/gui/file/722d77bc145a7619cc665b4731a9054c79c8c709fcf54008b37536dbd166f63d) herhangi bir tehdit bulmamıştır. Zip dosyasındaki üç uyarının ikisi (Kaspersky, Elastic), GoodbyeDPI tarafından da kullanılan WinDivert ağ sürücüsüne işaret etmektedir. Kaspersky bu sürücüyü "not-a-virus" (virüs değil) olarak etiketlemektedir. [Ayrıntılar ve exe dosyasının raporu (İngilizce)](../DETAILS.md#is-it-safe)
 - **Windows "bilinmeyen yayımcı" uyarısı gösterebilir.** Bunun nedeni, programın ücretli bir imza sertifikasının bulunmamasıdır. Programı yalnızca bu sayfadan indiriniz.
 
 > [!WARNING]
