@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 56" width="262" height="56" font-family="Bahnschrift, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="تنزيل لنظام Windows">
+<defs><clipPath id="k"><rect width="262" height="56" rx="14"/></clipPath><linearGradient id="p"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>.p{animation:p 4s ease-in-out infinite}@keyframes p{0%,55%{transform:translateX(-120px)}100%{transform:translateX(302px)}}@media (prefers-reduced-motion:reduce){.p{display:none}}</style>
+<g clip-path="url(#k)"><rect width="262" height="56" fill="#35D08C"/><rect class="p" width="80" height="56" fill="url(#p)"/></g>
+<path d="M30 15 V33 M22 26 L30 34 L38 26 M20 41 H40" fill="none" stroke="#062417" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="35" direction="rtl" text-anchor="end" font-size="20" font-weight="700" fill="#062417">تنزيل لنظام Windows</text></svg>

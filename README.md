@@ -1,12 +1,16 @@
 <div align="center">
 
-<img src="docs/logo.png" width="88" alt="Underpass icon">
+<img src="docs/logo.png" width="88" alt="Underpass">
 
 # Underpass
 
-<img src="docs/lang-en-on.svg" height="36" alt="English (this page)"> <a href="README.tr.md"><img src="docs/lang-tr.svg" height="36" alt="Türkçe"></a>
+<img src="docs/lang-en-on.svg" height="34" alt="English">
+<a href="README.tr.md"><img src="docs/lang-tr.svg" height="34" alt="Türkçe"></a>
+<a href="README.es.md"><img src="docs/lang-es.svg" height="34" alt="Español"></a>
+<a href="README.ru.md"><img src="docs/lang-ru.svg" height="34" alt="Русский"></a>
+<a href="README.ar.md"><img src="docs/lang-ar.svg" height="34" alt="العربية"></a>
 
-**Like a VPN for only the apps you pick, without the VPN.**
+### Like a VPN for only the apps you pick, without the VPN.
 
 <a href="../../releases/latest"><img src="docs/button-download.svg" height="48" alt="Download for Windows"></a>
 <a href="https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b"><img src="docs/button-virustotal.svg" height="48" alt="VirusTotal report"></a>
@@ -21,30 +25,34 @@ Completely free. No installer, no account, no ads. For Windows only, for now.
 
 </div>
 
-Discord or Roblox blocked by your internet provider? Switch them on in Underpass and they open. Your games, your browser and everything else you don't select connect exactly as before, with the same ping.
+Is **Discord or Roblox blocked** by your internet provider? Underpass gets past the block for only the apps you choose. Switch on Discord and only Discord changes. Your games, your browser and your downloads connect exactly as before, with the same ping.
 
 <div align="center">
 <img src="docs/underpass.gif" width="540" alt="Underpass at work: apps walk through a gate into the protected side">
 </div>
 
-- **Per app.** One switch for each app. Your other apps and games are found automatically.
-- **No added ping.** No server in between: 68 ms with Underpass on and off in [our test](docs/DETAILS.md#how-it-works).
-- **Light.** Under 50 MB of memory in the background.
-- **Private.** The sites you visit are never saved or sent anywhere.
+| 🎯 Only what you pick | ⚡ Same ping | 🪶 Light |
+|:--|:--|:--|
+| One switch for each app. Discord and Roblox are built in; your other apps and games are found automatically. | No server in between. In [our test](docs/DETAILS.md#how-it-works) the ping was 68 ms with Underpass off and 68 ms with it on. | Under 50 MB of memory in the background. Just a folder, nothing to install. |
+| 🔒 **Private** | 🌍 **Ten languages** | 💚 **Free** |
+| The sites you visit are never saved or sent anywhere. | It starts in the language of your Windows, in a light or a dark look. | No ads, no account, no time or speed limit. |
 
 ## VPN or Underpass?
 
-| | Underpass | A typical VPN |
-|---|---|---|
-| What it covers | Only the apps you switch on | The whole computer |
-| Server in between | None | Yes |
-| Ping in games | Same as before | Usually higher |
-| Hides your IP address | **No** | Yes |
-| Price | Free, no account | Often a subscription or a data limit |
+| | Underpass | GoodbyeDPI | A typical VPN |
+|---|---|---|---|
+| What it covers | **Only the apps you switch on** | The whole computer, or a list of sites | The whole computer, unless you set up split tunneling |
+| How you use it | A window with switches | Command line | An app, often with an account |
+| Server in between | None | None | Yes |
+| Ping in games | Same as before | No server, but games are covered too | Usually higher |
+| Turning it off for one app | One click | Not possible | Only with split tunneling |
+| Hides your IP address | **No** | No | Yes |
+| Price | Free | Free, open source | Often a subscription or a data limit |
 
-Want a blocked app to work while everything else stays fast? Use Underpass. Want to hide your IP address? Use a VPN.
+- **Choose Underpass** if you want a blocked app to work while your games, browser and downloads stay fast.
+- **Choose a VPN** if you want to hide your IP address or need privacy on a public Wi-Fi.
 
-**And GoodbyeDPI?** It solves the same kind of block, but for the whole computer and from the command line. Underpass gives you a window with one switch per app. [Full comparison](docs/DETAILS.md#how-it-compares-to-goodbyedpi)
+[Full comparison](docs/DETAILS.md#vpn-or-underpass)
 
 ## Getting started
 
@@ -52,18 +60,67 @@ Want a blocked app to work while everything else stays fast? Use Underpass. Want
 2. Open `Underpass.exe` and accept the administrator prompt; the network driver needs it.
 3. Switch on your apps, then the big switch at the top. That's it.
 
-If an app was already open, close and reopen it. Turn off any VPN first. Your app is not listed? Use **Choose app** at the bottom.
+> [!TIP]
+> Was the app already open? Close it and open it again. Turn off any VPN first. If your app is not in the list, use **Choose app** at the bottom.
 
-Made for 64-bit Windows 10 and 11. Windows 7 and 8.1 may work, but there is no guarantee; [send us your log](#something-not-working) if they don't. Blocks also differ between internet providers, so if it doesn't work on yours, tell us which one you use.
+| The app says | What it means |
+|---|---|
+| **ready** | Waiting for you to open the app |
+| **active** | The app is connected and met no block |
+| **connected** | It got past a block |
+| **not detected** | The app is not on this PC |
+
+Made for 64-bit Windows 10 and 11. Windows 7 and 8.1 may work, but there is no guarantee; [send us your log](#something-not-working) if they don't and we will look for a fix.
+
+## How it works
+
+Your provider reads the site name in the first packet of a connection and cuts it off. This is called DPI blocking. For the apps you switch on, Underpass splits that one packet in two, so the name can't be read, and corrects forged DNS answers with encrypted DNS. The rest of the connection, including game and voice traffic, never passes through the program.
+
+Blocks differ between providers. If it doesn't work on yours, tell us which one you use.
 
 ## Is it safe?
 
 - **The code is here.** Anyone can read and check it.
-- **VirusTotal, version 1.0:** [65 of 67](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b) scanners found nothing in the zip, [68 of 70](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21) found nothing in the exe. The two warnings on the zip (Kaspersky, Elastic) name WinDivert, the network driver Underpass uses; GoodbyeDPI uses it too. Kaspersky itself labels it "not-a-virus". [Who flagged the exe and why](docs/DETAILS.md#is-it-safe)
+- **VirusTotal, version 1.0:** [65 of 67](https://www.virustotal.com/gui/file/6e9461d0e4aff7609a0184860fef89ec7262acb48e4aeb1ff3f193044fa6902b) scanners found nothing in the zip and [68 of 70](https://www.virustotal.com/gui/file/d5af92a3b68ffc998ded1e85dadde4d699e332dd8b246e8499c2266538473e21) found nothing in the exe. The two warnings on the zip (Kaspersky, Elastic) name WinDivert, the network driver that GoodbyeDPI uses too. Kaspersky itself labels it "not-a-virus". [Who flagged the exe and why](docs/DETAILS.md#is-it-safe)
 - **Windows may warn you** about an unknown publisher, because Underpass has no paid certificate. Download it only from this page.
-- **Games with anti-cheat** may not like the network driver. Right-click the icon next to the clock and choose **Exit** before you open one. Nobody can promise that you won't be banned.
+
+> [!WARNING]
+> Some games with anti-cheat may not like the network driver. Right-click the icon next to the clock and choose **Exit** before you open one. Nobody can promise that you won't be banned.
 
 You are responsible for following the rules of the place where you live.
+
+## Questions
+
+<details>
+<summary><b>Will my games lag?</b></summary>
+
+No. Games you don't switch on are left alone. For the apps you do switch on, only the first packet of a new connection is touched.
+
+</details>
+<details>
+<summary><b>Can I use it for other blocked apps or my browser?</b></summary>
+
+Yes. Switch on any app in the list. It works when the block looks at the site name or gives false DNS answers. It cannot open services that are blocked by IP address or closed to your country.
+
+</details>
+<details>
+<summary><b>Can I use it together with a VPN?</b></summary>
+
+You don't need to. Turn the VPN off first, including the one built into some browsers.
+
+</details>
+<details>
+<summary><b>How do I get updates?</b></summary>
+
+Underpass tells you when a new version is here. You decide whether to download it; nothing is installed by itself.
+
+</details>
+<details>
+<summary><b>How do I remove it?</b></summary>
+
+Turn off **Start with Windows** and **Ask for admin permission only once** in Settings, choose **Exit** next to the clock and delete the folder.
+
+</details>
 
 ## Something not working?
 
@@ -73,7 +130,7 @@ Have an idea, or need a small free app for something else? [Tell us that too](..
 
 ## Support
 
-Underpass is made by one person and will stay free. If it helped you, you can buy the next bug fix a coffee:
+Underpass is made by one person and will stay free. If it helped you, you can buy the next bug fix a coffee. A star on this page or a share with a friend helps just as much.
 
 <div align="center">
 
@@ -89,4 +146,4 @@ Underpass is made by one person and will stay free. If it helped you, you can bu
 
 Copyright © 2026 [YatkoRaca](https://github.com/YatkoRaca). Free to use and to share unmodified. Selling it, publishing modified versions or presenting it as your own is not allowed; the [LICENSE](LICENSE) applies. Not affiliated with Discord, Roblox or Microsoft.
 
-[All the details: tests, settings, removal, questions, building](docs/DETAILS.md)
+[All the details: tests, settings, removal, more questions, building](docs/DETAILS.md)
